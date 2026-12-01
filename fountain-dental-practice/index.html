@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fountain Dental Practice · Family dentist in Morley, Leeds</title>
+<meta name="description" content="Fountain Dental Practice, Little Fountain Street, Morley. Your questions about nerves, cost and emergencies, answered by the practice, with every fee and the membership plan side by side.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%235E4A99'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,350;0,9..144,450;1,9..144,350&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #FCFBFD;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #231C30;
+    --sc-ink-soft:   #5B536A;
+    --sc-accent:     #5E4A99;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Fraunces", Georgia, serif;
+    --sc-font-text:    "Hanken Grotesk", system-ui, sans-serif;
+    --lilac:   #EEE9F6;
+    --lilac-2: #E2DAF0;
+    --rule:    color-mix(in oklab, var(--sc-ink) 13%, transparent);
+    --c: 0;            /* close collapse, 0 = 50/50, 1 = answers take the page */
+    --split: calc(50vw * (1 - var(--c)));
+  }
+  html { background: var(--sc-canvas); }
+  body { background: var(--sc-canvas); color: var(--sc-ink); }
+  a { color: inherit; }
+  .sc-display { font-weight: 350; letter-spacing: -0.015em; font-variation-settings: "opsz" 120; }
+  .sc-display em { font-style: italic; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: 0.5rem 0.75rem; border-radius: 4px; }
+
+  /* ---------- The divider: the page's only chrome ---------- */
+  .band { position: fixed; inset: 0 0 auto 0; height: 2.9rem; z-index: 29; pointer-events: none; background: linear-gradient(to right, color-mix(in oklab, var(--lilac) 94%, transparent) var(--split), color-mix(in oklab, var(--sc-canvas) 94%, transparent) var(--split)); border-bottom: 1px solid var(--rule); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .ground { position: fixed; inset: 0 auto 0 0; width: var(--split); background: var(--lilac); z-index: 0; pointer-events: none; }
+  .divider { position: fixed; top: 0; bottom: 0; left: var(--split); width: 0; z-index: 30; pointer-events: none; }
+  .divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -0.5px; width: 1px; background: color-mix(in oklab, var(--sc-accent) 45%, transparent); }
+  .divider__labels { position: absolute; top: 0.55rem; left: 0; display: flex; transform: translateX(-100%); pointer-events: auto; font: 500 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.06em; text-transform: uppercase; }
+  .divider__labels a { text-decoration: none; padding: 0.45rem 0.9rem; color: var(--sc-ink-soft); white-space: nowrap; background: var(--lilac); border-radius: 999px 0 0 999px; }
+  .divider__labels a:last-child { transform: translateX(100%); position: absolute; left: 0; color: var(--sc-accent); background: var(--sc-canvas); border-radius: 0 999px 999px 0; }
+  .divider__labels a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; border-radius: 3px; }
+  .divider__dot { position: absolute; left: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--sc-accent); top: calc(4rem + var(--prog, 0) * (100vh - 7rem)); box-shadow: 0 0 0 4px var(--sc-canvas); }
+  .divider__room { position: absolute; left: 14px; top: calc(4rem + var(--prog, 0) * (100vh - 7rem)); transform: translateY(-35%); font: 500 0.7rem/1 var(--sc-font-text); color: var(--sc-accent); letter-spacing: 0.04em; white-space: nowrap; opacity: calc(1 - var(--c)); }
+
+  main { position: relative; z-index: 1; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .q, .a { padding: clamp(4.5rem, 11vh, 7rem) clamp(1.5rem, 4.5vw, 5rem); min-width: 0; }
+  .q__in { position: sticky; top: clamp(4rem, 12vh, 6rem); }
+  .q h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1.02; max-width: 13ch; text-wrap: balance; }
+  .q p { margin: 1.1rem 0 0; color: var(--sc-ink-soft); max-width: 34ch; }
+  .tag { font: 500 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent); margin: 0 0 1.1rem; }
+  .a p { max-width: 46ch; }
+  .a .big { font: 350 var(--sc-t-xl)/1.3 var(--sc-font-display); margin: 0; max-width: 28ch; text-wrap: pretty; }
+  .a .src { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 0.8rem; }
+
+  /* ---------- 0 · Hero, 50/50 ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; }
+  .hero .q, .hero .a { display: grid; align-content: center; padding-top: 5rem; }
+  .hero__far { position: absolute; right: -8vw; top: 6vh; width: min(40vw, 34rem); opacity: 0.28; pointer-events: none; }
+  .hero__far img { width: 100%; height: auto; }
+  .hero .q h1 { font: inherit; margin: 0; }
+  .worries { list-style: none; margin: 0; padding: 0; font: 350 var(--sc-t-2xl)/1.15 var(--sc-font-display); letter-spacing: -0.015em; }
+  .worries li { padding: 0.35rem 0; color: var(--sc-ink); }
+  .worries li:nth-child(2) { color: color-mix(in oklab, var(--sc-ink) 78%, var(--lilac)); }
+  .worries li:nth-child(3) { color: color-mix(in oklab, var(--sc-ink) 60%, var(--lilac)); }
+  .hero .a h1 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .hero .a .lead { margin: 1.1rem 0 0; font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink-soft); max-width: 30ch; }
+  .logo { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.6rem; }
+  .logo img { width: 4.6rem; height: auto; mix-blend-mode: multiply; }
+  .logo span { font: 500 var(--sc-t-sm)/1.2 var(--sc-font-text); color: var(--sc-ink-soft); }
+  .actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.7rem 1.3rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.3rem; border-radius: 999px; background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none; font: 500 var(--sc-t-base)/1 var(--sc-font-text); box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--sc-accent) 90%, black); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: color-mix(in oklab, var(--sc-accent) 85%, black); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .quiet { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .print { position: absolute; z-index: 3; left: calc(50% - clamp(15rem, 26vw, 24rem) + 2.5rem); bottom: clamp(1.5rem, 5vh, 3rem); width: clamp(15rem, 26vw, 24rem); margin: 0; background: #fff; padding: 0.55rem 0.55rem 0.7rem; border-radius: 3px; box-shadow: 0 2px 4px rgba(35,28,48,.06), 0 30px 60px -28px rgba(35,28,48,.55); transform: rotate(-2deg); }
+  .print img { width: 100%; height: auto; display: block; border-radius: 2px; }
+  .print figcaption { font-size: 0.72rem; color: var(--sc-ink-soft); margin-top: 0.5rem; }
+
+  /* ---------- 1 · Nerves ---------- */
+  .who-chip { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; padding: 1rem; background: var(--lilac); border-radius: 10px; max-width: 30rem; }
+  .who-chip img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 50%; flex: none; }
+  .who-chip p { margin: 0; font-size: var(--sc-t-sm); }
+  .who-chip b { display: block; font-weight: 600; }
+  .plain { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--rule); max-width: 32rem; }
+  .plain li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .plain b { color: var(--sc-ink); font-weight: 500; }
+
+  /* ---------- 2 · Who you'll see ---------- */
+  .lead-dentist { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem; align-items: end; }
+  .lead-dentist img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block; }
+  .lead-dentist h3 { margin: 0; font: 350 var(--sc-t-2xl)/1 var(--sc-font-display); }
+  .lead-dentist .role { color: var(--sc-accent); font-weight: 500; font-size: var(--sc-t-sm); margin: 0.6rem 0 0; }
+  .lead-dentist .quals { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin: 0.4rem 0 0; }
+  .lead-dentist p:last-child { margin: 0.9rem 0 0; font-size: var(--sc-t-sm); }
+  .people { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.25rem; }
+  @media (min-width: 1200px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .person { margin: 0; }
+  .person img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block; background: var(--lilac); }
+  .person b { display: block; margin-top: 0.6rem; font-weight: 600; font-size: var(--sc-t-sm); }
+  .person span { display: block; font-size: var(--sc-t-xs); color: var(--sc-accent); }
+  .person small { display: block; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 0.25rem; line-height: 1.4; }
+  .since { font: 350 clamp(4rem, 2.5rem + 6vw, 8rem)/0.9 var(--sc-font-display); letter-spacing: -0.04em; color: var(--sc-accent); margin: 2.2rem 0 0; }
+  .since + p { margin-top: 0.6rem; }
+
+  /* ---------- 3 · Cost (peak) + the switch ---------- */
+  .cost .q__in { top: clamp(3.5rem, 10vh, 5rem); }
+  .plan-card { margin-top: 1.8rem; padding: 1.1rem 1.2rem; background: #fff; border-radius: 10px; max-width: 26rem; box-shadow: 0 18px 40px -28px rgba(35,28,48,.5); }
+  .plan-card b { font: 350 var(--sc-t-xl)/1 var(--sc-font-display); display: block; }
+  .plan-card p { margin: 0.5rem 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .plan-card a { display: inline-block; margin-top: 0.8rem; font-size: var(--sc-t-sm); color: var(--sc-accent); font-weight: 500; }
+  .switch { margin-top: 1.8rem; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+  .switch__side { font: 500 var(--sc-t-sm)/1 var(--sc-font-text); color: var(--sc-ink-soft); transition: color 200ms var(--sc-ease-out); background: none; border: 0; padding: 0.3rem 0; cursor: pointer; }
+  .switch__side[aria-pressed="true"] { color: var(--sc-ink); text-decoration: underline; text-decoration-color: var(--sc-accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  .switch__side:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; border-radius: 3px; }
+  .handle { position: relative; width: 4.6rem; height: 2.3rem; border-radius: 999px; background: var(--lilac-2); border: 0; cursor: grab; touch-action: none; flex: none; }
+  .handle::after { content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--sc-accent); box-shadow: 0 4px 10px -4px rgba(35,28,48,.6); transform: translateX(calc(var(--on, 0) * 2.3rem)); transition: transform 260ms var(--sc-ease-out); }
+  .handle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .switch__hint { flex-basis: 100%; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin: 0; }
+  .fees { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .fees li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .fees li span:first-child small { display: block; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 0.15rem; }
+  .fees .p { font: 350 var(--sc-t-lg)/1 var(--sc-font-display); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; text-align: right; }
+  .fees .p i { font: 400 var(--sc-t-xs)/1 var(--sc-font-text); font-style: normal; color: var(--sc-ink-soft); margin-right: 0.3rem; }
+  .fees .p .plan { display: none; color: var(--sc-accent); }
+  body.on-plan .fees .p .payg { display: none; }
+  body.on-plan .fees .p .plan { display: inline; animation: settle 360ms var(--sc-ease-out); }
+  @keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .fees-note { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 1.2rem; max-width: 52ch; }
+  .compare { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 34rem; }
+  .compare figure { margin: 0; }
+  .compare img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .compare figcaption { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 0.4rem; }
+  @media (prefers-reduced-motion: reduce) { .handle::after { transition: none; } body.on-plan .fees .p .plan { animation: none; } }
+
+  /* ---------- 4 · Emergencies and access ---------- */
+  .facts { display: grid; gap: 1.2rem; margin-top: 0.5rem; }
+  .fact { padding: 1.2rem 1.3rem; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 var(--rule), 0 14px 30px -26px rgba(35,28,48,.5); }
+  .fact b { display: block; font: 350 var(--sc-t-xl)/1.1 var(--sc-font-display); }
+  .fact p { margin: 0.5rem 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1.2rem; font-size: var(--sc-t-sm); margin: 0.7rem 0 0; }
+  .hours dt { color: var(--sc-ink-soft); }
+  .hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  /* ---------- 5 · The collapse ---------- */
+  .close [data-sc-stage] { display: grid; align-content: center; padding: 4rem clamp(1.5rem, 4.5vw, 5rem) 1.5rem; }
+  .close__in { margin-left: var(--split); width: min(46rem, calc(100vw - var(--split) - 2 * clamp(1.5rem, 4.5vw, 5rem))); }
+  .close h2 { margin: 0; font-size: var(--sc-t-4xl); line-height: 0.98; max-width: 12ch; }
+  .close p { color: var(--sc-ink-soft); max-width: 40ch; margin: 1.1rem 0 0; font-size: var(--sc-t-lg); }
+  .close .contact { margin-top: 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1.2rem; font-size: var(--sc-t-sm); }
+  .close .contact dt { color: var(--sc-ink-soft); }
+  .close .contact dd { margin: 0; }
+  .foot { margin-top: clamp(2rem, 6vh, 3.5rem); padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ---------- Phone: the split becomes a stacked pair with a sticky divider strip ---------- */
+  @media (max-width: 899px) {
+    .ground, .band { display: none; }
+    .divider { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 2.6rem; background: color-mix(in oklab, var(--sc-canvas) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .divider::before { top: auto; bottom: -1px; left: 0; height: 2px; width: calc(var(--prog, 0) * 100%); background: var(--sc-accent); }
+    .divider__labels { position: static; transform: none; height: 100%; align-items: center; justify-content: space-between; padding: 0 0.4rem; }
+    .divider__labels a, .divider__labels a:last-child { position: static; transform: none; background: none; }
+    .divider__dot, .divider__room { display: none; }
+    .row { grid-template-columns: 1fr; }
+    .q { background: var(--lilac); padding: 4.2rem 1.25rem 2.2rem; }
+    .a { padding: 2.2rem 1.25rem 3.5rem; }
+    .q__in { position: static; }
+    .hero .q { padding-top: 4.4rem; }
+    .hero .a { padding-top: 2rem; }
+    .worries { font-size: var(--sc-t-xl); }
+    .print { position: relative; left: auto; bottom: auto; width: auto; margin: 0 1.25rem 2.5rem; transform: rotate(-1deg); }
+    .hero__far { display: none; }
+    .lead-dentist { grid-template-columns: 0.9fr 1.1fr; gap: 1rem; }
+    .cost .q__in { position: static; }
+    .switch-wrap { position: sticky; top: 2.9rem; z-index: 5; background: var(--sc-canvas); margin: 0 -1.25rem; padding: 0.6rem 1.25rem; border-bottom: 1px solid var(--rule); }
+    .switch-wrap .switch { margin-top: 0; }
+    .switch__hint { display: none; }
+    .close [data-sc-stage] { padding: 3.6rem 1.25rem 1rem; }
+    .close__in { margin-left: 0; }
+    .close h2 { font-size: var(--sc-t-3xl); }
+  }
+  @media (min-width: 900px) { .switch-wrap--m { display: none; } }
+  @media (max-width: 899px) { .switch-wrap--d { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#nerves">Skip to the answers</a>
+<span data-sc-progress></span>
+
+<div class="ground" aria-hidden="true"></div>
+<div class="band" aria-hidden="true"></div>
+<div class="divider" id="divider">
+  <nav class="divider__labels" aria-label="Sections">
+    <a href="#nerves">Your questions</a>
+    <a href="#close">Fountain’s answers</a>
+  </nav>
+  <span class="divider__dot" aria-hidden="true"></span>
+  <span class="divider__room" id="room" aria-hidden="true"></span>
+</div>
+
+<main id="top">
+
+  <!-- 0 · The split, established. Far: the fd mark. Mid: both columns' type. Near: the team print over the divider. -->
+  <section class="row hero" data-sc-act="flow" data-room="Welcome">
+    <div class="q">
+      <div class="q__in">
+        <ul class="worries">
+          <li>Will they be patient with me?</li>
+          <li>Who will I actually see?</li>
+          <li>What will it cost?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="a">
+      <div class="hero__far" aria-hidden="true" data-sc-parallax="-1.4"><img src="photos/logo-mark.png" width="217" height="200" alt=""></div>
+      <div style="position:relative">
+        <div class="logo"><img src="photos/logo.jpg" width="350" height="338" alt="Fountain Dental Practice"><span>Morley, Leeds</span></div>
+        <h1 class="sc-display">A family dentist that answers first.</h1>
+        <p class="lead">NHS and private dentistry on Little Fountain Street, Morley, with a team that’s used to nervous patients.</p>
+        <div class="actions">
+          <a class="btn" href="tel:01135328111">Call the practice</a>
+          <a class="quiet" href="#cost">See the fees</a>
+        </div>
+      </div>
+    </div>
+    <figure class="print" data-sc-parallax="0.6"><img src="photos/team.jpg" width="1261" height="640" alt="The Fountain Dental team together in the practice"><figcaption>The Fountain Dental team</figcaption></figure>
+  </section>
+
+  <!-- 1 · Nerves -->
+  <section class="row" id="nerves" data-sc-act="flow" data-room="Nerves">
+    <div class="q"><div class="q__in">
+      <p class="tag">Question one</p>
+      <h2 class="sc-display">I’m nervous about the dentist.</h2>
+      <p>You’re far from the only one, and it’s the first thing the practice talks about.</p>
+    </div></div>
+    <div class="a" data-sc-in data-sc-stagger="70">
+      <p class="big">“We fully understand that many patients are nervous about a visit to the dentist and we have the experience in looking after any anxious patients to make them feel comfortable and at ease during their visit to us.”</p>
+      <p class="src">From the practice</p>
+      <div class="who-chip">
+        <img src="photos/umaymah.jpg" width="560" height="700" alt="Umaymah Shah">
+        <p><b>Umaymah Shah, hygiene therapist</b>Enjoys helping dentally anxious patients feel at ease. At Fountain since 2023.</p>
+      </div>
+      <ul class="plain">
+        <li><b>Call in any time we’re open.</b> You’re welcome to drop into the practice during opening hours, not only to phone.</li>
+        <li><b>A relaxed, friendly practice.</b> General and preventative care for the whole family, NHS and private.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 · Who you'll see -->
+  <section class="row" id="team" data-sc-act="flow" data-room="The team">
+    <div class="q"><div class="q__in">
+      <p class="tag">Question two</p>
+      <h2 class="sc-display">Who will I actually see?</h2>
+      <p>The same small team, many of whom have been here for years.</p>
+      <p class="since" data-sc-in>1997</p>
+      <p>The year Beverley Hill joined, when Fountain was a one-surgery practice. She has run it as practice manager since 2011.</p>
+    </div></div>
+    <div class="a">
+      <div class="lead-dentist" data-sc-reveal="up" data-sc-reveal-at="0 0.3">
+        <img src="photos/deji.jpg" width="560" height="700" alt="Deji Fowode">
+        <div>
+          <h3>Deji Fowode</h3>
+          <p class="role">Principal dentist and practice owner</p>
+          <p class="quals">BDS (CMUL) Lagos, MSc Oral Surgery, PGDip Dental Implants (UCLan). GDC 101531</p>
+          <p>Over 20 years in general dentistry, with postgraduate training in oral surgery and implants. Committed to keeping Fountain a family practice.</p>
+        </div>
+      </div>
+      <div class="people">
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.08 0.36"><img src="photos/tayyba.jpg" width="560" height="700" alt="Tayyba Akbar"><b>Tayyba Akbar</b><span>Hygiene therapist</span><small>Leeds graduate, 2017. Special interest in gum health.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.1 0.38"><img src="photos/umaymah.jpg" width="560" height="700" alt="Umaymah Shah"><b>Umaymah Shah</b><span>Hygiene therapist</span><small>BSc Dental Hygiene and Therapy, Leeds.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.12 0.4"><img src="photos/beverley.jpg" width="560" height="700" alt="Beverley Hill"><b>Beverley Hill</b><span>Practice manager</span><small>Here since 1997. A dental nurse since 1987.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.26 0.54"><img src="photos/paula.jpg" width="560" height="700" alt="Paula Jones"><b>Paula Jones</b><span>Dental nurse</span><small>Here since 2009. A nurse since 1998.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.28 0.56"><img src="photos/jodie.jpg" width="560" height="700" alt="Jodie Clegg"><b>Jodie Clegg</b><span>Dental nurse</span><small>Joined in 2019 on reception.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.3 0.58"><img src="photos/elina.jpg" width="560" height="700" alt="Elina Thaci"><b>Elina Thaci</b><span>Dental nurse</span><small>Joined as an apprentice in 2022.</small></figure>
+        <figure class="person" data-sc-reveal="up" data-sc-reveal-at="0.42 0.7"><img src="photos/megan.jpg" width="560" height="700" alt="Megan Goodall"><b>Megan Goodall</b><span>Dental nurse</span><small>Joined as an apprentice in 2021.</small></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Cost. The peak: the divider becomes a switch. -->
+  <section class="row cost" id="cost" data-sc-act="flow" data-room="Cost">
+    <div class="q"><div class="q__in">
+      <p class="tag">Question three</p>
+      <h2 class="sc-display">What will it cost me?</h2>
+      <p>Pay as you go, or join the practice’s membership plan. Switch between them and every price changes.</p>
+      <div class="switch-wrap switch-wrap--d">
+        <div class="switch" role="group" aria-label="Show prices for">
+          <button class="switch__side" type="button" data-mode="payg" aria-pressed="true">Pay as you go</button>
+          <button class="handle" type="button" role="switch" aria-checked="false" aria-label="Show plan prices"></button>
+          <button class="switch__side" type="button" data-mode="plan" aria-pressed="false">On the plan</button>
+          <p class="switch__hint">Drag, tap or use the arrow keys.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <b>Membership plan, £21.89</b>
+        <p>Includes 2 examinations, 2 regular scales and 2 routine x-rays a year, and 15% off most other routine treatments.</p>
+        <a href="https://signup.practiceplan.co.uk/Patient/Home/DA4A5T" rel="noopener" target="_blank">Join the plan online</a>
+      </div>
+    </div></div>
+    <div class="a">
+      <div class="switch-wrap switch-wrap--m">
+        <div class="switch" role="group" aria-label="Show prices for">
+          <button class="switch__side" type="button" data-mode="payg" aria-pressed="true">Pay as you go</button>
+          <button class="handle" type="button" role="switch" aria-checked="false" aria-label="Show plan prices"></button>
+          <button class="switch__side" type="button" data-mode="plan" aria-pressed="false">On the plan</button>
+        </div>
+      </div>
+      <ul class="fees" data-sc-in data-sc-stagger="35">
+        <li><span>Adult examination</span><span class="p"><span class="payg">£66.55</span><span class="plan">Free</span></span></li>
+        <li><span>Child examination</span><span class="p"><span class="payg">£36.90</span><span class="plan">Free</span></span></li>
+        <li><span>Scale and polish<small>With the hygienist</small></span><span class="p"><span class="payg">£66.55</span><span class="plan">Free</span></span></li>
+        <li><span>X-rays<small>Each</small></span><span class="p"><span class="payg">£12.10</span><span class="plan">Free</span></span></li>
+        <li><span>Gum (periodontal) treatment</span><span class="p"><span class="payg"><i>from</i>£96.80</span><span class="plan">15% off</span></span></li>
+        <li><span>White fillings</span><span class="p"><span class="payg"><i>from</i>£121</span><span class="plan">15% off</span></span></li>
+        <li><span>Extractions</span><span class="p"><span class="payg"><i>from</i>£132</span><span class="plan">15% off</span></span></li>
+        <li><span>Whitening<small>ZOOM! in-surgery, or take-home kits</small></span><span class="p"><span class="payg"><i>from</i>£400</span><span class="plan">15% off</span></span></li>
+        <li><span>Crowns</span><span class="p"><span class="payg"><i>from</i>£600</span><span class="plan">15% off</span></span></li>
+        <li><span>Veneers</span><span class="p"><span class="payg"><i>from</i>£616</span><span class="plan">15% off</span></span></li>
+        <li><span>Dentures</span><span class="p"><span class="payg"><i>from</i>£720</span><span class="plan">15% off</span></span></li>
+      </ul>
+      <p class="fees-note">Guide prices from the practice. Your own treatment plan may differ after your first consultation. NHS treatment is charged in the three national bands.</p>
+      <div class="compare">
+        <figure><img src="photos/fillings-before.jpg" width="800" height="533" alt="Teeth before treatment"><figcaption>White fillings, before</figcaption></figure>
+        <figure><img src="photos/fillings-after.jpg" width="800" height="533" alt="The same teeth after white fillings"><figcaption>After. Images from the practice’s cosmetic dentistry page</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Emergencies and access -->
+  <section class="row" id="access" data-sc-act="flow" data-room="Getting in">
+    <div class="q"><div class="q__in">
+      <p class="tag">Question four</p>
+      <h2 class="sc-display">What if I’m in pain, or can’t manage stairs?</h2>
+    </div></div>
+    <div class="a">
+      <div class="facts" data-sc-in data-sc-stagger="80">
+        <div class="fact"><b>Emergency appointments, £27.90</b><p>For patients who aren’t registered, subject to availability. That’s the NHS charge, and free for some exemption holders. Call to check today’s availability.</p></div>
+        <div class="fact"><b>Evenings and weekends: 111</b><p>If you can’t wait until the practice reopens, call 111 for the emergency dental line.</p></div>
+        <div class="fact"><b>Disabled parking and a lift</b><p>Parking for disabled patients, and a lift inside the practice.</p></div>
+        <div class="fact"><b>Opening hours</b>
+          <dl class="hours"><dt>Monday</dt><dd>9.00 to 5.30</dd><dt>Tuesday</dt><dd>9.00 to 5.00</dd><dt>Wednesday</dt><dd>9.00 to 5.00</dd><dt>Thursday</dt><dd>9.00 to 5.30</dd><dt>Friday</dt><dd>9.00 to 4.00</dd><dt>Weekends</dt><dd>Closed</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · The collapse: the divider slides away and the answers take the page. -->
+  <section class="close" id="close" data-sc-act="pin" data-sc-span="1.8" data-room="Call us">
+    <div data-sc-stage>
+      <div class="close__in">
+        <p class="tag">The answer to all of it</p>
+        <h2 class="sc-display">Give us a ring.</h2>
+        <p>The team will answer your questions and find you a time. Or call in to the practice during opening hours.</p>
+        <div class="actions"><a class="btn" href="tel:01135328111">Call 0113 532 8111</a><a class="quiet" href="mailto:info@fountaindentalpractice.com">or email the practice</a></div>
+        <dl class="contact">
+          <dt>Address</dt><dd>Fountain Dental Practice, Little Fountain Street, Morley, Leeds LS27 9EN</dd>
+          <dt>Email</dt><dd><a href="mailto:info@fountaindentalpractice.com">info@fountaindentalpractice.com</a></dd>
+        </dl>
+        <footer class="foot">
+          <span>Fountain Dental Practice, Morley. NHS and private dentistry.</span>
+          <span>Concept redesign, not the practice’s official website. Details taken from fountaindentalpractice.com.</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The signature: the price switch.
+  var handles = document.querySelectorAll('.handle');
+  function set(plan) {
+    body.classList.toggle('on-plan', plan);
+    handles.forEach(function (h) { h.setAttribute('aria-checked', String(plan)); h.style.setProperty('--on', plan ? 1 : 0); });
+    document.querySelectorAll('.switch__side').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.mode === 'plan') === plan)); });
+  }
+  document.querySelectorAll('.switch__side').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.mode === 'plan'); }); });
+  handles.forEach(function (h) {
+    var x0 = null, moved = false;
+    h.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; h.setPointerCapture && h.setPointerCapture(e.pointerId); });
+    h.addEventListener('pointermove', function (e) { if (x0 === null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 12) { moved = true; set(dx > 0); } });
+    h.addEventListener('pointerup', function () { x0 = null; });
+    h.addEventListener('click', function () { if (!moved) set(!body.classList.contains('on-plan')); moved = false; });
+    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { set(true); e.preventDefault(); } if (e.key === 'ArrowLeft') { set(false); e.preventDefault(); } });
+  });
+
+  // The divider: progress dot, room name, and the collapse driven by the close act.
+  var close = document.getElementById('close');
+  var rooms = Array.prototype.slice.call(document.querySelectorAll('main > [data-room]'));
+  var roomEl = document.getElementById('room'), last = '';
+  function tick() {
+    var max = Math.max(1, root.scrollHeight - innerHeight);
+    root.style.setProperty('--prog', Math.min(1, scrollY / max).toFixed(4));
+    var p = parseFloat(getComputedStyle(close).getPropertyValue('--sc-p')) || 0;
+    var r0 = close.getBoundingClientRect();
+    if (r0.top > innerHeight * 0.2) p = 0;
+    var c = reduce ? (r0.top < innerHeight * 0.5 ? 1 : 0) : Math.max(0, Math.min(1, p * 1.6));
+    c = c * c * (3 - 2 * c);
+    root.style.setProperty('--c', c.toFixed(4));
+    var mid = innerHeight * 0.5, cur = '';
+    rooms.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.dataset.room; });
+    if (cur !== last) { roomEl.textContent = cur; last = cur; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
