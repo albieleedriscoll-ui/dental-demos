@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Chelwood Dental Care · Moortown, North Leeds</title>
+<meta name="description" content="Chelwood Dental Care, 21 Chelwood Drive, Moortown. An independent, family-run practice just off Street Lane for Denplan, private and NHS patients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23C2621E'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,380;0,6..72,460;1,6..72,380&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #F6F2EC;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #1E2A33;
+    --sc-ink-soft:   #52606B;
+    --sc-accent:     #B0531A;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Newsreader", Georgia, serif;
+    --sc-font-text:    "Jost", system-ui, sans-serif;
+    --slate: #5F7182;
+    --rule: color-mix(in oklab, var(--sc-ink) 14%, transparent);
+  }
+  html, body { background: var(--sc-canvas); color: var(--sc-ink); }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  .sc-display { font-weight: 380; letter-spacing: -0.018em; }
+  .sc-display em { font-style: italic; color: var(--sc-accent); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: 0.5rem 0.75rem; border-radius: 4px; }
+
+  /* ---------- Fixed minimal bar: wordmark and one CTA ---------- */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem clamp(1rem, 3vw, 2.5rem); background: color-mix(in oklab, var(--sc-canvas) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .bar__mark { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .bar__mark img { height: 2.3rem; width: auto; display: block; filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+  .bar__mark span { font: 500 var(--sc-t-xs)/1.2 var(--sc-font-text); color: var(--sc-ink-soft); letter-spacing: 0.04em; }
+  .bar__right { display: flex; align-items: center; gap: 1.2rem; }
+  .bar__tel { font: 500 var(--sc-t-sm)/1 var(--sc-font-text); text-decoration: none; color: var(--sc-ink); }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.3rem; border-radius: 999px; background: var(--sc-ink); color: #fff; text-decoration: none; font: 500 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: 0.02em; box-shadow: 0 12px 24px -14px rgba(30,42,51,.8); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--sc-accent); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .btn--sm { padding: 0.7rem 1.05rem; }
+
+  /* ---------- Act 1 · Arrival: three planes ---------- */
+  .arrive { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: end; padding: 6.5rem clamp(1.25rem, 4vw, 4rem) clamp(2.5rem, 7vh, 5rem); gap: clamp(1.5rem, 4vw, 4rem); overflow: clip; }
+  .arrive__far { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; margin: 0; z-index: 0; }
+  .arrive__far img { width: 100%; height: 112%; object-fit: cover; object-position: 50% 40%; display: block; }
+  .arrive__far::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sc-canvas) 0%, color-mix(in oklab, var(--sc-canvas) 40%, transparent) 26%, transparent 55%); }
+  .arrive__copy { position: relative; z-index: 2; padding-bottom: 1rem; }
+  .arrive h1 { margin: 0; font-size: var(--sc-t-4xl); line-height: 0.96; max-width: 11ch; text-wrap: balance; }
+  .arrive .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink-soft); max-width: 34ch; }
+  .arrive .actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; }
+  .quiet { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .arrive__near { position: absolute; z-index: 3; left: 47%; bottom: -3rem; width: clamp(11rem, 17vw, 16rem); margin: 0; border-radius: 10rem 10rem 0.6rem 0.6rem; overflow: hidden; box-shadow: 0 2px 6px rgba(30,42,51,.08), 0 40px 70px -30px rgba(30,42,51,.6); background: #fff; padding: 0.45rem 0.45rem 0; }
+  .arrive__near img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; border-radius: 10rem 10rem 0 0; }
+  .arrive__near figcaption { font-size: 0.72rem; color: var(--sc-ink-soft); padding: 0.5rem 0.3rem 0.6rem; }
+  .where { position: absolute; z-index: 2; right: clamp(1.25rem, 4vw, 4rem); bottom: clamp(2.5rem, 7vh, 5rem); background: color-mix(in oklab, #fff 92%, transparent); padding: 0.9rem 1.1rem; border-radius: 0.6rem; font-size: var(--sc-t-xs); line-height: 1.5; max-width: 16rem; box-shadow: 0 20px 40px -30px rgba(30,42,51,.7); }
+  .where b { display: block; font-weight: 600; font-size: var(--sc-t-sm); }
+
+  /* ---------- Act 2 · Welcome, in their own words ---------- */
+  .welcome { padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 4vw, 4rem); }
+  .welcome__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 78rem; margin: 0 auto; align-items: start; }
+  .welcome h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .lines { list-style: none; margin: 0; padding: 0; }
+  .lines li { padding: 1.4rem 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  .lines li:last-child { border-bottom: 1px solid var(--rule); }
+  .lines b { font: 500 var(--sc-t-xs)/1.4 var(--sc-font-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent); padding-top: 0.35rem; }
+  .lines p { margin: 0; font: 380 var(--sc-t-xl)/1.25 var(--sc-font-display); }
+  .lines p small { display: block; font: 400 var(--sc-t-sm)/1.5 var(--sc-font-text); color: var(--sc-ink-soft); margin-top: 0.5rem; }
+
+  /* ---------- Act 3 · The people (peak): a pinned deal ---------- */
+  .people [data-sc-stage] { background: #1E2A33; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: 5rem clamp(1.25rem, 4vw, 4rem) 2rem; }
+  .people__copy h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 10ch; color: #F6F2EC; }
+  .people__copy p { color: #C9D1D8; max-width: 34ch; margin: 1.1rem 0 0; }
+  .people__now { margin-top: 1.6rem; min-height: 6.5rem; }
+  .people__now b { display: block; font: 380 var(--sc-t-2xl)/1 var(--sc-font-display); color: #fff; }
+  .people__now span { display: block; margin-top: 0.4rem; color: #F2B58A; font-weight: 500; font-size: var(--sc-t-sm); }
+  .people__now small { display: block; margin-top: 0.35rem; color: #C9D1D8; font-size: var(--sc-t-xs); max-width: 40ch; }
+  .deck { position: relative; height: min(70vh, 40rem); }
+  .card { position: absolute; left: 50%; top: 50%; width: clamp(10rem, 19vw, 16.5rem); margin: 0; background: #fff; padding: 0.5rem 0.5rem 0.75rem; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 34px 60px -28px rgba(0,0,0,.7); transform: translate(-50%, -50%) translate(calc(var(--x, 0) * 1px), calc(var(--y, 0) * 1px + var(--lift, 120) * 1vh)) rotate(calc(var(--r, 0) * 1deg)); opacity: var(--o, 0); will-change: transform, opacity; }
+  .card img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; border-radius: 0.3rem; background: #eee; }
+  .card figcaption { padding: 0.55rem 0.2rem 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .card figcaption b { display: block; color: var(--sc-ink); font-weight: 600; font-size: var(--sc-t-sm); }
+  .reduce .deck { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  .reduce .card { position: static; transform: none; opacity: 1; width: auto; }
+
+  /* ---------- Act 4 · Plain prices ---------- */
+  .prices { padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 4vw, 4rem); }
+  .prices__grid { max-width: 78rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prices h2 { margin: 0 0 0.6rem; font-size: var(--sc-t-3xl); line-height: 1; }
+  .prices .sub { color: var(--sc-ink-soft); max-width: 46ch; margin: 0 0 2rem; }
+  .fee-group { margin: 0 0 1.6rem; }
+  .fee-group h3 { margin: 0 0 0.3rem; font: 500 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent); }
+  .fees { list-style: none; margin: 0; padding: 0; }
+  .fees li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  .fees .p { font: 380 var(--sc-t-lg)/1 var(--sc-font-display); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .fees .p i { font: 400 var(--sc-t-xs)/1 var(--sc-font-text); font-style: normal; color: var(--sc-ink-soft); margin-right: 0.3rem; }
+  .fees small { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); margin-left: 0.4rem; }
+  .plan { position: sticky; top: 6rem; background: var(--sc-ink); color: #F6F2EC; border-radius: 0.8rem; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 40px 70px -40px rgba(30,42,51,.9); }
+  .plan .tag { font: 500 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.08em; text-transform: uppercase; color: #F2B58A; margin: 0; }
+  .plan .num { font: 380 clamp(3.4rem, 2.4rem + 4vw, 6rem)/0.9 var(--sc-font-display); margin: 0.9rem 0 0; letter-spacing: -0.03em; }
+  .plan .num small { font: 400 var(--sc-t-base)/1 var(--sc-font-text); color: #C9D1D8; letter-spacing: 0; margin-left: 0.4rem; }
+  .plan ul { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+  .plan li { padding: 0.6rem 0; border-top: 1px solid rgba(255,255,255,.14); font-size: var(--sc-t-sm); }
+  .plan p { font-size: var(--sc-t-xs); color: #C9D1D8; margin: 1rem 0 0; }
+  .plan .btn { background: #F6F2EC; color: var(--sc-ink); margin-top: 1.2rem; }
+  .plan .btn:hover { background: #F2B58A; }
+  .note { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 60ch; margin-top: 1.4rem; }
+
+  /* ---------- Act 5 · Close: the door, and whether it's open ---------- */
+  .close [data-sc-stage] { display: grid; align-content: center; padding: 5rem clamp(1.25rem, 4vw, 4rem) 1.2rem; }
+  .close__in { max-width: 78rem; width: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .close h2 { margin: 0; font-size: var(--sc-t-4xl); line-height: 0.95; max-width: 9ch; }
+  .close .lead { color: var(--sc-ink-soft); max-width: 36ch; margin: 1.1rem 0 1.6rem; font-size: var(--sc-t-lg); }
+  .close .btn { font-size: var(--sc-t-base); padding: 1.05rem 1.6rem; }
+  .close .alt { margin-top: 1.1rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .door { background: #fff; border-radius: 0.8rem; padding: clamp(1.2rem, 2.6vw, 1.8rem); box-shadow: 0 1px 0 var(--rule), 0 30px 60px -40px rgba(30,42,51,.6); }
+  .door__status { display: flex; align-items: center; gap: 0.7rem; font: 380 var(--sc-t-xl)/1.15 var(--sc-font-display); margin: 0; }
+  .door__dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #9AA5AE; flex: none; box-shadow: 0 0 0 5px color-mix(in oklab, #9AA5AE 25%, transparent); }
+  .door[data-state="open"] .door__dot { background: #2F8A57; box-shadow: 0 0 0 5px color-mix(in oklab, #2F8A57 22%, transparent); }
+  .door[data-state="lunch"] .door__dot { background: #C2621E; box-shadow: 0 0 0 5px color-mix(in oklab, #C2621E 22%, transparent); }
+  .door__sub { margin: 0.5rem 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .week { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  .week li { display: grid; grid-template-columns: 2.6rem 1fr 6.2rem; gap: 0.7rem; align-items: center; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .week li.today { color: var(--sc-ink); font-weight: 600; }
+  .track { position: relative; height: 0.55rem; background: #EEE9E2; border-radius: 99px; overflow: hidden; }
+  .track i { position: absolute; top: 0; bottom: 0; background: var(--slate); border-radius: 99px; }
+  .today .track i { background: var(--sc-ink); }
+  .track .now { position: absolute; top: -0.2rem; bottom: -0.2rem; width: 2px; background: var(--sc-accent); }
+  .week span:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .door__foot { margin: 1rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .foot { max-width: 78rem; width: 100%; margin: clamp(2rem, 6vh, 3.5rem) auto 0; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  @media (max-width: 899px) {
+    .bar__mark span, .bar__tel { display: none; }
+    .bar__mark img { height: 1.9rem; }
+    .arrive { grid-template-columns: 1fr; align-items: start; padding-top: 5.5rem; min-height: auto; padding-bottom: 0; }
+    .arrive__far { position: relative; width: auto; height: 52vh; margin: 0 -1.25rem; order: 2; }
+    .arrive__far img { height: 100%; }
+    .arrive__far::after { background: linear-gradient(180deg, var(--sc-canvas) 0%, transparent 30%); }
+    .arrive__near { left: auto; right: 1.25rem; bottom: 1.25rem; width: 8.5rem; }
+    .arrive__near figcaption { display: none; }
+    .where { position: static; order: 3; max-width: none; margin: 0 0 2rem; box-shadow: none; padding: 1rem 0; background: none; border-bottom: 1px solid var(--rule); }
+    .welcome__grid, .prices__grid, .close__in { grid-template-columns: 1fr; }
+    .lines li { grid-template-columns: 1fr; gap: 0.3rem; }
+    .people [data-sc-stage] { grid-template-columns: 1fr; align-content: start; padding-top: 4.6rem; gap: 0.5rem; }
+    .people__copy p { display: none; }
+    .people__now { min-height: 5.6rem; margin-top: 0.8rem; }
+    .deck { height: 54vh; }
+    .card { width: 11.5rem; }
+    .reduce .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reduce .people__copy p { display: block; }
+    .plan { position: static; }
+    .close [data-sc-stage] { padding-top: 4.2rem; align-content: start; }
+    .close h2 { font-size: var(--sc-t-3xl); }
+    .close .lead { margin-bottom: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#welcome">Skip to the content</a>
+<span data-sc-progress></span>
+
+<header class="bar">
+  <a class="bar__mark" href="#top"><img src="photos/logo.png" width="751" height="288" alt="Chelwood Dental Care"><span>Moortown, North Leeds</span></a>
+  <div class="bar__right">
+    <a class="bar__tel" href="tel:01132668459">0113 266 8459</a>
+    <a class="btn btn--sm" href="https://chelwood-dental-care.portal.dental/" rel="noopener" target="_blank">Book online</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1 · Arrival. Far: the practice front. Mid: the headline. Near: the flowers by the door. -->
+  <section class="arrive" data-sc-act="flow" data-sc-drift="#F6F2EC">
+    <figure class="arrive__far" data-sc-parallax="-0.5"><img src="photos/gallery.jpg" width="1400" height="943" alt="The front of Chelwood Dental Care on Chelwood Drive"></figure>
+    <div class="arrive__copy">
+      <h1 class="sc-display">Your dentist, just off <em>Street Lane.</em></h1>
+      <p class="lead">An independent, family-run practice in Moortown for Denplan, private and NHS patients. Routine care for the whole family, and the treatments you might want next.</p>
+      <div class="actions">
+        <a class="btn" href="https://chelwood-dental-care.portal.dental/" rel="noopener" target="_blank">Book online</a>
+        <a class="quiet" href="#people">Meet the team first</a>
+      </div>
+    </div>
+    <figure class="arrive__near" data-sc-parallax="0.5"><img src="photos/front.jpg" width="900" height="1200" alt="Orange and yellow flowers at the front of the practice"><figcaption>Flowers by the front door</figcaption></figure>
+    <p class="where"><b>21 Chelwood Drive</b>Moortown, Leeds LS8 2AT. On-site parking, and buses along Street Lane.</p>
+  </section>
+
+  <!-- 2 · Welcome, in their own words -->
+  <section class="welcome" id="welcome" data-sc-act="flow" data-sc-drift="#FBF8F4">
+    <div class="welcome__grid">
+      <h2 class="sc-display" data-sc-in>Choosing a new dentist is a big decision.</h2>
+      <ul class="lines" data-sc-in data-sc-stagger="90">
+        <li><b>Who it’s for</b><p>The whole family.<small>Routine and preventative dentistry for adults and children, and children encouraged to start coming from a very young age.</small></p></li>
+        <li><b>How you pay</b><p>Denplan, private or NHS.<small>New private and Denplan patients are welcome. NHS places are full for now. New children are welcome when a parent is already a patient.</small></p></li>
+        <li><b>If it hurts</b><p>Same-day emergency appointments.<small>Kept free for toothache, swelling, broken teeth and lost fillings or crowns, for new and existing patients.</small></p></li>
+        <li><b>And next</b><p>Whitening, straightening and facial aesthetics.<small>Home whitening, Invisalign clear aligners and fixed braces, alongside fillings, crowns and root canal treatment.</small></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · The people. The peak: the team is dealt onto the table one by one. -->
+  <section class="people" id="people" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#1E2A33">
+    <div data-sc-stage>
+      <div class="people__copy">
+        <h2 class="sc-display">The people in the room.</h2>
+        <p>Dentists, nurses and the practice manager you’ll meet at Chelwood. Amy, who runs the practice, has been here for over twenty years.</p>
+        <div class="people__now" aria-live="polite"><b id="pn-name">Debbie Bennett</b><span id="pn-role">Principal dentist</span><small id="pn-line">Leeds graduate, 2011. Also leads facial aesthetics.</small></div>
+      </div>
+      <div class="deck" id="deck">
+        <figure class="card" data-name="Debbie Bennett" data-role="Principal dentist" data-line="Leeds graduate, 2011. BChD MFDS RCPS(Glas) PG Cert (Endo). Also leads facial aesthetics."><img src="photos/debbie.jpg" width="600" height="760" alt="Debbie Bennett"><figcaption><b>Debbie Bennett</b>Principal dentist</figcaption></figure>
+        <figure class="card" data-name="Rebecca Edwards" data-role="Associate dentist" data-line="Leeds graduate, with postgraduate certificates in root canal treatment and orthodontics."><img src="photos/rebecca.jpg" width="600" height="760" alt="Rebecca Edwards"><figcaption><b>Rebecca Edwards</b>Associate dentist</figcaption></figure>
+        <figure class="card" data-name="Davinder Dhanjal" data-role="Associate dentist" data-line="Joined in October 2022. Postgraduate certificates in implants and restorative dentistry."><img src="photos/davinder.jpg" width="600" height="760" alt="Davinder Dhanjal"><figcaption><b>Davinder Dhanjal</b>Associate dentist</figcaption></figure>
+        <figure class="card" data-name="Meg Liddicott" data-role="Associate dentist" data-line="Postgraduate certificate in aesthetic restorative dentistry. Also offers facial aesthetics."><img src="photos/meg.jpg" width="600" height="760" alt="Meg Liddicott"><figcaption><b>Meg Liddicott</b>Associate dentist</figcaption></figure>
+        <figure class="card" data-name="Joanna Kay" data-role="Associate dentist" data-line="Passionate about helping patients who feel nervous about the dentist feel at ease."><img src="photos/joanna.jpg" width="600" height="760" alt="Joanna Kay"><figcaption><b>Joanna Kay</b>Associate dentist</figcaption></figure>
+        <figure class="card" data-name="Louise Duckworth" data-role="Dental nurse" data-line="A dental nurse for over 20 years."><img src="photos/louise.jpg" width="600" height="760" alt="Louise Duckworth"><figcaption><b>Louise Duckworth</b>Dental nurse</figcaption></figure>
+        <figure class="card" data-name="Bushra Arif" data-role="Dental nurse" data-line="Started as an apprentice and stayed on after qualifying. A calm, friendly presence in surgery."><img src="photos/bushra.jpg" width="600" height="760" alt="Bushra Arif"><figcaption><b>Bushra Arif</b>Dental nurse</figcaption></figure>
+        <figure class="card" data-name="Tyler Govell" data-role="Dental nurse" data-line="Joined as an apprentice in August 2022 and qualified with the practice."><img src="photos/tyler.jpg" width="600" height="760" alt="Tyler Govell"><figcaption><b>Tyler Govell</b>Dental nurse</figcaption></figure>
+        <figure class="card" data-name="Amy Spurr" data-role="Practice manager" data-line="Part of the team at Chelwood for over 20 years."><img src="photos/amy.jpg" width="600" height="760" alt="Amy Spurr"><figcaption><b>Amy Spurr</b>Practice manager</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Plain prices -->
+  <section class="prices" id="prices" data-sc-act="flow" data-sc-drift="#F6F2EC">
+    <div class="prices__grid">
+      <div>
+        <h2 class="sc-display" data-sc-in>What it costs, before you sit down.</h2>
+        <p class="sub" data-sc-in>Private fees from the practice’s fee guide. Every cost is discussed first, with a written estimate.</p>
+        <div data-sc-in data-sc-stagger="45">
+          <div class="fee-group"><h3>Consultations</h3><ul class="fees">
+            <li><span>New patient consultation</span><span class="p">£80</span></li>
+            <li><span>Routine examination</span><span class="p">£75</span></li></ul></div>
+          <div class="fee-group"><h3>Hygiene</h3><ul class="fees">
+            <li><span>Scale and polish<small>30 mins</small></span><span class="p">£84</span></li>
+            <li><span>Airflow<small>40 mins</small></span><span class="p">£98</span></li></ul></div>
+          <div class="fee-group"><h3>Restorative</h3><ul class="fees">
+            <li><span>Fillings</span><span class="p"><i>from</i>£140</span></li>
+            <li><span>Root canal treatment</span><span class="p"><i>from</i>£450</span></li>
+            <li><span>Crown</span><span class="p"><i>from</i>£690</span></li>
+            <li><span>Bridge</span><span class="p"><i>from</i>£800</span></li></ul></div>
+          <div class="fee-group"><h3>Cosmetic and straightening</h3><ul class="fees">
+            <li><span>Composite bonding<small>per tooth</small></span><span class="p"><i>from</i>£300</span></li>
+            <li><span>Home whitening</span><span class="p">£375</span></li>
+            <li><span>Porcelain veneers</span><span class="p"><i>from</i>£690</span></li>
+            <li><span>Fixed braces</span><span class="p"><i>from</i>£2,750</span></li>
+            <li><span>Clear aligners (Invisalign)</span><span class="p">£3,600</span></li></ul></div>
+          <div class="fee-group"><h3>Dentures</h3><ul class="fees">
+            <li><span>Partial</span><span class="p"><i>from</i>£650</span></li>
+            <li><span>Full</span><span class="p"><i>from</i>£785</span></li></ul></div>
+        </div>
+        <p class="note">Appointments not kept, or cancelled with less than 24 hours’ notice, may be charged for. Facial aesthetics: botulinum toxin from £180, soft tissue fillers from £250, polynucleotides from £275.</p>
+      </div>
+      <aside class="plan" data-sc-reveal="up" data-sc-reveal-at="0.05 0.35">
+        <p class="tag">The most popular way to pay</p>
+        <p class="num">£21.50<small>a month</small></p>
+        <p style="margin-top:0.6rem;color:#F6F2EC;font-size:var(--sc-t-sm)">The practice’s most popular Denplan plan includes:</p>
+        <ul>
+          <li>2 check-ups a year</li>
+          <li>2 hygiene treatments a year</li>
+          <li>15% off general dental treatment and teeth whitening</li>
+          <li>Optional worldwide cover for dental injury and emergencies</li>
+        </ul>
+        <p>Denplan Essentials and Denplan Care are both available. The usual £15 registration fee is currently free.</p>
+        <a class="btn" href="https://chelwood-dental-care.portal.dental/" rel="noopener" target="_blank">Book a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5 · Close: the door, and whether it's open right now -->
+  <section class="close" id="visit" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#EFE8DF">
+    <div data-sc-stage data-sc-spotlight>
+      <div class="close__in">
+        <div>
+          <h2 class="sc-display">Come and see us.</h2>
+          <p class="lead">Book a new patient appointment online, or call the team at the practice.</p>
+          <a class="btn" href="https://chelwood-dental-care.portal.dental/" rel="noopener" target="_blank" data-sc-magnet="0.22">Book online</a>
+          <p class="alt">Or call <a href="tel:01132668459">0113 266 8459</a> · <a href="mailto:hello@chelwooddentalleeds.co.uk">hello@chelwooddentalleeds.co.uk</a></p>
+        </div>
+        <div class="door" id="door" data-state="closed">
+          <p class="door__status"><span class="door__dot" aria-hidden="true"></span><span id="door-status">Opening hours</span></p>
+          <p class="door__sub" id="door-sub">Monday to Friday, closed for lunch from 1 to 2.</p>
+          <ul class="week" id="week"></ul>
+          <p class="door__foot">Worked out from the practice’s opening hours, in UK time. Out of hours, call 111.</p>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>Chelwood Dental Care, 21 Chelwood Drive, Moortown, Leeds LS8 2AT</span>
+        <span>Concept redesign, not the practice’s official website. Details taken from chelwooddentalleeds.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- The deal: cards land on the table as the pinned act advances ---- */
+  var people = document.getElementById('people');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#deck .card'));
+  var nName = document.getElementById('pn-name'), nRole = document.getElementById('pn-role'), nLine = document.getElementById('pn-line');
+  var lastIdx = -1;
+  if (reduce) document.body.classList.add('reduce');
+  function layout() {
+    var w = document.getElementById('deck').clientWidth, h = document.getElementById('deck').clientHeight;
+    var phone = innerWidth < 900;
+    var sx = phone ? w * 0.28 : w * 0.34, sy = phone ? h * 0.2 : h * 0.24;
+    cards.forEach(function (c, i) {
+      // the first card lands centre; the rest fan round it in a loose oval
+      var a = (i - 1) / (cards.length - 1) * Math.PI * 2 - Math.PI / 2;
+      var x = i === 0 ? 0 : Math.cos(a) * sx, y = i === 0 ? 0 : Math.sin(a) * sy;
+      c._x = x; c._y = y; c._r = i === 0 ? 0 : ((i * 37) % 11) - 5;
+      c.style.zIndex = i + 1;
+    });
+  }
+  function deal() {
+    if (reduce) return;
+    var p = parseFloat(getComputedStyle(people).getPropertyValue('--sc-p')) || 0;
+    var r = people.getBoundingClientRect();
+    if (r.top > innerHeight) p = 0;
+    var n = cards.length, idx = 0;
+    cards.forEach(function (c, i) {
+      var start = 0.02 + i * (0.72 / n), t = Math.max(0, Math.min(1, (p - start) / 0.11));
+      t = 1 - Math.pow(1 - t, 3);
+      if (t > 0.5) idx = i;
+      c.style.setProperty('--o', t > 0 ? Math.min(1, t * 1.6).toFixed(3) : '0');
+      c.style.setProperty('--lift', ((1 - t) * 70).toFixed(2));
+      c.style.setProperty('--x', (c._x * t).toFixed(1));
+      c.style.setProperty('--y', (c._y * t).toFixed(1));
+      c.style.setProperty('--r', (c._r * t + (1 - t) * 14).toFixed(2));
+    });
+    if (idx !== lastIdx) {
+      lastIdx = idx; var c = cards[idx];
+      nName.textContent = c.dataset.name; nRole.textContent = c.dataset.role; nLine.textContent = c.dataset.line;
+    }
+  }
+  layout(); deal();
+  addEventListener('resize', function () { layout(); deal(); });
+  (function loop() { deal(); requestAnimationFrame(loop); })();
+
+  /* ---- The signature: is the door open right now? ---- */
+  // Practice hours from chelwooddentalleeds.co.uk, in minutes after midnight. Lunch 13.00 to 14.00.
+  var H = { 1: [[510, 780], [840, 1080]], 2: [[510, 780], [840, 1080]], 3: [[510, 780], [840, 1080]], 4: [[510, 780], [840, 1080]], 5: [[510, 780], [840, 1020]], 6: [], 0: [] };
+  var NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var OPEN = 480, SPAN = 600; // the bar runs 8.00 to 18.00
+  function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, s = h > 12 ? h - 12 : h; return s + (mm ? '.' + (mm < 10 ? '0' : '') + mm : '') + (h >= 12 ? 'pm' : 'am'); }
+  function london() {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var o = {}; parts.forEach(function (x) { o[x.type] = x.value; });
+    return { d: NAMES.indexOf(o.weekday.slice(0, 3)), m: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+  }
+  function nextOpen(d, m) {
+    for (var k = 0; k < 8; k++) {
+      var dd = (d + k) % 7, sl = H[dd];
+      for (var j = 0; j < sl.length; j++) if (k > 0 || sl[j][0] > m) return { k: k, d: dd, m: sl[j][0] };
+    }
+  }
+  function door() {
+    var now = london(), el = document.getElementById('door');
+    var st = document.getElementById('door-status'), sub = document.getElementById('door-sub');
+    var sl = H[now.d] || [], state = 'closed';
+    for (var j = 0; j < sl.length; j++) if (now.m >= sl[j][0] && now.m < sl[j][1]) { state = 'open'; st.textContent = 'Open now'; sub.textContent = 'Until ' + fmt(sl[j][1]) + ' today. The team can answer the phone.'; }
+    if (state !== 'open' && sl.length && now.m >= sl[0][1] && now.m < sl[1][0]) { state = 'lunch'; st.textContent = 'Closed for lunch'; sub.textContent = 'Back at ' + fmt(sl[1][0]) + '. You can still book online.'; }
+    if (state === 'closed') {
+      var n = nextOpen(now.d, now.m);
+      st.textContent = 'Closed right now';
+      sub.textContent = 'Opens ' + (n.k === 0 ? 'today' : n.k === 1 ? 'tomorrow' : LONG[n.d]) + ' at ' + fmt(n.m) + '. You can still book online.';
+    }
+    el.dataset.state = state;
+    var week = document.getElementById('week'), html = '';
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+      var s = H[d], bars = s.map(function (x) { return '<i style="left:' + ((x[0] - OPEN) / SPAN * 100) + '%;width:' + ((x[1] - x[0]) / SPAN * 100) + '%"></i>'; }).join('');
+      if (d === now.d && now.m >= OPEN && now.m <= OPEN + SPAN) bars += '<b class="now" style="left:' + ((now.m - OPEN) / SPAN * 100) + '%"></b>';
+      var label = s.length ? fmt(s[0][0]) + ' to ' + fmt(s[s.length - 1][1]) : 'Closed';
+      html += '<li class="' + (d === now.d ? 'today' : '') + '"><span>' + NAMES[d] + '</span><span class="track">' + bars + '</span><span>' + label + '</span></li>';
+    });
+    week.innerHTML = html;
+  }
+  door(); setInterval(door, 30000);
+})();
+</script>
+</body>
+</html>
