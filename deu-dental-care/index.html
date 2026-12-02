@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Deu Dental Care · Private dentist, Headingley</title>
+<meta name="description" content="Deu Dental Care, 10 Otley Road, Headingley. New private patients typically seen within 24 to 48 hours, with plain fees and a membership plan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D9531E'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #F3EFE8;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #15171A;
+    --sc-ink-soft:   #4E535A;
+    --sc-accent:     #C2461A;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --sc-font-text:    "Inter Tight", system-ui, sans-serif;
+    --rule: color-mix(in oklab, currentColor 18%, transparent);
+    --gut: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  html, body { background: var(--sc-canvas); color: var(--sc-ink); }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: 0.5rem 0.75rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .d { font-family: var(--sc-font-display); font-variation-settings: "opsz" 96; font-weight: 800; letter-spacing: -0.055em; line-height: 0.82; margin: 0; }
+  .small { font: 500 var(--sc-t-xs)/1.45 var(--sc-font-text); letter-spacing: 0.02em; }
+  .caps { font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* ---------- 1 · The day (hero) ---------- */
+  .hero [data-sc-stage] { padding: var(--gut); display: grid; grid-template-rows: auto 1fr auto; }
+  .mast { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .mast__word { font: 800 clamp(1.6rem, 1rem + 2.4vw, 3rem)/1 var(--sc-font-display); letter-spacing: -0.04em; margin: 0; }
+  .mast__word span { color: var(--sc-accent); }
+  .mast a { font: 500 var(--sc-t-sm)/1 var(--sc-font-text); }
+  .day { align-self: center; position: relative; }
+  .day__big { font-size: clamp(5rem, 24vw, 26rem); transform-origin: 0 60%; transform: scale(calc(1 - var(--sc-p, 0) * 0.42)); white-space: nowrap; }
+  .day__big span { color: var(--sc-accent); }
+  .day h1 { font: 600 var(--sc-t-xl)/1.15 var(--sc-font-display); letter-spacing: -0.02em; margin: clamp(0.6rem, 2vh, 1.4rem) 0 0; max-width: 24ch; }
+  .day h1 em { font-style: normal; color: var(--sc-accent); }
+  .day__how { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.2rem; align-items: baseline; }
+  .day__how a { font: 600 var(--sc-t-lg)/1 var(--sc-font-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: var(--sc-accent); }
+  .day__note { max-width: 46ch; color: var(--sc-ink-soft); margin: 0; }
+
+  /* ---------- 2 · Where (orange ground) ---------- */
+  .where { padding: clamp(5rem, 14vh, 9rem) var(--gut); color: #1A0E08; }
+  .where__big { font-size: clamp(4rem, 15vw, 15rem); }
+  .where__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: clamp(2rem, 6vh, 4rem); border-top: 2px solid #1A0E08; padding-top: 1.2rem; }
+  .where__grid p { margin: 0.5rem 0 0; font-size: var(--sc-t-sm); line-height: 1.5; max-width: 30ch; }
+  .soon { margin-top: clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .soon__big { font-size: clamp(3rem, 9vw, 9rem); }
+  .soon ul { margin: 0; padding: 0; list-style: none; font-size: var(--sc-t-base); }
+  .soon li { padding: 0.55rem 0; border-bottom: 1px solid rgba(26,14,8,.3); }
+
+  /* ---------- 3 · The names (peak, ink ground) ---------- */
+  .names [data-sc-stage] { background: #15171A; padding: clamp(4.5rem, 10vh, 6rem) var(--gut) var(--gut); color: #F3EFE8; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+  .names__head { display: flex; justify-content: space-between; gap: 2rem; align-items: end; flex-wrap: wrap; }
+  .names__head .caps { color: #F0A27F; }
+  .names__head p.small { color: #B9BDC2; max-width: 36ch; margin: 0; }
+  .roll-win { overflow: hidden; min-height: 0; margin-top: 1rem; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
+  .roll { list-style: none; margin: 0; padding: 0; transform: translateY(calc(var(--top, 30vh) - var(--sc-p, 0) * var(--roll, 120vh))); }
+  .reduce .roll-win { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .roll li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: 1rem 2rem; align-items: baseline; padding: 0.35rem 0; border-bottom: 1px solid rgba(243,239,232,.14); opacity: calc(0.32 + var(--hi, 0) * 0.68); }
+  .roll .nm { font: 800 clamp(2rem, 1rem + 4.6vw, 6.2rem)/0.95 var(--sc-font-display); letter-spacing: -0.05em; display: flex; align-items: center; gap: 0.25em; min-width: 0; }
+  .roll .nm img { width: 0.78em; height: 0.78em; border-radius: 50%; object-fit: cover; flex: none; filter: grayscale(calc(1 - var(--hi, 0))); }
+  .roll .nm span { overflow-wrap: anywhere; }
+  .roll .rl { font: 500 var(--sc-t-sm)/1.4 var(--sc-font-text); color: #D4D7DA; }
+  .roll .rl b { display: block; color: #F0A27F; font-weight: 600; }
+  .roll .rl small { display: block; color: #9EA3A9; font-size: var(--sc-t-xs); margin-top: 0.2rem; }
+  .reduce .roll { transform: none; }
+  .reduce .roll li { opacity: 1; }
+
+  /* ---------- 4 · The fees (paper ground) ---------- */
+  .fees { padding: clamp(5rem, 14vh, 9rem) var(--gut); }
+  .fees__big { font-size: clamp(3.5rem, 12vw, 12rem); }
+  .fees__big span { color: var(--sc-accent); }
+  .fees__lead { max-width: 52ch; color: var(--sc-ink-soft); margin: 1.6rem 0 0; }
+  .plan { margin-top: clamp(2.5rem, 7vh, 4.5rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 3rem; align-items: end; border-top: 2px solid var(--sc-ink); padding-top: 1.5rem; }
+  .plan__num { font-size: clamp(4rem, 10vw, 10rem); }
+  .plan__num small { font: 600 var(--sc-t-base)/1 var(--sc-font-text); letter-spacing: 0; margin-left: 0.3rem; }
+  .plan ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; font-size: var(--sc-t-sm); }
+  .plan li { padding: 0.45rem 0; break-inside: avoid; border-bottom: 1px solid var(--rule); }
+  .table { width: 100%; border-collapse: collapse; margin-top: clamp(2.5rem, 7vh, 4rem); font-variant-numeric: tabular-nums lining-nums; }
+  .table caption { text-align: left; padding-bottom: 0.8rem; }
+  .table th, .table td { text-align: left; padding: 0.7rem 0.5rem 0.7rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .table thead th { font: 600 var(--sc-t-xs)/1.2 var(--sc-font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .table td:nth-child(n+2), .table th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+  .table td:nth-child(2) { font: 600 var(--sc-t-lg)/1 var(--sc-font-display); letter-spacing: -0.02em; }
+  .table td:nth-child(3) { color: var(--sc-accent); font-weight: 600; }
+  .table i { font-style: normal; font-weight: 400; color: var(--sc-ink-soft); font-size: var(--sc-t-xs); }
+  .fine { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin-top: 1.2rem; max-width: 70ch; }
+
+  /* ---------- 5 · Close: the smallest type on the site ---------- */
+  .close [data-sc-stage] { padding: var(--gut); display: grid; align-content: center; justify-items: start; }
+  .close__in { max-width: 34rem; }
+  .close p { margin: 0 0 0.9rem; font-size: var(--sc-t-sm); line-height: 1.6; }
+  .close .go { font: 600 var(--sc-t-base)/1.3 var(--sc-font-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: var(--sc-accent); }
+  .close dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1.2rem; font-size: var(--sc-t-xs); margin: 1.6rem 0 0; color: var(--sc-ink-soft); }
+  .close dd { margin: 0; color: var(--sc-ink); }
+  .foot { margin-top: 2.2rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); font-size: 0.72rem; color: var(--sc-ink-soft); line-height: 1.6; }
+
+  @media (max-width: 899px) {
+    .day__big { font-size: 30vw; }
+    .day h1 { font-size: var(--sc-t-lg); }
+    .where__grid { grid-template-columns: 1fr 1fr; }
+    .soon { grid-template-columns: 1fr; }
+    .roll li { grid-template-columns: 1fr; gap: 0.1rem; padding: 0.55rem 0; }
+    .roll .nm { font-size: clamp(1.9rem, 9vw, 3rem); }
+    .names__head p.small { display: none; }
+    .plan { grid-template-columns: 1fr; }
+    .plan ul { columns: 1; }
+    .table thead th { font-size: 0.62rem; letter-spacing: 0.06em; }
+    .table td:nth-child(2) { font-size: var(--sc-t-base); }
+    .table td, .table th { font-size: var(--sc-t-xs); }
+    .table td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#where">Skip to the content</a>
+<span data-sc-progress></span>
+
+<main id="top">
+
+  <!-- 1 · The day. The word at extreme scale is worked out live from today's date. -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.5" data-sc-drift="#F3EFE8">
+    <div data-sc-stage>
+      <div class="mast">
+        <p class="mast__word">Deu<span>.</span> Dental Care</p>
+        <a href="tel:01132784000">0113 278 4000</a>
+      </div>
+      <div class="day">
+        <p class="d day__big" aria-hidden="true"><span id="day-word">Friday</span>.</p>
+        <h1>New private patients at Deu Dental Care in Headingley are typically seen <em id="day-line">within 24 to 48 hours</em>.</h1>
+        <div class="day__how">
+          <a href="https://uk.dentalhub.online/soe/new/Deu%20Dental%20Care%20Headingley?pid=UKDEU01" rel="noopener" target="_blank">Book online</a>
+          <p class="day__note small" id="day-note">The practice says appointments are typically available within 24 to 48 hours. Not a guarantee: the online diary shows the real times.</p>
+        </div>
+      </div>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- 2 · Where. Hard drift to the orange ground. -->
+  <section class="where" id="where" data-sc-act="flow" data-sc-drift="#E9895A">
+    <p class="d where__big" data-sc-reveal="right" data-sc-reveal-at="0 0.35">10 Otley Road.</p>
+    <div class="where__grid" data-sc-in data-sc-stagger="70">
+      <div><p class="caps">Parking</p><p>Six on-site spaces with disabled bays. Headingley Central, free up to 3 hours, is a few minutes’ walk.</p></div>
+      <div><p class="caps">Access</p><p>Ramped entrance, wide doors, a ground floor surgery, waiting room and toilet.</p></div>
+      <div><p class="caps">Buses and trains</p><p>The 22, 23, 24, 25, 27 and 28 to Headingley Arndale Centre. Burley Park station nearby.</p></div>
+      <div><p class="caps">Hours</p><p>Monday to Friday, 9am to 5.30pm. Alternate Saturdays.</p></div>
+    </div>
+    <div class="soon">
+      <p class="d soon__big" data-sc-reveal="right" data-sc-reveal-at="0.35 0.65">From 11 January, every Saturday.</p>
+      <ul data-sc-in data-sc-stagger="80">
+        <li>Early morning appointments on Mondays</li>
+        <li>Later Monday appointments into the early evening</li>
+        <li>Open every Saturday</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · The names. The peak: the team as a roll call, each name lighting as it passes the centre. -->
+  <section class="names" id="team" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#15171A">
+    <div data-sc-stage>
+      <div class="names__head">
+        <h2 class="caps">Who you’ll see</h2>
+        <p class="small">GDC numbers as the practice lists them. Dr Deu qualified in 1995.</p>
+      </div>
+      <div class="roll-win" id="roll-win"><ol class="roll" id="roll">
+        <li><p class="nm"><img src="photos/jagtar.jpg" width="480" height="620" alt=""><span>Dr Jagtar S Deu</span></p><p class="rl"><b>Principal dentist</b>BDS (Liverpool, 1995), PGC Clin Ed, FHEA<small>GDC 70997</small></p></li>
+        <li><p class="nm"><img src="photos/holly.jpg" width="480" height="620" alt=""><span>Dr Holly Davis</span></p><p class="rl"><b>Associate dentist</b>BChD MChD BSc (Leeds, 2022)<small>GDC 301635</small></p></li>
+        <li><p class="nm"><img src="photos/gurvikram.jpg" width="480" height="620" alt=""><span>Dr Gurvikram Singh</span></p><p class="rl"><b>Dentist</b>BChD MChD BSc<small>GDC 337346</small></p></li>
+        <li><p class="nm"><img src="photos/simna.jpg" width="480" height="620" alt=""><span>Simna Antony</span></p><p class="rl"><b>Dental therapist and hygienist</b>BDS, MSc Advanced General Dental Practice<small>GDC 313587</small></p></li>
+        <li><p class="nm"><img src="photos/syed.jpg" width="480" height="620" alt=""><span>Syed Shareq Ahmed</span></p><p class="rl"><b>Dental therapist</b><small>GDC 323636</small></p></li>
+        <li><p class="nm"><img src="photos/aseer.jpg" width="480" height="620" alt=""><span>Aseer Ahmed</span></p><p class="rl"><b>Dental therapist</b><small>GDC 315873</small></p></li>
+        <li><p class="nm"><img src="photos/olurotimi.jpg" width="480" height="620" alt=""><span>Olurotimi Sotunde</span></p><p class="rl"><b>Dental nurse</b>Mentor and oral health champion<small>GDC 163852</small></p></li>
+        <li><p class="nm"><img src="photos/jasna.jpg" width="480" height="620" alt=""><span>Jasna Nazarudeen</span></p><p class="rl"><b>Dental nurse</b>National Diploma in Dental Nursing, 2025<small>GDC 331906</small></p></li>
+        <li><p class="nm"><img src="photos/alina.jpg" width="480" height="620" alt=""><span>Alina Bastakoti</span></p><p class="rl"><b>Dental nurse</b><small>GDC 334852</small></p></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 4 · The fees -->
+  <section class="fees" id="fees" data-sc-act="flow" data-sc-drift="#F3EFE8">
+    <p class="d fees__big" data-sc-reveal="right" data-sc-reveal-at="0 0.3">£29<span>.99</span></p>
+    <p class="fees__lead" data-sc-in>A new patient examination when you book online. Usually £110.99. Same-day emergency appointments start from £19.99 online.</p>
+
+    <div class="plan" data-sc-in data-sc-stagger="60">
+      <p class="d plan__num">£25<small>a month</small></p>
+      <ul>
+        <li>Two exams and two hygiene visits a year</li>
+        <li>10% off additional treatment</li>
+        <li>Emergency appointments included</li>
+        <li>Priority access</li>
+        <li>£25 to join, on a 12-month rolling contract</li>
+      </ul>
+    </div>
+
+    <table class="table" data-sc-in data-sc-stagger="25">
+      <caption class="caps">Private fees, March 2026</caption>
+      <thead><tr><th scope="col">Treatment</th><th scope="col">Private</th><th scope="col">Plan member</th></tr></thead>
+      <tbody>
+        <tr><td>Routine exam</td><td>£94.99</td><td>Included</td></tr>
+        <tr><td>X-rays <i>from</i></td><td>£20.99</td><td>Included</td></tr>
+        <tr><td>Emergency exam</td><td>£99.99</td><td>Included</td></tr>
+        <tr><td>Hygienist visit <i>from</i></td><td>£80.99</td><td>10% off</td></tr>
+        <tr><td>Tooth-coloured filling <i>from</i></td><td>£159.99</td><td>£139.49</td></tr>
+        <tr><td>Metal filling <i>from</i></td><td>£129.99</td><td>£113.39</td></tr>
+        <tr><td>Tooth extraction <i>from</i></td><td>£209.99</td><td>£188.99</td></tr>
+        <tr><td>Root canal treatment <i>from</i></td><td>£432.99</td><td>£374.40</td></tr>
+        <tr><td>Tooth whitening</td><td>£425.99</td><td>£383.39</td></tr>
+        <tr><td>Crown, inlay or bridge unit <i>from</i></td><td>£809.99</td><td>£674.99</td></tr>
+        <tr><td>Veneers <i>from</i></td><td>£1,199.99</td><td>£1,079.99</td></tr>
+        <tr><td>Partial acrylic denture <i>from</i></td><td>£999.99</td><td>£899.99</td></tr>
+        <tr><td>Full acrylic denture <i>from</i></td><td>£2,078.96</td><td>£1,871.06</td></tr>
+        <tr><td>Invisalign <i>from</i></td><td>£3,000</td><td></td></tr>
+        <tr><td>Implants <i>from</i></td><td>£3,000</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="fine">A guide from the practice’s fee table. Missed or late-cancelled appointments are charged at 50% of the session. 0% interest-free finance is available on treatment over £500, subject to status, over 12, 24 or 36 months.</p>
+  </section>
+
+  <!-- 5 · Close: inverted. The quietest type on the site. -->
+  <section class="close" id="book" data-sc-act="pin" data-sc-span="1.1" data-sc-drift="#FBF9F5">
+    <div data-sc-stage>
+      <div class="close__in">
+        <p>That’s all of it. Pick a time that suits you in the online diary, or ring the practice and the team will find one.</p>
+        <a class="go" href="https://uk.dentalhub.online/soe/new/Deu%20Dental%20Care%20Headingley?pid=UKDEU01" rel="noopener" target="_blank">Book online</a>
+        <dl>
+          <dt>Phone</dt><dd><a href="tel:01132784000">0113 278 4000</a></dd>
+          <dt>Email</dt><dd><a href="mailto:headingley@deuhealth.co.uk">headingley@deuhealth.co.uk</a></dd>
+          <dt>Address</dt><dd>Deu Dental Care, 10 Otley Road, Headingley, Leeds LS6 2AD</dd>
+          <dt>Out of hours</dt><dd>Call the practice and listen to the recorded instructions</dd>
+        </dl>
+        <footer class="foot">Concept redesign, not the practice’s official website. Details taken from deuhealth.co.uk.</footer>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('reduce');
+
+  /* ---- The signature: the hero word is the day you'd typically be seen by ---- */
+  // "Appointments typically available within 24 to 48 hours." Count two working days (Mon to Fri) from today, UK time.
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var wd = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'long' }).format(new Date());
+  var d = DAYS.indexOf(wd), first = null, second = null, k = d;
+  while (second === null) { k = (k + 1) % 7; if (k !== 0 && k !== 6) { if (first === null) first = k; else second = k; } }
+  document.getElementById('day-word').textContent = DAYS[second];
+  document.getElementById('day-line').textContent = 'within 24 to 48 hours, so book today, ' + wd + ', and you could be in the chair by ' + DAYS[first] + ' or ' + DAYS[second];
+
+  /* ---- The roll call: each name lights as it crosses the middle of the screen ---- */
+  var names = document.getElementById('team'), rows = Array.prototype.slice.call(document.querySelectorAll('#roll li'));
+  var roll = document.getElementById('roll');
+  function size() { var w = document.getElementById('roll-win').clientHeight; roll.style.setProperty('--top', (w * 0.4) + 'px'); roll.style.setProperty('--roll', Math.max(0, roll.offsetHeight - w * 0.2) + 'px'); }
+  function light() {
+    if (reduce) return;
+    var mid = innerHeight * 0.55;
+    rows.forEach(function (li) {
+      var r = li.getBoundingClientRect(), c = r.top + r.height / 2;
+      var t = Math.max(0, 1 - Math.abs(c - mid) / (innerHeight * 0.22));
+      li.style.setProperty('--hi', t.toFixed(3));
+    });
+  }
+  size(); addEventListener('resize', size);
+  (function loop() { light(); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
