@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Seacroft Dental Practice · 896 York Road, Leeds</title>
+<meta name="description" content="Seacroft Dental Practice, 896 York Road, Leeds LS14 6HT. Caring for the Seacroft community for over 60 years.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F2D49'/><rect x='5' y='5' width='22' height='22' rx='3' fill='none' stroke='%23D6BC7A' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #F4EFE6;
+    --sc-surface:    #FFFDF8;
+    --sc-ink:        #182330;
+    --sc-ink-soft:   #55606B;
+    --sc-accent:     #0F2D49;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Cormorant Garamond", Georgia, serif;
+    --sc-font-text:    "Figtree", system-ui, sans-serif;
+    --navy: #0F2D49;
+    --navy-2: #13385A;
+    --gold: #D6BC7A;
+    --gold-soft: #E9DCB4;
+    --brick: #7A3E2C;
+    --rule: color-mix(in oklab, var(--sc-ink) 14%, transparent);
+  }
+  html, body { background: var(--sc-canvas); color: var(--sc-ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 500; letter-spacing: -0.01em; }
+  .caps { font-family: "Cinzel", Georgia, serif; font-weight: 500; letter-spacing: 0.08em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: 0.5rem 0.75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.95rem 1.4rem; border-radius: 3px; background: var(--navy); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: 0.02em; border: 1px solid var(--navy); box-shadow: 0 14px 26px -16px rgba(15,45,73,.9); transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--navy-2); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn--gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn--gold:hover { background: var(--gold-soft); }
+  .btn--line { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
+  .btn--line:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+
+  /* ---------- Nav: the hanging sign ---------- */
+  .sign { position: fixed; top: 0; left: clamp(0.9rem, 3vw, 2.4rem); z-index: 50; }
+  .sign__bracket { width: 4.6rem; height: 0.9rem; border-top: 3px solid #1b1b1b; border-left: 3px solid #1b1b1b; margin-left: -0.5rem; border-radius: 2px 0 0 0; position: relative; }
+  .sign__bracket::before, .sign__bracket::after { content: ""; position: absolute; top: -1px; width: 1px; height: 0.95rem; background: #1b1b1b; }
+  .sign__bracket::before { left: 1.15rem; } .sign__bracket::after { left: 3.6rem; }
+  .sign__board { display: block; transform-origin: 50% -0.9rem; transform: rotate(var(--sway, 0deg)); transition: transform 600ms cubic-bezier(.2,.9,.2,1.2); background: var(--navy); color: var(--gold); border: 0; padding: 0.55rem 0.85rem 0.6rem; margin: 0 0 0 0.25rem; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(0,0,0,.6); text-align: left; border-radius: 2px; }
+  .sign__board::before { content: ""; position: absolute; inset: 3px; border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); pointer-events: none; }
+  .sign__board { position: relative; }
+  .sign__board b { display: block; font: 600 0.82rem/1.05 "Cinzel", serif; letter-spacing: 0.1em; }
+  .sign__board span { display: block; font: 500 0.62rem/1 var(--sc-font-text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-soft); margin-top: 0.35rem; }
+  .sign__menu { margin: 0.6rem 0 0 0.25rem; background: var(--sc-surface); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 24px 40px -24px rgba(0,0,0,.5); padding: 0.4rem; min-width: 13rem; display: none; }
+  .sign[data-open="true"] .sign__menu { display: block; }
+  .sign__menu a { display: block; padding: 0.65rem 0.75rem; text-decoration: none; font-size: var(--sc-t-sm); border-radius: 2px; }
+  .sign__menu a:hover { background: color-mix(in oklab, var(--navy) 8%, transparent); }
+  .sign__menu a.tel { color: var(--navy); font-weight: 600; border-top: 1px solid var(--rule); margin-top: 0.3rem; padding-top: 0.8rem; }
+
+  /* ---------- Act 1 · The walk to the door ---------- */
+  .walk [data-sc-stage] { overflow: hidden; background: #2a2a28; }
+  .walk__far { position: absolute; inset: 0; margin: 0; }
+  .walk__far img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; display: block; transform-origin: 49% 60%; transform: scale(calc(1 + var(--sc-p, 0) * 0.28)); will-change: transform; }
+  .walk__scrim { position: absolute; inset: 0 auto 0 0; width: min(64%, 46rem); background: linear-gradient(90deg, rgba(12,26,40,.82) 0%, rgba(12,26,40,.6) 55%, rgba(12,26,40,0) 100%); pointer-events: none; }
+  .walk__copy { position: absolute; left: clamp(1.25rem, 5vw, 5rem); bottom: clamp(2.5rem, 10vh, 6rem); max-width: 36rem; color: #fff; z-index: 2; opacity: calc(1 - max(0, var(--sc-p, 0) - 0.78) * 3); }
+  .walk__copy .caps { font-size: var(--sc-t-xs); color: var(--gold); display: block; margin-bottom: 1.1rem; letter-spacing: 0.2em; }
+  .walk h1 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 5.2rem); line-height: 0.98; text-wrap: balance; }
+  .walk h1 em { color: var(--gold); font-style: italic; }
+  .walk .lead { margin: 1.3rem 0 0; font-size: var(--sc-t-lg); line-height: 1.45; color: #E6E9EC; max-width: 32ch; }
+  .walk .actions { margin-top: 1.8rem; display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+  .walk .actions .quiet { color: #D5DAE0; font-size: var(--sc-t-sm); }
+  .walk__near { position: absolute; z-index: 3; right: clamp(1.25rem, 5vw, 5rem); bottom: clamp(2rem, 8vh, 5rem); width: clamp(10rem, 17vw, 15rem); margin: 0; background: #fff; padding: 0.45rem 0.45rem 0.7rem; box-shadow: 0 2px 6px rgba(0,0,0,.2), 0 40px 70px -30px rgba(0,0,0,.8); transform: rotate(3.5deg) translateY(calc(var(--sc-p, 0) * -14vh)); }
+  .walk__near img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .walk__near figcaption { font-size: 0.72rem; color: var(--sc-ink-soft); padding: 0.5rem 0.2rem 0; }
+
+  /* ---------- Act 2 · Sixty years (navy board) ---------- */
+  .years { background: var(--navy); color: #fff; padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 5vw, 5rem); }
+  .years__grid { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .board { position: relative; border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent); padding: clamp(1.8rem, 4vw, 3.4rem); }
+  .board::before { content: ""; position: absolute; inset: 6px; border: 1px solid color-mix(in oklab, var(--gold) 28%, transparent); pointer-events: none; }
+  .years h2 { margin: 0; color: var(--gold); font-size: var(--sc-t-4xl); line-height: 0.95; }
+  .years h2 small { display: block; font: 500 var(--sc-t-xl)/1.2 var(--sc-font-display); color: var(--gold-soft); font-style: italic; margin-top: 0.6rem; }
+  .years p { color: #D7DDE3; max-width: 46ch; line-height: 1.6; }
+  .notice { margin-top: 2rem; padding: 1.1rem 1.2rem; background: color-mix(in oklab, #fff 7%, transparent); border-left: 3px solid var(--gold); font-size: var(--sc-t-sm); line-height: 1.55; color: #EEF1F4; }
+  .notice b { color: var(--gold); font-weight: 600; }
+  .treat { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .treat li { border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); color: var(--gold-soft); padding: 0.45rem 0.75rem; font-size: var(--sc-t-xs); letter-spacing: 0.04em; border-radius: 2px; }
+  .years figure { margin: 0; }
+  .years figure img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .years figcaption { font-size: var(--sc-t-xs); color: #AEB8C2; margin-top: 0.7rem; }
+  .quote { margin: 2.2rem 0 0; font: italic 500 var(--sc-t-lg)/1.35 var(--sc-font-display); color: #fff; max-width: 36ch; }
+  .quote cite { display: block; font: 500 var(--sc-t-xs)/1.4 var(--sc-font-text); font-style: normal; color: var(--gold-soft); margin-top: 0.5rem; letter-spacing: 0.06em; }
+
+  /* ---------- Act 3 · Twelve people ---------- */
+  .team { padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); background: #F4EFE6; }
+  .team__head { max-width: 76rem; margin: 0 auto 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .team h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 13ch; }
+  .team__head p { margin: 0; color: var(--sc-ink-soft); max-width: 44ch; justify-self: end; }
+  .wall { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.8rem, 1.6vw, 1.4rem); }
+  .face { margin: 0; }
+  .face .ph { background: #fff; padding: 0.35rem; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 30px -22px rgba(15,45,73,.6); }
+  .face img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .face figcaption { padding: 0.7rem 0.1rem 0; font-size: var(--sc-t-xs); line-height: 1.4; color: var(--sc-ink-soft); }
+  .face figcaption b { display: block; font: 600 var(--sc-t-lg)/1.1 var(--sc-font-display); color: var(--sc-ink); }
+  .face figcaption i { font-style: normal; display: block; color: var(--navy); font-weight: 600; }
+  .face figcaption s { text-decoration: none; display: block; opacity: 0.8; font-size: 0.7rem; margin-top: 0.15rem; }
+  .wall .face:nth-child(-n+6) figcaption b { color: var(--navy); }
+
+  /* ---------- Act 4 · Which list is yours (peak) ---------- */
+  .lists [data-sc-stage] { background: var(--navy); color: #fff; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 5.5rem clamp(1.25rem, 5vw, 5rem) 2rem; }
+  .lists h2 { margin: 0; color: var(--gold); font-size: var(--sc-t-3xl); line-height: 1; max-width: 11ch; }
+  .lists .sub { color: #C9D2DB; margin: 1rem 0 1.6rem; max-width: 36ch; font-size: var(--sc-t-sm); line-height: 1.55; }
+  .who { display: grid; gap: 0.6rem; }
+  .who button { appearance: none; text-align: left; cursor: pointer; background: transparent; color: #fff; border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent); padding: 0.95rem 1.1rem; border-radius: 2px; font: 500 var(--sc-t-md, 1rem)/1.3 var(--sc-font-text); display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: background-color 180ms var(--sc-ease-out), border-color 180ms var(--sc-ease-out), color 180ms var(--sc-ease-out); }
+  .who button::after { content: ""; width: 0.55rem; height: 0.55rem; border: 1px solid var(--gold); border-radius: 50%; flex: none; transition: background-color 180ms var(--sc-ease-out); }
+  .who button:hover { border-color: var(--gold); }
+  .who button[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .who button[aria-pressed="true"]::after { background: var(--navy); border-color: var(--navy); }
+  .panels { position: relative; display: grid; }
+  .panel { grid-area: 1 / 1; position: relative; background: var(--sc-surface); color: var(--sc-ink); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 2px; box-shadow: 0 40px 70px -40px rgba(0,0,0,.8); opacity: 0; transform: translateY(1.2rem); transition: opacity 360ms var(--sc-ease-out), transform 420ms var(--sc-ease-out); pointer-events: none; }
+  .panel.on { opacity: 1; transform: none; pointer-events: auto; }
+  .panel .tag { font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brick); }
+  .panel h3 { margin: 0.6rem 0 0.4rem; font: 600 var(--sc-t-2xl)/1.05 var(--sc-font-display); color: var(--navy); }
+  .panel .note { margin: 0 0 1.1rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); max-width: 52ch; line-height: 1.5; }
+  .rows { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
+  .rows li { break-inside: avoid; display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); }
+  .rows li b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .next { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-size: var(--sc-t-sm); }
+  .next strong { color: var(--navy); }
+  .reduce .panels { gap: 1rem; }
+  .reduce .panel { grid-area: auto; position: static; opacity: 1; transform: none; pointer-events: auto; }
+
+  /* ---------- Act 5 · The door plate ---------- */
+  .door { background: #EDE5D8; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem) 2rem; }
+  .door__grid { max-width: 70rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .door h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .door .lead { color: var(--sc-ink-soft); margin: 1rem 0 1.8rem; max-width: 38ch; }
+  .door .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .plate { background: var(--navy); color: #fff; padding: clamp(1.6rem, 3.5vw, 2.6rem); position: relative; box-shadow: 0 2px 0 #0a1f33, 0 30px 60px -30px rgba(15,45,73,.9); border-radius: 3px; }
+  .plate::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent); border-radius: 2px; pointer-events: none; }
+  .plate .caps { color: var(--gold); font-size: var(--sc-t-sm); display: block; text-align: center; letter-spacing: 0.16em; }
+  .plate dl { margin: 1.4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1.4rem; font-size: var(--sc-t-sm); }
+  .plate dt { color: var(--gold-soft); }
+  .plate dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .plate address { font-style: normal; text-align: center; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); color: #D7DDE3; font-size: var(--sc-t-sm); line-height: 1.6; }
+  .plate address a { color: var(--gold); }
+  .foot { max-width: 70rem; margin: 5rem auto 0; padding-top: 1.4rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    .walk__scrim { width: 100%; background: linear-gradient(0deg, rgba(12,26,40,.9) 0%, rgba(12,26,40,.65) 45%, rgba(12,26,40,0) 75%); }
+    .walk__copy { right: 1.25rem; bottom: 2.2rem; }
+    .walk h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+    .walk .lead { font-size: var(--sc-t-md, 1rem); }
+    .walk__near { width: 7.2rem; top: 6.2rem; bottom: auto; right: 1rem; }
+    .years__grid, .team__head, .door__grid { grid-template-columns: 1fr; }
+    .team__head p { justify-self: start; }
+    .years figure { max-width: 22rem; }
+    .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .face figcaption b { font-size: var(--sc-t-md, 1rem); }
+    .face figcaption s { display: none; }
+    .lists [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: 1rem; padding-top: 4.8rem; }
+    .lists h2 { font-size: var(--sc-t-2xl); }
+    .lists .sub { display: none; }
+    .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+    .who button { font-size: 0.76rem; padding: 0.6rem 0.55rem; line-height: 1.25; }
+    .who button::after { display: none; }
+    .panels { min-height: 0; }
+    .panel { position: relative; display: none; padding: 1rem 1.1rem 1.1rem; transform: none; }
+    .panel.on { display: block; }
+    .reduce .panel { display: block; }
+    .panel h3 { font-size: var(--sc-t-xl); }
+    .panel .note { font-size: 0.8rem; margin-bottom: 0.6rem; }
+    .rows { columns: 1; }
+    .rows li { padding: 0.42rem 0; font-size: 0.82rem; }
+    .reduce .panels { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="sign" id="sign" aria-label="Seacroft Dental Practice">
+  <div class="sign__bracket" aria-hidden="true"></div>
+  <button class="sign__board" id="sign-board" aria-expanded="false" aria-controls="sign-menu"><b>Seacroft<br>Dental Practice</b><span>Menu</span></button>
+  <div class="sign__menu" id="sign-menu">
+    <a href="#years">Sixty years on York Road</a>
+    <a href="#team">The team</a>
+    <a href="#lists">Prices</a>
+    <a href="#door">Hours and address</a>
+    <a class="tel" href="tel:01132647309">Call 0113 264 7309</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · The walk to the door -->
+  <section class="walk" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#2a2a28">
+    <div data-sc-stage>
+      <figure class="walk__far"><img src="photos/front.jpg" width="1350" height="1800" alt="Seacroft Dental Practice, a brick house with white shutters and a navy door on York Road"></figure>
+      <div class="walk__scrim" aria-hidden="true"></div>
+      <div class="walk__copy">
+        <span class="caps">896 York Road · Seacroft</span>
+        <h1 class="sc-display">Caring for Seacroft for <em>over 60 years.</em></h1>
+        <p class="lead">An NHS practice with an affordable private list, a team of twelve, and a navy front door on York Road.</p>
+        <div class="actions"><a class="btn btn--gold" href="tel:01132647309">Call 0113 264 7309</a><span class="quiet">Mon to Fri, 9 to 5</span></div>
+      </div>
+      <figure class="walk__near"><img src="photos/sign.jpg" width="1350" height="1800" alt="The navy and gold Seacroft Dental Practice sign on the brick wall"><figcaption>The sign above the window</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 2 · Sixty years -->
+  <section class="years" id="years" data-sc-act="flow" data-sc-drift="#0F2D49">
+    <div class="years__grid">
+      <div class="board" data-sc-in data-sc-stagger="90">
+        <h2 class="sc-display">Over sixty years. <small>Many generations of Seacroft families.</small></h2>
+        <p>Our vision is a practice that reflects quality and a caring attitude toward our patients, with harmony amongst our team and a building that reflects that quality.</p>
+        <div class="notice"><b>NHS places.</b> We are a very busy NHS practice and, due to high demand, can't take on new NHS patients at this time. Affordable private care is open to new patients, and current NHS patients can ask about private treatment too.</div>
+        <ul class="treat" aria-label="Private treatments">
+          <li>Composite bonding</li><li>Clear aligners</li><li>Teeth whitening</li><li>Flexible dentures</li><li>Airflow stain removal</li><li>Facial aesthetics</li>
+        </ul>
+        <p class="quote">“I've been going to this dentist my entire life and they have always been fantastic.”<cite>Adam Took, review on the practice's website</cite></p>
+      </div>
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.1 0.5">
+        <div><img src="photos/door.jpg" width="720" height="900" alt="The navy front door of the practice under its white porch, number 896" loading="lazy"></div>
+        <figcaption>The front door, 896 York Road.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · Twelve people -->
+  <section class="team" id="team" data-sc-act="flow" data-sc-drift="#F4EFE6">
+    <div class="team__head">
+      <h2 class="sc-display" data-sc-in>Twelve people you'll get to know.</h2>
+      <p data-sc-in>Three partners, three more dentists, and the nurses and reception team who answer the phone. Qualifications and GDC numbers as the practice lists them.</p>
+    </div>
+    <div class="wall" data-sc-in data-sc-stagger="55">
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/elizabeth.jpg" width="480" height="480" alt="Elizabeth" loading="lazy"></div><figcaption><b>Elizabeth</b><i>Partner, Practice Manager</i><s>GDC 122359</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/george.jpg" width="480" height="480" alt="George" loading="lazy"></div><figcaption><b>George</b><i>Partner, Dentist</i><s>Dip D.S Athens · GDC 84529</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/rachil.jpg" width="480" height="480" alt="Rachil" loading="lazy"></div><figcaption><b>Rachil</b><i>Partner, Dentist</i><s>DipDS Thessaloniki 2011 · GDC 252259</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/juliet.jpg" width="480" height="480" alt="Juliet" loading="lazy"></div><figcaption><b>Juliet</b><i>Dentist</i><s>BChD Leeds 1986 · GDC 63401</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/amanda.jpg" width="480" height="480" alt="Amanda" loading="lazy"></div><figcaption><b>Amanda</b><i>Dentist</i><s>BDS London 2001 · GDC 79781</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/aikaterini.jpg" width="480" height="480" alt="Aikaterini" loading="lazy"></div><figcaption><b>Aikaterini</b><i>Dentist</i><s>DMD Semmelweis 2001 · GDC 84425</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/lucas.jpg" width="480" height="480" alt="Lucas" loading="lazy"></div><figcaption><b>Lucas</b><i>Reception, social media</i></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/jodie.jpg" width="480" height="480" alt="Jodie" loading="lazy"></div><figcaption><b>Jodie</b><i>Nurse, reception</i><s>GDC 302293</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/lynne.jpg" width="480" height="480" alt="Lynne" loading="lazy"></div><figcaption><b>Lynne</b><i>Nurse</i><s>GDC 124707</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/margaret.jpg" width="480" height="480" alt="Margaret" loading="lazy"></div><figcaption><b>Margaret</b><i>Nurse</i><s>GDC 116622</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/leanne.jpg" width="480" height="480" alt="Leanne" loading="lazy"></div><figcaption><b>Leanne</b><i>Nurse, reception</i><s>GDC 121106</s></figcaption></figure>
+      <figure class="face"><div class="ph" data-sc-tilt="5"><img src="photos/sian.jpg" width="480" height="480" alt="Sian" loading="lazy"></div><figcaption><b>Sian</b><i>Nurse, reception</i><s>GDC 282814</s></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 4 · Which list is yours (peak) -->
+  <section class="lists" id="lists" data-sc-act="pin" data-sc-span="3" data-sc-drift="#0F2D49">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Which price list is yours?</h2>
+        <p class="sub">The practice keeps three lists. Tell us who you are and we'll open the right one, with what to do next.</p>
+        <div class="who" role="group" aria-label="Choose the kind of patient you are">
+          <button type="button" data-k="0" aria-pressed="true">I'm an NHS patient here</button>
+          <button type="button" data-k="1" aria-pressed="false">I can't find an NHS dentist</button>
+          <button type="button" data-k="2" aria-pressed="false">I'd like cosmetic or private care</button>
+        </div>
+      </div>
+      <div class="panels" aria-live="polite">
+        <article class="panel on" data-k="0">
+          <span class="tag">NHS patients</span>
+          <h3>The NHS bands</h3>
+          <p class="note">For patients already registered with the practice for NHS care. Urgent care is charged at Band 1 and most urgent treatment is done in one appointment.</p>
+          <ul class="rows">
+            <li><span>Band 1: examination, diagnosis, advice, X-rays, scale and polish</span><b>£27.90</b></li>
+            <li><span>Band 2: Band 1 plus fillings, root canal, extractions</span><b>£76.60</b></li>
+            <li><span>Band 3: Bands 1 and 2 plus crowns, dentures, bridges</span><b>£332.10</b></li>
+          </ul>
+          <div class="next"><strong>Next step:</strong> call reception to book. <a class="btn" href="tel:01132647309">Call 0113 264 7309</a></div>
+        </article>
+        <article class="panel" data-k="1">
+          <span class="tag">Independent list · Mrs Juliet Ryder</span>
+          <h3>NHS-style care, registered independently</h3>
+          <p class="note">For patients who can't find an NHS dentist. The same scope of treatment as the NHS, the same materials and laboratories, and no cosmetic work. Treatment is discussed at your first exam.</p>
+          <ul class="rows">
+            <li><span>New patient exam, with 2 X-rays</span><b>£70</b></li>
+            <li><span>Routine exam</span><b>£65</b></li>
+            <li><span>Scale and polish</span><b>£72</b></li>
+            <li><span>Amalgam filling</span><b>from £100</b></li>
+            <li><span>Composite filling</span><b>from £120</b></li>
+            <li><span>Extraction</span><b>£110 to £160</b></li>
+            <li><span>Root canal, one canal</span><b>£375</b></li>
+            <li><span>Full upper or lower denture</span><b>£660</b></li>
+          </ul>
+          <div class="next"><strong>Next step:</strong> call or email to register. <a class="btn" href="tel:01132647309">Call 0113 264 7309</a></div>
+        </article>
+        <article class="panel" data-k="2">
+          <span class="tag">Private list</span>
+          <h3>Cosmetic and private treatment</h3>
+          <p class="note">Available with any of the practice's dentists, for new and existing patients.</p>
+          <ul class="rows">
+            <li><span>New patient exam, with 2 X-rays</span><b>£70</b></li>
+            <li><span>Airflow with scale and polish</span><b>£150</b></li>
+            <li><span>Full composite bonding</span><b>£250</b></li>
+            <li><span>Tooth whitening</span><b>£350</b></li>
+            <li><span>Emax or zirconia crown</span><b>£550</b></li>
+            <li><span>Veneer</span><b>£550</b></li>
+            <li><span>Invisible braces consultation</span><b>£70</b></li>
+            <li><span>Invisible braces, per arch</span><b>from £1,400</b></li>
+          </ul>
+          <div class="next"><strong>Next step:</strong> ask for a consultation. <a class="btn" href="tel:01132647309">Call 0113 264 7309</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · The door plate -->
+  <section class="door" id="door" data-sc-act="flow" data-sc-drift="#EDE5D8">
+    <div class="door__grid">
+      <div data-sc-in data-sc-stagger="80">
+        <h2 class="sc-display">The door's on York Road.</h2>
+        <p class="lead">Call during opening hours and the team will find you a time. Missed or same-day cancelled private appointments are charged, so let us know if you can't make it.</p>
+        <div class="actions"><a class="btn" href="tel:01132647309">Call 0113 264 7309</a><a class="btn btn--line" href="mailto:receptionseacroft@gmail.com">Email the practice</a></div>
+      </div>
+      <div class="plate" data-sc-in>
+        <span class="caps">Seacroft Dental Practice</span>
+        <dl>
+          <dt>Monday to Friday</dt><dd>9.00 to 1.00, 2.00 to 5.00</dd>
+          <dt>Saturday</dt><dd>Appointments only</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+          <dt>Bank holidays</dt><dd>Closed</dd>
+        </dl>
+        <address>896 York Road, Seacroft, Leeds LS14 6HT<br><a href="https://www.google.com/maps/place/Seacroft+Dental+Practice/@53.815649,-1.4607492,17z" rel="noopener" target="_blank">Open in Google Maps</a></address>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© Seacroft Dental Practice · receptionseacroft@gmail.com · 0113 264 7309</span>
+      <span>Concept redesign, not the practice's official website. Details taken from seacroftdentalpractice.com.</span>
+    </footer>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.body.classList.add('reduce');
+
+  /* ---- Nav: the hanging sign sways with scroll speed and opens a short menu ---- */
+  var sign = document.getElementById('sign'), board = document.getElementById('sign-board');
+  board.addEventListener('click', function () {
+    var open = sign.dataset.open !== 'true';
+    sign.dataset.open = open; board.setAttribute('aria-expanded', open);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#sign-menu a'), function (a) {
+    a.addEventListener('click', function () { sign.dataset.open = 'false'; board.setAttribute('aria-expanded', 'false'); });
+  });
+  if (!reduce) {
+    var lastY = scrollY, settle;
+    addEventListener('scroll', function () {
+      var v = scrollY - lastY; lastY = scrollY;
+      var a = Math.max(-7, Math.min(7, -v * 0.12));
+      board.style.setProperty('--sway', a.toFixed(2) + 'deg');
+      clearTimeout(settle); settle = setTimeout(function () { board.style.setProperty('--sway', '0deg'); }, 120);
+    }, { passive: true });
+  }
+
+  /* ---- Signature: which price list is yours ---- */
+  var act = document.getElementById('lists');
+  var btns = Array.prototype.slice.call(act.querySelectorAll('.who button'));
+  var panels = Array.prototype.slice.call(act.querySelectorAll('.panel'));
+  var chosen = null, shown = -1;
+  function show(k) {
+    if (k === shown) return; shown = k;
+    btns.forEach(function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+    panels.forEach(function (p, i) { p.classList.toggle('on', i === k); });
+  }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { chosen = i; show(i); }); });
+  show(0);
+  if (!reduce) {
+    (function loop() {
+      if (chosen === null) {
+        var p = parseFloat(getComputedStyle(act).getPropertyValue('--sc-p')) || 0;
+        show(p < 0.36 ? 0 : p < 0.68 ? 1 : 2);
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
