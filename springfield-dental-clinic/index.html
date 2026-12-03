@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Springfield Dental Clinic · Guiseley, Leeds</title>
+<meta name="description" content="Springfield Dental Clinic, 2 Springfield Road, Guiseley. An independent family dental practice, open from 8am on Mondays and until 7pm on Tuesdays.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2306478B'/><rect x='20' y='4' width='8' height='24' rx='2' fill='%2356B3B3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #FFFFFF;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #12263D;
+    --sc-ink-soft:   #536274;
+    --sc-accent:     #06478B;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Source Serif 4", Georgia, serif;
+    --sc-font-text:    "Outfit", system-ui, sans-serif;
+    --navy: #06478B;
+    --navy-deep: #053766;
+    --teal: #56B3B3;
+    --teal-deep: #2F8C8C;
+    --teal-tint: #E6F3F2;
+    --studio: #ECECE8;
+    --rule: color-mix(in oklab, var(--sc-ink) 13%, transparent);
+    --tab-w: 2.6rem;
+  }
+  html, body { background: #fff; color: var(--sc-ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.015em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: 0.5rem 0.75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; }
+  .page { padding-right: calc(var(--tab-w) + 0.6rem); }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.95rem 1.35rem; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font: 500 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: 0.01em; box-shadow: 0 14px 26px -16px rgba(6,71,139,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--navy-deep); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn--light { background: #fff; color: var(--navy); }
+  .btn--light:hover { background: var(--teal-tint); }
+  .quiet { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+
+  /* ---------- Nav: booklet tabs on the right edge ---------- */
+  .tabs { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; gap: 0.3rem; }
+  .tabs a { writing-mode: vertical-rl; transform: rotate(180deg); text-decoration: none; font: 500 0.78rem/1 var(--sc-font-text); letter-spacing: 0.06em; padding: 1rem 0.75rem; width: var(--tab-w); box-sizing: border-box; border-radius: 0 0.5rem 0.5rem 0; background: var(--c); color: var(--t, var(--sc-ink)); box-shadow: 2px 0 10px -4px rgba(0,0,0,.25); translate: 0.35rem 0; transition: translate 220ms var(--sc-ease-out), box-shadow 220ms var(--sc-ease-out); }
+  .tabs a:hover { translate: 0 0; }
+  .tabs a[aria-current="true"] { translate: -0.55rem 0; box-shadow: 4px 0 18px -6px rgba(0,0,0,.35); font-weight: 600; }
+
+  /* ---------- Act 1 · Cover ---------- */
+  .cover { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 5vw, 5rem); gap: clamp(1.5rem, 4vw, 4rem); overflow: clip; background: #fff; }
+  .cover__copy { position: relative; z-index: 2; }
+  .cover__logo { width: clamp(10rem, 15vw, 13rem); display: block; margin-bottom: clamp(2rem, 7vh, 4.5rem); }
+  .cover h1 { margin: 0; font-size: clamp(2.7rem, 5.4vw, 5rem); line-height: 1; max-width: 11ch; color: var(--navy); text-wrap: balance; }
+  .cover h1 em { color: var(--teal-deep); }
+  .cover .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 36ch; }
+  .cover .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .facts { margin: 2.6rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .facts li { font-size: var(--sc-t-xs); padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--teal-tint); color: var(--teal-deep); font-weight: 500; }
+  .cover__art { position: relative; align-self: stretch; min-height: 32rem; }
+  .cover__far { position: absolute; inset: 4% 0 10% 12%; margin: 0; border-radius: 1.2rem; overflow: hidden; }
+  .cover__far img { width: 100%; height: 115%; object-fit: cover; display: block; filter: saturate(0.85) brightness(1.04); }
+  .cover__far::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(230,243,242,.15), rgba(230,243,242,.5)); }
+  .cover__near { position: absolute; left: 0; bottom: 0; width: 62%; margin: 0; background: #fff; padding: 0.55rem 0.55rem 0.8rem; border-radius: 0.6rem; box-shadow: 0 2px 6px rgba(18,38,61,.1), 0 40px 70px -30px rgba(18,38,61,.6); rotate: -2deg; }
+  .cover__near img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 0.35rem; display: block; }
+  .cover__near figcaption { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); padding: 0.6rem 0.2rem 0; }
+  .cover__near figcaption b { color: var(--sc-ink); font-weight: 600; }
+
+  /* ---------- Act 2 · Your week (peak) ---------- */
+  .week [data-sc-stage] { background: var(--teal-tint); display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 4rem calc(var(--tab-w) + clamp(1.25rem, 4vw, 4rem)) 2rem clamp(1.25rem, 5vw, 5rem); }
+  .week h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--navy); max-width: 10ch; }
+  .week .sub { color: var(--sc-ink-soft); margin: 1rem 0 0; max-width: 34ch; line-height: 1.55; }
+  .planner { background: #fff; border-radius: 1rem; padding: clamp(1.2rem, 3vw, 2.2rem); box-shadow: 0 30px 60px -40px rgba(6,71,139,.6); }
+  .axis, .row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: center; }
+  .axis { font-size: 0.7rem; color: var(--sc-ink-soft); margin-bottom: 0.4rem; }
+  .axis .ticks { position: relative; height: 1rem; }
+  .axis .ticks span { position: absolute; transform: translateX(-50%); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .row { padding: 0.55rem 0; border-top: 1px solid var(--rule); }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+  .row > span { font-size: var(--sc-t-sm); }
+  .row > span small { display: block; color: var(--sc-ink-soft); font-size: 0.72rem; margin-top: 0.15rem; }
+  .track { position: relative; height: 1.9rem; border-radius: 0.4rem; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 13 - 1px), var(--rule) calc(100% / 13 - 1px) calc(100% / 13)); }
+  .open { position: absolute; top: 0.25rem; bottom: 0.25rem; border-radius: 0.3rem; background: color-mix(in oklab, var(--navy) 16%, #fff); transform-origin: left; transform: scaleX(var(--g, 1)); }
+  .free { position: absolute; top: 0.25rem; bottom: 0.25rem; border-radius: 0.3rem; background: var(--teal); opacity: var(--fo, 1); transition: left 120ms linear, width 120ms linear; }
+  .work { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(18,38,61,.07) 0 6px, transparent 6px 12px); border-left: 1px dashed var(--sc-ink-soft); border-right: 1px dashed var(--sc-ink-soft); pointer-events: none; }
+  .controls { margin-top: 1.3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.6rem; }
+  .controls label { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); display: grid; gap: 0.4rem; }
+  .controls output { font-weight: 600; color: var(--sc-ink); font-size: var(--sc-t-sm); }
+  .controls input[type=range] { width: 100%; accent-color: var(--navy); height: 1.6rem; }
+  .answer { margin: 1.2rem 0 0; padding: 1rem 1.1rem; border-radius: 0.6rem; background: var(--teal-tint); font-size: var(--sc-t-sm); line-height: 1.5; min-height: 4.6rem; }
+  .answer b { color: var(--teal-deep); }
+  .fine { margin: 0.7rem 0 0; font-size: 0.72rem; color: var(--sc-ink-soft); }
+  .key { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.72rem; color: var(--sc-ink-soft); margin-top: 0.8rem; }
+  .key i { display: inline-block; width: 0.9rem; height: 0.6rem; border-radius: 2px; vertical-align: middle; margin-right: 0.35rem; }
+
+  /* ---------- Act 3 · The team ---------- */
+  .team { background: var(--studio); padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); }
+  .team__head { max-width: 76rem; margin: 0 auto 2.6rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .team h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--navy); max-width: 12ch; }
+  .team__head p { margin: 0; color: var(--sc-ink-soft); max-width: 44ch; justify-self: end; }
+  .leads { max-width: 76rem; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.8rem, 1.8vw, 1.6rem); }
+  .crew { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(0.6rem, 1.3vw, 1.1rem); }
+  .p { margin: 0; }
+  .p .ph { border-radius: 0.6rem; overflow: hidden; box-shadow: 0 18px 30px -24px rgba(18,38,61,.7); background: #ddd; }
+  .p img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .p figcaption { padding: 0.6rem 0.1rem 0; font-size: var(--sc-t-xs); line-height: 1.4; color: var(--sc-ink-soft); }
+  .p figcaption b { display: block; color: var(--sc-ink); font-weight: 600; font-size: var(--sc-t-sm); }
+  .leads .p figcaption b { font: 600 var(--sc-t-lg)/1.15 var(--sc-font-display); color: var(--navy); }
+  .leads .p figcaption span { display: block; color: var(--teal-deep); font-weight: 500; }
+  .leads .p figcaption small { display: block; margin-top: 0.3rem; font-size: 0.72rem; }
+
+  /* ---------- Act 4 · Prices and plans ---------- */
+  .prices { background: #fff; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); }
+  .prices__grid { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .prices h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--navy); }
+  .prices .sub { color: var(--sc-ink-soft); margin: 0.8rem 0 2rem; max-width: 44ch; }
+  .fees h3, .plans h3 { margin: 1.8rem 0 0.4rem; font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-deep); }
+  .fees ul { list-style: none; margin: 0; padding: 0; }
+  .fees li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); }
+  .fees li b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .plans { background: var(--navy); color: #fff; border-radius: 1.1rem; padding: clamp(1.5rem, 3vw, 2.4rem); }
+  .plans h2 { color: #fff; font-size: var(--sc-t-2xl); }
+  .plans p { color: #CFDBE8; font-size: var(--sc-t-sm); line-height: 1.55; }
+  .plans h3 { color: var(--teal); }
+  .tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.6rem; }
+  .tiers div { background: rgba(255,255,255,.08); border-radius: 0.5rem; padding: 0.7rem 0.5rem; text-align: center; font-size: 0.72rem; color: #CFDBE8; }
+  .tiers div b { display: block; font: 600 var(--sc-t-md, 1rem)/1.2 var(--sc-font-text); color: #fff; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+  .tiers--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ess { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+  .ess div { background: #fff; color: var(--sc-ink); border-radius: 0.6rem; padding: 0.9rem 0.8rem; font-size: 0.75rem; line-height: 1.45; }
+  .ess div b { display: block; color: var(--navy); font-size: var(--sc-t-sm); }
+  .ess div strong { display: block; font: 600 var(--sc-t-lg)/1.2 var(--sc-font-display); color: var(--teal-deep); margin: 0.2rem 0 0.4rem; }
+  .plans .fine { color: #AFC1D4; }
+  .quote { margin: 2.4rem 0 0; font: italic 400 var(--sc-t-lg)/1.4 var(--sc-font-display); color: var(--navy); max-width: 30ch; }
+  .quote cite { display: block; font: 500 var(--sc-t-xs)/1.4 var(--sc-font-text); font-style: normal; color: var(--sc-ink-soft); margin-top: 0.5rem; }
+
+  /* ---------- Act 5 · Back cover ---------- */
+  .back [data-sc-stage] { background: var(--navy); color: #fff; display: grid; align-content: center; padding: 4rem calc(var(--tab-w) + clamp(1.25rem, 4vw, 4rem)) 1.4rem clamp(1.25rem, 5vw, 5rem); }
+  .back__grid { max-width: 72rem; width: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .back h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .back .lead { color: #CFDBE8; margin: 1rem 0 1.8rem; max-width: 40ch; line-height: 1.55; }
+  .back dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 1.4rem; font-size: var(--sc-t-sm); border-top: 1px solid rgba(255,255,255,.2); padding-top: 1.2rem; }
+  .back dt { color: var(--teal); }
+  .back dd { margin: 0; color: #E7EEF5; }
+  .back dd a { color: #fff; }
+  .foot { max-width: 72rem; width: 100%; margin: 3.4rem auto 0; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; font-size: var(--sc-t-xs); color: #AFC1D4; }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    :root { --tab-w: 0rem; }
+    .page { padding-right: 0; padding-bottom: 3.4rem; }
+    .tabs { top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; gap: 0; background: #fff; box-shadow: 0 -8px 20px -12px rgba(0,0,0,.3); padding-bottom: env(safe-area-inset-bottom); }
+    .tabs a { writing-mode: horizontal-tb; transform: none; translate: 0 0; width: auto; flex: 1; text-align: center; padding: 1rem 0.2rem; border-radius: 0.5rem 0.5rem 0 0; font-size: 0.7rem; letter-spacing: 0.01em; }
+    .tabs a[aria-current="true"] { translate: 0 -0.3rem; }
+    .cover { grid-template-columns: 1fr; padding-top: 1.6rem; align-items: start; min-height: 0; }
+    .cover__logo { margin-bottom: 1.6rem; width: 9.5rem; }
+    .cover h1 { font-size: clamp(2.4rem, 11vw, 3.1rem); }
+    .cover .lead { font-size: var(--sc-t-md, 1rem); }
+    .facts { margin-top: 1.6rem; }
+    .cover__art { min-height: 19rem; margin-bottom: 1rem; }
+    .cover__far { inset: 0 0 18% 20%; }
+    .cover__near { width: 74%; }
+    .week [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: 0.9rem; padding: 1.4rem 1rem 4.2rem; }
+    .week h2 { font-size: var(--sc-t-2xl); max-width: none; }
+    .week .sub { font-size: 0.8rem; margin-top: 0.4rem; }
+    .planner { padding: 0.9rem 0.85rem; }
+    .axis, .row { grid-template-columns: 3.2rem 1fr; gap: 0.6rem; }
+    .row { padding: 0.35rem 0; }
+    .row > span small { display: none; }
+    .track { height: 1.5rem; }
+    .axis .ticks span:nth-child(even) { display: none; }
+    .controls { gap: 0.6rem 1rem; margin-top: 0.9rem; }
+    .answer { margin-top: 0.8rem; padding: 0.75rem 0.85rem; font-size: 0.8rem; min-height: 0; }
+    .key { display: none; }
+    .team__head, .prices__grid, .back__grid { grid-template-columns: 1fr; }
+    .team__head p { justify-self: start; }
+    .leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crew { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ess { grid-template-columns: 1fr; }
+    .back [data-sc-stage] { padding: 1.6rem 1.25rem 4.4rem; align-content: start; }
+    .back h2 { font-size: var(--sc-t-2xl); }
+    .back .lead { margin: 0.7rem 0 1.2rem; font-size: var(--sc-t-sm); }
+    .back dl { font-size: 0.8rem; gap: 0.4rem 1rem; }
+    .foot { margin-top: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#cover" style="--c:#fff">Cover</a>
+  <a href="#week" style="--c:#BFE2E1">Your week</a>
+  <a href="#team" style="--c:#DCDCD6">The team</a>
+  <a href="#prices" style="--c:#C8D8EA">Prices</a>
+  <a href="#find" style="--c:#06478B;--t:#fff">Find us</a>
+</nav>
+
+<main id="main" class="page">
+
+  <!-- 1 · Cover -->
+  <section class="cover" id="cover" data-sc-act="flow" data-sc-drift="#FFFFFF">
+    <div class="cover__copy">
+      <img class="cover__logo" src="photos/logo.png" width="333" height="111" alt="Springfield dental clinic">
+      <h1 class="sc-display">Your family dentist in the centre of <em>Guiseley.</em></h1>
+      <p class="lead">An independent, four-surgery practice on Springfield Road, open from 8 on Mondays and until 7 on Tuesdays. New patients welcome.</p>
+      <div class="actions"><a class="btn" href="tel:01943884848">Call 01943 884848</a><span class="quiet">Free parking nearby</span></div>
+      <ul class="facts">
+        <li>Independent family practice</li><li>BDA Good Practice Scheme</li><li>Membership plans from £9.60 a month</li>
+      </ul>
+    </div>
+    <div class="cover__art">
+      <figure class="cover__far" data-sc-parallax="-0.35"><img src="photos/surgery.jpg" width="1000" height="667" alt="Clinicians in Springfield scrubs in one of the practice's surgeries"></figure>
+      <figure class="cover__near" data-sc-parallax="0.3"><img src="photos/principals.jpg" width="1800" height="1201" alt="Steve and Nga Ross in Springfield scrubs"><figcaption><b>Steve and Nga Ross.</b> Both Leeds graduates. Steve has been principal dentist here since 2007.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 2 · Your week (peak) -->
+  <section class="week" id="week" data-sc-act="pin" data-sc-span="3" data-sc-drift="#E6F3F2">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Fit it around your week.</h2>
+        <p class="sub">Slide in your working hours. The teal shows when the practice is open and you're not at work.</p>
+      </div>
+      <div class="planner">
+        <div class="axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div></div>
+        <ul class="rows" id="rows"></ul>
+        <div class="controls">
+          <label>I start work at <output id="o-start">9.00</output><input type="range" id="w-start" min="360" max="720" step="15" value="540" aria-label="Start of your working day"></label>
+          <label>I finish work at <output id="o-end">5.00</output><input type="range" id="w-end" min="840" max="1200" step="15" value="1020" aria-label="End of your working day"></label>
+        </div>
+        <p class="answer" id="answer" aria-live="polite"></p>
+        <div class="key"><span><i style="background:color-mix(in oklab, #06478B 16%, #fff)"></i>Open</span><span><i style="background:#56B3B3"></i>Open and you're free</span><span><i style="background:repeating-linear-gradient(135deg, rgba(18,38,61,.25) 0 3px, transparent 3px 6px)"></i>Your working day</span></div>
+        <p class="fine">Opening hours from the practice website. Appointments depend on availability, so call to check.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The team -->
+  <section class="team" id="team" data-sc-act="flow" data-sc-drift="#ECECE8">
+    <div class="team__head">
+      <h2 class="sc-display" data-sc-in>Seventeen people looking after you.</h2>
+      <p data-sc-in>Four dentists, a hygienist, two therapists, and the nurses, manager and reception team, as the practice introduces them.</p>
+    </div>
+    <div class="leads" data-sc-in data-sc-stagger="80">
+      <figure class="p"><div class="ph" data-sc-tilt="5"><img src="photos/steve.jpg" width="560" height="700" alt="Steve Ross" loading="lazy"></div><figcaption><b>Steve Ross</b><span>Principal Dentist</span><small>BChD (Leeds 2001), MFGDP (Eng), PG Cert Clinical Education. Principal here since 2007.</small></figcaption></figure>
+      <figure class="p"><div class="ph" data-sc-tilt="5"><img src="photos/nga.jpg" width="560" height="700" alt="Nga Ross" loading="lazy"></div><figcaption><b>Nga Ross</b><span>Dentist</span><small>BChD (Leeds 2002), MFDS RCS (Eng 2005). Invisalign, cosmetic dentistry and implants.</small></figcaption></figure>
+      <figure class="p"><div class="ph" data-sc-tilt="5"><img src="photos/oonagh.jpg" width="560" height="700" alt="Oonagh" loading="lazy"></div><figcaption><b>Oonagh</b><span>Associate Dentist</span><small>BChD (Leeds 2012), MFDS RCPS (Glasgow). At Springfield since 2012.</small></figcaption></figure>
+      <figure class="p"><div class="ph" data-sc-tilt="5"><img src="photos/juwairiah.jpg" width="560" height="700" alt="Juwairiah" loading="lazy"></div><figcaption><b>Juwairiah</b><span>Associate Dentist</span><small>BDS (Hons) (Liverpool 2020). A special interest in anxious and nervous patients.</small></figcaption></figure>
+    </div>
+    <div class="crew" data-sc-in data-sc-stagger="40">
+      <figure class="p"><div class="ph"><img src="photos/liliana.jpg" width="560" height="700" alt="Liliana" loading="lazy"></div><figcaption><b>Liliana</b>Dental Hygienist</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/sam.jpg" width="560" height="700" alt="Sam" loading="lazy"></div><figcaption><b>Sam</b>Dental Therapist</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/alka.jpg" width="560" height="700" alt="Alka" loading="lazy"></div><figcaption><b>Alka</b>Dental Therapist</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/lisa.jpg" width="560" height="700" alt="Lisa" loading="lazy"></div><figcaption><b>Lisa</b>Practice Manager</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/beth.jpg" width="560" height="700" alt="Beth" loading="lazy"></div><figcaption><b>Beth</b>Dental Nurse</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/anna.jpg" width="560" height="700" alt="Anna" loading="lazy"></div><figcaption><b>Anna</b>Dental Nurse</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/isobel.jpg" width="560" height="700" alt="Isobel" loading="lazy"></div><figcaption><b>Isobel</b>Dental Nurse</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/yasmin.jpg" width="560" height="700" alt="Yasmin" loading="lazy"></div><figcaption><b>Yasmin</b>Dental Nurse</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/liz.jpg" width="560" height="700" alt="Liz" loading="lazy"></div><figcaption><b>Liz</b>Trainee Dental Nurse</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/donna.jpg" width="560" height="700" alt="Donna" loading="lazy"></div><figcaption><b>Donna</b>Trainee Nurse, Reception</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/sheila.jpg" width="560" height="700" alt="Sheila" loading="lazy"></div><figcaption><b>Sheila</b>Receptionist</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/claire.jpg" width="560" height="700" alt="Claire" loading="lazy"></div><figcaption><b>Claire</b>Receptionist</figcaption></figure>
+      <figure class="p"><div class="ph"><img src="photos/lu.jpg" width="560" height="700" alt="Lu" loading="lazy"></div><figcaption><b>Lu</b>Receptionist</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 4 · Prices and plans -->
+  <section class="prices" id="prices" data-sc-act="flow" data-sc-drift="#FFFFFF">
+    <div class="prices__grid">
+      <div class="fees" data-sc-in data-sc-stagger="40">
+        <h2 class="sc-display">Every price, on one page.</h2>
+        <p class="sub">Private fees as published by the practice, effective 1 January 2026. Your dentist explains options and costs and gives you a written estimate before treatment.</p>
+        <h3>New patients and check-ups</h3>
+        <ul>
+          <li><span>New patient examination, with radiographs</span><b>£76</b></li>
+          <li><span>Dental health check</span><b>£82</b></li>
+          <li><span>Dental health check with scale and polish</span><b>£148</b></li>
+          <li><span>Hygiene visit</span><b>£66 to £129</b></li>
+          <li><span>Airflow stain removal</span><b>£195</b></li>
+        </ul>
+        <h3>Treatment</h3>
+        <ul>
+          <li><span>Fillings</span><b>from £184</b></li>
+          <li><span>Root canal treatment</span><b>from £440</b></li>
+          <li><span>Bridgework</span><b>from £768</b></li>
+          <li><span>Crowns</span><b>from £796</b></li>
+          <li><span>Complete dentures, including examination</span><b>from £1,800</b></li>
+          <li><span>Clear aligners, with a complimentary smile evaluation</span><b>from £2,995</b></li>
+          <li><span>Tooth whitening</span><b>from £350</b></li>
+          <li><span>Emergency, including new patients</span><b>from £240</b></li>
+        </ul>
+        <p class="quote">“Friendly professional practice, not like visiting a dentist at all.”<cite>Gillian Guyers, on the practice's website</cite></p>
+      </div>
+      <aside class="plans" data-sc-reveal="up" data-sc-reveal-at="0.05 0.4">
+        <h2 class="sc-display">Or spread it monthly.</h2>
+        <p>Membership covers all dental health checks with hygiene visits, emergency and restorative treatment. Lab fees and cosmetic treatment are extra. Your dentist will help you pick a plan.</p>
+        <h3>Adults, per month</h3>
+        <div class="tiers"><div>Plan A<b>£23.55</b></div><div>Plan B<b>£34.99</b></div><div>Plan C<b>£44.10</b></div><div>Plan D<b>£56.65</b></div><div>Plan E<b>£63.99</b></div></div>
+        <h3>Children, per month</h3>
+        <div class="tiers tiers--3"><div>3 to 5<b>£11.05</b></div><div>5 to 9<b>£15.55</b></div><div>9 to 18<b>£17.85</b></div></div>
+        <h3>Essentials, per month</h3>
+        <div class="ess">
+          <div><b>Annual</b><strong>£9.60</strong>1 health check, 1 hygiene visit, 20% off treatment including whitening</div>
+          <div><b>Essential Care</b><strong>£19.85</strong>2 health checks, 2 hygiene visits, 20% off treatment</div>
+          <div><b>Gum Care</b><strong>£32.75</strong>2 health checks, 4 hygiene visits, 20% off treatment</div>
+        </div>
+        <p class="fine">Payable by Direct Debit. Prices effective 1 January 2026.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5 · Back cover -->
+  <section class="back" id="find" data-sc-act="pin" data-sc-span="1.1" data-sc-drift="#06478B">
+    <div data-sc-stage>
+      <div class="back__grid">
+        <div data-sc-in data-sc-stagger="80">
+          <h2 class="sc-display">2 Springfield Road, Guiseley.</h2>
+          <p class="lead">In the centre of Guiseley with free parking nearby. Call and the reception team will find you a time, or email with a question.</p>
+          <a class="btn btn--light" href="tel:01943884848">Call 01943 884848</a>
+        </div>
+        <dl data-sc-in>
+          <dt>Address</dt><dd>2 Springfield Road, Guiseley, Leeds LS20 8AL</dd>
+          <dt>Email</dt><dd><a href="mailto:admin@springfield-dental.co.uk">admin@springfield-dental.co.uk</a></dd>
+          <dt>Monday</dt><dd>8.00 to 5.30</dd>
+          <dt>Tuesday</dt><dd>9.00 to 7.00</dd>
+          <dt>Wed, Thu</dt><dd>9.00 to 5.30</dd>
+          <dt>Friday</dt><dd>9.00 to 4.00</dd>
+          <dt>Out of hours</dt><dd>Call for the answerphone message, or 111</dd>
+        </dl>
+      </div>
+      <footer class="foot">
+        <span>© Springfield Dental Clinic</span>
+        <span>Concept redesign, not the practice's official website. Details taken from springfield-dental.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Nav: the tab for the page you are on sticks out ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  var secs = tabs.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var mid = innerHeight * 0.45, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    tabs.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+  }
+  addEventListener('scroll', mark, { passive: true }); mark();
+
+  /* ---- Signature: fit it around your week ---- */
+  // Published hours from springfield-dental.co.uk, minutes after midnight. Weekends are not listed.
+  var DAYS = [['Monday', 480, 1050], ['Tuesday', 540, 1140], ['Wednesday', 540, 1050], ['Thursday', 540, 1050], ['Friday', 540, 960]];
+  var A = 420, Z = 1200, SPAN = Z - A; // axis 7.00 to 8.00pm
+  function pct(m) { return ((m - A) / SPAN * 100).toFixed(3) + '%'; }
+  function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, s = h > 12 ? h - 12 : h; return s + '.' + (mm < 10 ? '0' : '') + mm; }
+  function ampm(m) { return fmt(m) + (m >= 720 ? 'pm' : 'am'); }
+  var ticks = document.getElementById('ticks'), th = '';
+  for (var t = 480; t <= 1140; t += 120) th += '<span style="left:' + pct(t) + '">' + (t / 60 > 12 ? t / 60 - 12 : t / 60) + (t >= 720 ? 'pm' : 'am') + '</span>';
+  ticks.innerHTML = th;
+  var rowsEl = document.getElementById('rows'), rh = '';
+  DAYS.forEach(function (d) {
+    rh += '<li class="row"><span>' + d[0].slice(0, 3) + '<small>' + ampm(d[1]) + ' to ' + ampm(d[2]) + '</small></span><div class="track"><i class="open" style="left:' + pct(d[1]) + ';width:' + ((d[2] - d[1]) / SPAN * 100) + '%"></i><i class="free a"></i><i class="free b"></i><i class="work"></i></div></li>';
+  });
+  rowsEl.innerHTML = rh;
+  var rows = Array.prototype.slice.call(rowsEl.children);
+  var ws = document.getElementById('w-start'), we = document.getElementById('w-end');
+  var os = document.getElementById('o-start'), oe = document.getElementById('o-end'), ans = document.getElementById('answer');
+  function place(el, a, b) { if (b > a) { el.style.left = pct(a); el.style.width = ((b - a) / SPAN * 100) + '%'; el.style.display = 'block'; } else el.style.display = 'none'; }
+  function plan() {
+    var s = +ws.value, e = +we.value, parts = [];
+    os.textContent = ampm(s); oe.textContent = ampm(e);
+    DAYS.forEach(function (d, i) {
+      var r = rows[i], fa = r.querySelector('.free.a'), fb = r.querySelector('.free.b'), w = r.querySelector('.work');
+      var a1 = d[1], a2 = Math.min(d[2], s), b1 = Math.max(d[1], e), b2 = d[2];
+      place(fa, a1, a2); place(fb, b1, b2); place(w, Math.max(A, s), Math.min(Z, e));
+      var bits = [];
+      if (a2 > a1) bits.push(fmt(a1) + ' to ' + fmt(a2));
+      if (b2 > b1) bits.push(fmt(b1) + ' to ' + fmt(b2));
+      if (bits.length) parts.push('<b>' + d[0] + '</b> ' + bits.join(' and '));
+    });
+    ans.innerHTML = parts.length
+      ? 'Before or after work: ' + parts.join(', ') + '.'
+      : 'Their opening hours sit inside your working day. Try a lunch break or a day off, and call to see what\'s free.';
+  }
+  ws.addEventListener('input', plan); we.addEventListener('input', plan); plan();
+
+  // Scrolling the pinned act draws their week day by day before the free time lights up.
+  var act = document.getElementById('week');
+  if (!reduce) {
+    (function loop() {
+      var p = parseFloat(getComputedStyle(act).getPropertyValue('--sc-p')) || 0;
+      if (act.getBoundingClientRect().top > innerHeight) p = 0;
+      rows.forEach(function (r, i) {
+        var g = Math.max(0, Math.min(1, (p - i * 0.05) / 0.14));
+        g = 1 - Math.pow(1 - g, 3);
+        r.querySelector('.open').style.setProperty('--g', g.toFixed(3));
+        var f = Math.max(0, Math.min(1, (p - 0.32 - i * 0.03) / 0.1));
+        r.querySelector('.free.a').style.setProperty('--fo', f.toFixed(3));
+        r.querySelector('.free.b').style.setProperty('--fo', f.toFixed(3));
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
