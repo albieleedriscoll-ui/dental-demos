@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Headingley Dental Care · Brudenell Road, Leeds</title>
+<meta name="description" content="Headingley Dental Care, 58 Brudenell Road, Leeds LS6. NHS and private dentistry, with most new patients coming by recommendation over fifty years.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23524266'/><circle cx='16' cy='16' r='6' fill='%23C9BBDC'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F7F4F9; --sc-surface: #FFFFFF;
+    --sc-ink: #241C2E; --sc-ink-soft: #5F566B;
+    --sc-accent: #524266; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Fraunces", Georgia, serif;
+    --sc-font-text: "Figtree", system-ui, sans-serif;
+    --lilac: #8772A2; --lilac-soft: #C9BBDC; --lilac-tint: #EDE7F4; --plum: #524266; --plum-deep: #2E2240; --paper: #F7F4F9;
+    --rule: color-mix(in oklab, var(--sc-ink) 13%, transparent);
+    --rail: 4.2rem;
+  }
+  html, body { background: var(--paper); color: var(--sc-ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.015em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+  .page { padding-left: var(--rail); }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.35rem; border-radius: 999px; background: var(--plum); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(46,34,64,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--plum-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--light { background: #fff; color: var(--plum); }
+  .btn--light:hover { background: var(--lilac-tint); }
+  .quiet { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+
+  /* ---------- Nav: the route line down the left edge ---------- */
+  .route { position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail); z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; }
+  .route::before { content: ""; position: absolute; left: 50%; top: 12vh; bottom: 12vh; width: 2px; translate: -1px 0; background: var(--lilac-soft); }
+  .route ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; height: 76vh; position: relative; }
+  .route li { position: relative; pointer-events: auto; }
+  .route a { display: block; width: 1rem; height: 1rem; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--lilac); transition: background-color 200ms var(--sc-ease-out), transform 200ms var(--sc-ease-out); }
+  .route a span { position: absolute; left: 1.6rem; top: 50%; translate: 0 -50%; white-space: nowrap; font: 600 .72rem/1 var(--sc-font-text); letter-spacing: .03em; background: #fff; color: var(--plum); padding: .4rem .6rem; border-radius: 999px; box-shadow: 0 8px 18px -12px rgba(46,34,64,.7); opacity: 0; transition: opacity 200ms var(--sc-ease-out); pointer-events: none; }
+  .route a.past { background: var(--lilac); }
+  .route a[aria-current="true"] { background: var(--plum); transform: scale(1.35); box-shadow: 0 0 0 4px rgba(135,114,162,.25); }
+  .route a[aria-current="true"] span, .route a:hover span, .route a:focus-visible span { opacity: 1; }
+  .route .you { position: absolute; left: 50%; width: .5rem; height: .5rem; translate: -50% -50%; border-radius: 50%; background: var(--plum); top: calc(12vh + var(--y, 0) * 76vh); }
+
+  /* ---------- Act 1 · Arrive ---------- */
+  .arrive { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2.5rem, 7vh, 4rem) clamp(1.25rem, 5vw, 5rem); }
+  .num { position: absolute; right: -2vw; top: 50%; translate: 0 -55%; margin: 0; font: 600 clamp(18rem, 42vw, 40rem)/.8 var(--sc-font-display); color: transparent; -webkit-text-stroke: 2px var(--lilac-soft); letter-spacing: -0.06em; user-select: none; }
+  .arrive__copy { position: relative; z-index: 3; }
+  .wordmark { font: 600 .82rem/1 var(--sc-font-text); letter-spacing: .32em; text-transform: uppercase; color: var(--lilac); margin: 0 0 2.4rem; }
+  .wordmark b { display: block; font: 400 1.55rem/1 var(--sc-font-display); letter-spacing: .14em; color: var(--plum); margin-bottom: .45rem; }
+  .arrive h1 { margin: 0; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1.02; max-width: 12ch; color: var(--plum-deep); text-wrap: balance; }
+  .arrive h1 em { color: var(--lilac); }
+  .arrive .lead { margin: 1.3rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 36ch; }
+  .arrive .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+  .arrive__win { position: relative; z-index: 2; margin: 0; align-self: center; border-radius: 12rem 12rem 1rem 1rem; overflow: hidden; box-shadow: 0 50px 80px -40px rgba(46,34,64,.7); background: var(--lilac-tint); }
+  .arrive__win img { display: block; width: 100%; aspect-ratio: 940/520; object-fit: cover; object-position: 50% 30%; }
+  .arrive__win figcaption { position: relative; margin: 0; background: rgba(255,255,255,.94); border-radius: .6rem; padding: .75rem .9rem; font-size: var(--sc-t-xs); line-height: 1.4; color: var(--sc-ink-soft); }
+  .arrive__win figcaption b { color: var(--plum); }
+
+  /* ---------- Act 2 · Word of mouth ---------- */
+  .word { background: var(--plum); color: #fff; padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 6vw, 6rem); }
+  .word__in { max-width: 62rem; margin: 0 auto; }
+  .word blockquote { margin: 0; font: 400 clamp(1.7rem, 3.3vw, 2.9rem)/1.22 var(--sc-font-display); text-wrap: pretty; }
+  .word blockquote em { color: var(--lilac-soft); }
+  .word cite { display: block; margin-top: 1.6rem; font: 600 var(--sc-t-sm)/1.4 var(--sc-font-text); font-style: normal; color: var(--lilac-soft); }
+  .word .small { margin: 2.6rem 0 0; color: #D9CFE6; max-width: 46ch; line-height: 1.6; font-size: var(--sc-t-sm); justify-self: end; }
+
+  /* ---------- Act 3 · Your first visit (peak) ---------- */
+  .visit [data-sc-stage] { background: var(--lilac-tint); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 3.5rem clamp(1.25rem, 5vw, 5rem) 2rem; }
+  .visit h2 { margin: 0 0 1.4rem; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1; color: var(--plum-deep); }
+  .steps { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--lilac-soft); }
+  .steps li { position: relative; padding: .7rem 0 .7rem 1.4rem; opacity: .42; transition: opacity 260ms var(--sc-ease-out); }
+  .steps li::before { content: ""; position: absolute; left: -.5rem; top: 1.05rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--lilac-tint); box-shadow: inset 0 0 0 2px var(--lilac); transition: background-color 260ms var(--sc-ease-out); }
+  .steps li.on { opacity: 1; }
+  .steps li.on::before { background: var(--plum); box-shadow: none; }
+  .steps button { all: unset; cursor: pointer; display: block; font: 600 var(--sc-t-lg)/1.2 var(--sc-font-display); color: var(--plum-deep); }
+  .steps button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+  .steps p { margin: .35rem 0 0; font-size: var(--sc-t-sm); line-height: 1.5; color: var(--sc-ink-soft); max-width: 38ch; display: none; }
+  .steps li.now p { display: block; }
+  .meet { background: #fff; border-radius: 1.2rem; padding: clamp(1.2rem, 2.6vw, 2rem); box-shadow: 0 40px 70px -40px rgba(46,34,64,.6); }
+  .meet h3 { margin: 0; font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+  .meet__who { margin: .9rem 0 0; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--sc-font-display); color: var(--plum-deep); min-height: 2.4em; }
+  .faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1.2rem; }
+  .face { margin: 0; opacity: .14; filter: grayscale(1); transform: translateY(.4rem) scale(.96); transition: opacity 320ms var(--sc-ease-out), filter 320ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
+  .face.met { opacity: .55; filter: grayscale(.6); transform: none; }
+  .face.here { opacity: 1; filter: none; transform: translateY(-.25rem); }
+  .face .ph { aspect-ratio: 270/258; border-radius: .6rem; overflow: hidden; background: var(--lilac-tint); display: grid; place-items: center; font: 400 1.6rem/1 var(--sc-font-display); color: var(--plum); }
+  .face .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .face figcaption { font-size: .68rem; line-height: 1.25; color: var(--sc-ink-soft); padding-top: .35rem; }
+  .face figcaption b { display: block; color: var(--sc-ink); font-size: .74rem; }
+  .meet__count { margin: 1rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); border-top: 1px solid var(--rule); padding-top: .8rem; }
+
+  /* ---------- Act 4 · The team ---------- */
+  .team { padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); background: var(--paper); }
+  .team__head { max-width: 72rem; margin: 0 auto 2.4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .team h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--plum-deep); max-width: 12ch; }
+  .team__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 44ch; justify-self: end; }
+  .roster { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+  .roster h3 { grid-column: 1 / -1; margin: 1.8rem 0 .4rem; font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+  .person { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .person .ph { width: 3.6rem; height: 3.6rem; border-radius: 50%; overflow: hidden; background: var(--lilac-tint); display: grid; place-items: center; font: 400 1.1rem/1 var(--sc-font-display); color: var(--plum); }
+  .person .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .person b { display: block; font-weight: 600; }
+  .person span { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .person em { font-style: normal; font-size: .72rem; color: var(--sc-ink-soft); text-align: right; white-space: nowrap; }
+
+  /* ---------- Act 5 · Treatments ---------- */
+  .care { background: #fff; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); }
+  .care__grid { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .care h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--plum-deep); max-width: 11ch; }
+  .care .sub { color: var(--sc-ink-soft); line-height: 1.55; margin: 1rem 0 0; max-width: 36ch; }
+  .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .shelf { border-radius: .9rem; padding: 1.2rem 1.3rem 1.3rem; background: var(--lilac-tint); }
+  .shelf:nth-child(2), .shelf:nth-child(3) { background: #F1EEF4; }
+  .shelf h3 { margin: 0 0 .6rem; font: 400 var(--sc-t-xl, 1.6rem)/1.1 var(--sc-font-display); color: var(--plum-deep); }
+  .shelf p { margin: 0; font-size: var(--sc-t-sm); line-height: 1.7; color: var(--sc-ink-soft); }
+  .fees-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 1.2rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+
+  /* ---------- Act 6 · The tear-off slip ---------- */
+  .slip [data-sc-stage] { background: var(--plum-deep); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 3rem clamp(1.25rem, 5vw, 5rem) 1.2rem; }
+  .ticket { width: min(54rem, 100%); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); filter: drop-shadow(0 40px 50px rgba(0,0,0,.45)); }
+  .ticket__main { background: var(--paper); border-radius: 1rem 0 0 1rem; padding: clamp(1.4rem, 3.4vw, 2.6rem); }
+  .ticket__main h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1; color: var(--plum-deep); max-width: 12ch; }
+  .ticket__main p { margin: 1rem 0 0; color: var(--sc-ink-soft); line-height: 1.55; font-size: var(--sc-t-sm); max-width: 38ch; }
+  .ticket__main dl { margin: 1.3rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: var(--sc-t-sm); }
+  .ticket__main dt { color: var(--lilac); font-weight: 600; }
+  .ticket__main dd { margin: 0; }
+  .ticket__stub { position: relative; background: #fff; border-radius: 0 1rem 1rem 0; padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; transform-origin: 0% 100%; transform: translate(calc(var(--tear, 0) * 2.2rem), calc(var(--tear, 0) * 1.4rem)) rotate(calc(var(--tear, 0) * 7deg)); }
+  .ticket__stub::before { content: ""; position: absolute; left: -1px; top: .8rem; bottom: .8rem; border-left: 2px dashed var(--lilac-soft); }
+  .ticket__stub small { font: 600 var(--sc-t-xs)/1.2 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+  .ticket__stub strong { font: 400 clamp(1.6rem, 2.8vw, 2.3rem)/1.1 var(--sc-font-display); color: var(--plum-deep); }
+  .ticket__stub p { margin: 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); line-height: 1.5; }
+  .foot { width: min(72rem, 100%); margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: #BDB0CF; }
+  @media (prefers-reduced-motion: reduce) { .ticket__stub { transform: none; } }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    :root { --rail: 0rem; }
+    .route { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 3.2rem; background: rgba(255,255,255,.94); box-shadow: 0 -10px 24px -16px rgba(46,34,64,.6); padding-bottom: env(safe-area-inset-bottom); }
+    .route::before { left: 1.6rem; right: 1.6rem; top: 50%; bottom: auto; width: auto; height: 2px; translate: 0 -1px; }
+    .route ol { flex-direction: row; height: auto; width: calc(100% - 3.2rem); }
+    .route a span, .route .you { display: none; }
+    .page { padding-bottom: 3.2rem; }
+    .arrive { grid-template-columns: 1fr; padding-top: 2rem; align-items: start; gap: 1.6rem; min-height: 0; padding-bottom: 3rem; }
+    .num { font-size: 15rem; top: 1rem; translate: 0 0; right: -1rem; }
+    .wordmark { margin-bottom: 1.6rem; }
+    .arrive h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+    .arrive .lead { font-size: var(--sc-t-md, 1rem); }
+    .arrive__win img { aspect-ratio: 940/460; }
+    .arrive__win { border-radius: 6rem 6rem 1rem 1rem; }
+    .visit [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: .9rem; padding: 1.4rem 1rem 4rem; }
+    .visit h2 { font-size: 2rem; margin-bottom: .6rem; }
+    .steps li { padding: .35rem 0 .35rem 1.1rem; }
+    .steps li:not(.now) { display: none; }
+    .steps li::before { top: .7rem; }
+    .steps button { font-size: 1.25rem; }
+    .steps p { font-size: .82rem; }
+    .meet { padding: .9rem; }
+    .meet__who { font-size: 1.2rem; min-height: 0; margin-top: .5rem; }
+    .faces { gap: .4rem; margin-top: .7rem; }
+    .face figcaption { font-size: .6rem; }
+    .face figcaption b { font-size: .64rem; }
+    .meet__count { margin-top: .6rem; padding-top: .5rem; }
+    .team__head, .care__grid, .roster { grid-template-columns: 1fr; }
+    .team__head p { justify-self: start; }
+    .person em { display: none; }
+    .shelves { grid-template-columns: 1fr; }
+    .ticket { grid-template-columns: 1fr; }
+    .ticket__main { border-radius: 1rem 1rem 0 0; }
+    .ticket__stub { border-radius: 0 0 1rem 1rem; transform-origin: 100% 0%; transform: translate(calc(var(--tear, 0) * .6rem), calc(var(--tear, 0) * 1.4rem)) rotate(calc(var(--tear, 0) * -4deg)); }
+    .ticket__stub::before { left: .8rem; right: .8rem; top: -1px; bottom: auto; border-left: 0; border-top: 2px dashed var(--lilac-soft); }
+    .slip [data-sc-stage] { padding: 1.6rem 1rem 4.2rem; }
+    .ticket__main dl { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="route" aria-label="Sections">
+  <ol>
+    <li><a href="#arrive"><span>Brudenell Road</span></a></li>
+    <li><a href="#word"><span>Word of mouth</span></a></li>
+    <li><a href="#visit"><span>Your first visit</span></a></li>
+    <li><a href="#team"><span>The team</span></a></li>
+    <li><a href="#care"><span>Treatments</span></a></li>
+    <li><a href="#slip"><span>Get in touch</span></a></li>
+  </ol>
+  <i class="you" aria-hidden="true"></i>
+</nav>
+
+<main id="main" class="page">
+
+  <!-- 1 · Arrive -->
+  <section class="arrive" id="arrive" data-sc-act="flow" data-sc-drift="#F7F4F9">
+    <p class="num" aria-hidden="true" data-sc-parallax="-0.25">58</p>
+    <div class="arrive__copy" data-sc-parallax="0.05">
+      <p class="wordmark"><b>Headingley</b>Dental care</p>
+      <h1 class="sc-display">Fifty years of patients, <em>mostly by recommendation.</em></h1>
+      <p class="lead">An NHS and private practice at 58 Brudenell Road. Most of our new patients come to us because someone they know already does.</p>
+      <div class="actions"><a class="btn" href="tel:01132785630">Call 0113 278 5630</a><span class="quiet">Mon to Fri, 9 to 5</span></div>
+    </div>
+    <figure class="arrive__win" data-sc-parallax="0.22"><img src="photos/team.jpg" width="940" height="300" alt="The Headingley Dental Care team together in the practice"><figcaption><b>The team at Headingley Dental Care.</b> Dentists, nurses and reception, all on Brudenell Road.</figcaption></figure>
+  </section>
+
+  <!-- 2 · Word of mouth -->
+  <section class="word" id="word" data-sc-act="flow" data-sc-drift="#524266">
+    <div class="word__in">
+      <blockquote data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">“I met with the dentist here, Dr. Altaf Hussain. I immediately felt <em>more comfortable and at ease.</em> All the staff were reassuring and the whole procedure was explained to me very clearly, with time and detail.”</blockquote>
+      <cite data-sc-in>Lizzie Coombes, after implant treatment, on the practice's reviews page</cite>
+      <p class="small" data-sc-in>She'd been nervous about a front-tooth implant and hadn't felt at ease elsewhere. “At no point did I have to walk away from the dentist with a gap in my mouth.”</p>
+    </div>
+  </section>
+
+  <!-- 3 · Your first visit (peak) -->
+  <section class="visit" id="visit" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#EDE7F4">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Your first visit, and who you'll meet.</h2>
+        <ol class="steps" id="steps">
+          <li><button type="button" data-k="0">You're greeted at reception</button><p>The reception team welcome you in and get you settled.</p></li>
+          <li><button type="button" data-k="1">A nurse walks you through</button><p>Our nursing team escort you into the surgery.</p></li>
+          <li><button type="button" data-k="2">Your dentist puts you at ease</button><p>Before anything else, the dentist takes time to make you comfortable.</p></li>
+          <li><button type="button" data-k="3">A full examination</button><p>A complete check-up, including radiographs and oral cancer screening.</p></li>
+          <li><button type="button" data-k="4">Your plan, explained</button><p>All the treatment options are talked through, and you leave with a treatment plan.</p></li>
+        </ol>
+      </div>
+      <div class="meet" aria-live="polite">
+        <h3 id="m-step">Step one</h3>
+        <p class="meet__who" id="m-who"></p>
+        <div class="faces" id="faces">
+          <figure class="face" data-s="0"><div class="ph"><img src="photos/leanne.jpg" width="270" height="258" alt=""></div><figcaption><b>Leanne Hogan</b>Receptionist</figcaption></figure>
+          <figure class="face" data-s="0"><div class="ph"><img src="photos/christina.jpg" width="270" height="258" alt=""></div><figcaption><b>Christina Lojewski</b>Nurse, reception</figcaption></figure>
+          <figure class="face" data-s="0"><div class="ph"><img src="photos/gemma.jpg" width="270" height="258" alt=""></div><figcaption><b>Gemma Hirst</b>Practice manager</figcaption></figure>
+          <figure class="face" data-s="1"><div class="ph"><img src="photos/elisa.jpg" width="270" height="258" alt=""></div><figcaption><b>Elisa Francis</b>Lead dental nurse</figcaption></figure>
+          <figure class="face" data-s="1"><div class="ph"><img src="photos/ellie-lea.jpg" width="270" height="258" alt=""></div><figcaption><b>Ellie-lea Harkin</b>Apprentice nurse</figcaption></figure>
+          <figure class="face" data-s="1"><div class="ph"><img src="photos/kiran.jpg" width="270" height="258" alt=""></div><figcaption><b>Kiran Mahmood</b>Apprentice nurse</figcaption></figure>
+          <figure class="face" data-s="1"><div class="ph">OW</div><figcaption><b>Olivia Wilkinson</b>Apprentice nurse</figcaption></figure>
+          <figure class="face" data-s="2"><div class="ph"><img src="photos/heather.jpg" width="270" height="258" alt=""></div><figcaption><b>Dr Heather Callaby</b>Dentist</figcaption></figure>
+          <figure class="face" data-s="2"><div class="ph">AH</div><figcaption><b>Dr Altaf Hussain</b>Dentist</figcaption></figure>
+          <figure class="face" data-s="2"><div class="ph">SB</div><figcaption><b>Dr Sarandev Singh Bhambra</b>Dentist</figcaption></figure>
+          <figure class="face" data-s="2"><div class="ph">KS</div><figcaption><b>Dr Komal Singal</b>Dentist</figcaption></figure>
+        </div>
+        <p class="meet__count" id="m-count"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The team -->
+  <section class="team" id="team" data-sc-act="flow" data-sc-drift="#F7F4F9">
+    <div class="team__head">
+      <h2 class="sc-display" data-sc-in>Everyone, with their registration.</h2>
+      <p data-sc-in>All our dentists work under the General Dental Council's Standards for Dental Professionals. Here's where each of them qualified.</p>
+    </div>
+    <div class="roster" data-sc-in data-sc-stagger="50">
+      <h3>Dentists</h3>
+      <div class="person"><div class="ph">AH</div><div><b>Dr Altaf Hussain</b><span>BDS Wales 2000</span></div><em>GDC 77944</em></div>
+      <div class="person"><div class="ph"><img src="photos/heather.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Dr Heather Callaby</b><span>BDS Liverpool 2016</span></div><em>GDC 264039</em></div>
+      <div class="person"><div class="ph">SB</div><div><b>Dr Sarandev Singh Bhambra</b><span>BDS Liverpool 2014</span></div><em>GDC 250784</em></div>
+      <div class="person"><div class="ph">KS</div><div><b>Dr Komal Singal</b><span>LDS Royal College of Surgeons of England 2016</span></div><em>GDC 267534</em></div>
+      <h3>Nurses, reception and management</h3>
+      <div class="person"><div class="ph"><img src="photos/elisa.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Elisa Francis</b><span>Lead dental nurse · Diploma in Dental Nursing 2015</span></div><em>GDC 259405</em></div>
+      <div class="person"><div class="ph"><img src="photos/christina.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Christina Lojewski</b><span>Dental nurse and receptionist · NVQ 3, Leeds 2008</span></div><em>GDC 164106</em></div>
+      <div class="person"><div class="ph"><img src="photos/gemma.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Gemma Hirst</b><span>Practice manager</span></div></div>
+      <div class="person"><div class="ph"><img src="photos/leanne.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Leanne Hogan</b><span>Dental receptionist</span></div></div>
+      <div class="person"><div class="ph"><img src="photos/ellie-lea.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Ellie-lea Harkin</b><span>Apprentice dental nurse</span></div></div>
+      <div class="person"><div class="ph"><img src="photos/kiran.jpg" width="270" height="258" alt="" loading="lazy"></div><div><b>Kiran Mahmood</b><span>Apprentice dental nurse</span></div></div>
+      <div class="person"><div class="ph">OW</div><div><b>Olivia Wilkinson</b><span>Apprentice nurse</span></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · Treatments -->
+  <section class="care" id="care" data-sc-act="flow" data-sc-drift="#FFFFFF">
+    <div class="care__grid">
+      <div data-sc-in>
+        <h2 class="sc-display">Prevention first, and the rest when you need it.</h2>
+        <p class="sub">We emphasise prevention as well as personalised attention. When you do need treatment, it's all under one roof, for NHS and private patients.</p>
+      </div>
+      <div class="shelves" data-sc-in data-sc-stagger="80">
+        <div class="shelf" data-sc-tilt="3"><h3>Prevention</h3><p>Check-ups and hygiene, healthy gums, children's teeth, fluoride, oral cancer screening, care in pregnancy, sensitive teeth, help to stop smoking.</p></div>
+        <div class="shelf" data-sc-tilt="3"><h3>Everyday care</h3><p>Fillings, root canal treatment, extractions, oral surgery, emergency appointments, jaw problems, snoring.</p></div>
+        <div class="shelf" data-sc-tilt="3"><h3>Missing teeth</h3><p>Dental implants, crowns, bridges, dentures and denture stabilisation.</p></div>
+        <div class="shelf" data-sc-tilt="3"><h3>Cosmetic</h3><p>Teeth whitening, white fillings, porcelain veneers, inlays and onlays, invisible braces and Six Month Smiles.</p></div>
+      </div>
+      <div class="fees-note" data-sc-in><span>For current NHS and private fees, reception will talk you through them on the phone.</span><a class="btn" href="tel:01132785630">Call for fees</a></div>
+    </div>
+  </section>
+
+  <!-- 6 · The tear-off slip -->
+  <section class="slip" id="slip" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#2E2240">
+    <div data-sc-stage>
+      <div class="ticket">
+        <div class="ticket__main">
+          <h2 class="sc-display">Ask to join our list.</h2>
+          <p>We welcome NHS and private patients, and new patients currently join a waiting list. Call reception and they'll take your details.</p>
+          <dl>
+            <dt>Address</dt><dd>58 Brudenell Road, Leeds LS6 1EG</dd>
+            <dt>Open</dt><dd>Monday to Friday, 9am to 5pm</dd>
+            <dt>Lunch</dt><dd>Closed 1pm to 2pm</dd>
+            <dt>Access</dt><dd>The practice has stair lift access</dd>
+            <dt>Emergency</dt><dd>Out of hours, call NHS 111</dd>
+          </dl>
+        </div>
+        <div class="ticket__stub">
+          <small>Keep this bit</small>
+          <strong>0113 278 5630</strong>
+          <p>Headingley Dental Care<br>58 Brudenell Road, LS6 1EG</p>
+          <a class="btn" href="tel:01132785630">Call reception</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© Headingley Dental Care</span>
+        <span>Concept redesign, not the practice's official website. Details taken from headingleydentalcare.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Nav: route line, stations fill as you pass them ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.route a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var you = document.querySelector('.route .you');
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); a.classList.toggle('past', i < cur); });
+    var max = document.documentElement.scrollHeight - innerHeight;
+    you.style.setProperty('--y', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  }
+
+  /* ---- Signature: your first visit, and who you'll meet ---- */
+  // Steps from the practice's "First Appointment" page; people from its "Meet the Team" page.
+  var WHO = [
+    'Leanne or Christina on reception, with Gemma, the practice manager.',
+    'Elisa, our lead dental nurse, or one of the nursing team.',
+    'One of our four dentists, who takes the time to put you at ease.',
+    'Your dentist and nurse, together for a full check-up.',
+    'Your dentist again, to go through your options and your plan.'
+  ];
+  var ORD = ['Step one', 'Step two', 'Step three', 'Step four', 'Step five'];
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps li'));
+  var faces = Array.prototype.slice.call(document.querySelectorAll('#faces .face'));
+  var mStep = document.getElementById('m-step'), mWho = document.getElementById('m-who'), mCount = document.getElementById('m-count');
+  var visit = document.getElementById('visit'), cur = -1, manual = -1;
+  function show(k) {
+    if (k === cur) return; cur = k;
+    steps.forEach(function (li, i) { li.classList.toggle('on', i <= k); li.classList.toggle('now', i === k); });
+    var met = 0;
+    faces.forEach(function (f) {
+      var s = +f.getAttribute('data-s'), here = s === k || (k >= 3 && s === 2) || (k === 3 && s === 1);
+      f.classList.toggle('here', here); f.classList.toggle('met', !here && s <= k);
+      if (s <= k) met++;
+    });
+    mStep.textContent = ORD[k]; mWho.textContent = WHO[k];
+    mCount.textContent = k < 4 ? 'Faces you could meet so far: ' + met + '. Everyone here is on the practice\'s team page.' : 'That\'s the whole team you might meet. Questions about your plan? Reception can help.';
+  }
+  steps.forEach(function (li, i) {
+    li.querySelector('button').addEventListener('click', function () {
+      manual = i; show(i);
+      var r = visit.getBoundingClientRect(), travel = visit.offsetHeight - innerHeight;
+      if (!reduce && travel > 0) scrollTo({ top: scrollY + r.top + travel * (0.08 + i * 0.2), behavior: 'smooth' });
+    });
+  });
+  show(0);
+
+  var slip = document.getElementById('slip'), stub = document.querySelector('.ticket__stub'), lastP = -1;
+  function frame() {
+    mark();
+    var p = parseFloat(getComputedStyle(visit).getPropertyValue('--sc-p')) || 0;
+    if (Math.abs(p - lastP) > 0.001) { lastP = p; manual = -1; }
+    if (manual < 0 && !reduce) show(Math.max(0, Math.min(4, Math.floor((p - 0.04) / 0.19))));
+    if (!reduce) {
+      var c = parseFloat(getComputedStyle(slip).getPropertyValue('--sc-p')) || 0;
+      var t = Math.max(0, Math.min(1, (c - 0.15) / 0.45));
+      stub.style.setProperty('--tear', (1 - Math.pow(1 - t, 3)).toFixed(4));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
