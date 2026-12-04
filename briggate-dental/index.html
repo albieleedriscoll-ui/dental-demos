@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Briggate Dental · Leeds city centre</title>
+<meta name="description" content="Briggate Dental, 4 Lower Briggate, Leeds. A mixed NHS and private practice in the heart of the city centre, currently welcoming new private patients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23EBCFCF'/><text x='16' y='22' font-size='17' text-anchor='middle' font-family='Georgia' fill='%232A2324'>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F6F3EF; --sc-surface: #FFFFFF;
+    --sc-ink: #2A2324; --sc-ink-soft: #6A5F5F;
+    --sc-accent: #2A2324; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Instrument Serif", Georgia, serif;
+    --sc-font-text: "Manrope", system-ui, sans-serif;
+    --blush: #EBCFCF; --blush-deep: #B9787C; --mint: #CFE5D9; --mint-deep: #3F7A63;
+    --oak: #C99D6E; --oak-deep: #8A6239; --marble: #F6F3EF; --ink: #2A2324; --silver: #A7A3A3;
+    --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+  }
+  html, body { background: var(--marble); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.01em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--mint-deep); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: .01em; box-shadow: 0 16px 28px -18px rgba(42,35,36,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: #46393B; }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .link { font-size: var(--sc-t-sm); font-weight: 600; text-underline-offset: .25em; }
+  .eyebrow { font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--blush-deep); margin: 0 0 1rem; }
+
+  /* ---------- Nav: swatch chips, bottom-left ---------- */
+  .swatches { position: fixed; left: clamp(.9rem, 2vw, 1.6rem); bottom: clamp(.9rem, 3vh, 1.6rem); z-index: 50; display: flex; flex-direction: column; gap: .45rem; }
+  .swatches a { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+  .swatches i { width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(42,35,36,.18), 0 4px 10px -6px rgba(42,35,36,.6); transition: transform 220ms var(--sc-ease-out); }
+  .swatches span { font: 600 .72rem/1 var(--sc-font-text); letter-spacing: .04em; background: rgba(255,255,255,.92); padding: .35rem .55rem; border-radius: 999px; opacity: 0; transform: translateX(-.3rem); transition: opacity 200ms var(--sc-ease-out), transform 200ms var(--sc-ease-out); pointer-events: none; }
+  .swatches a[aria-current="true"] i { transform: scale(1.35); }
+  .swatches a[aria-current="true"] span, .swatches a:hover span, .swatches a:focus-visible span { opacity: 1; transform: none; }
+  .callpill { position: fixed; right: clamp(.9rem, 2vw, 1.6rem); top: clamp(.9rem, 2vh, 1.4rem); z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(6px); border-radius: 999px; padding: .65rem 1rem; font: 600 .8rem/1 var(--sc-font-text); text-decoration: none; box-shadow: 0 10px 20px -14px rgba(42,35,36,.7); }
+
+  /* ---------- Act 1 · Hero: marble slab between render planes ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; background: var(--marble); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; padding: clamp(4.5rem, 10vh, 6rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 8vh, 5rem) clamp(3.5rem, 7vw, 7rem); gap: 2rem; }
+  .hero__far { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; margin: 0; }
+  .hero__far img { width: 100%; height: 112%; object-fit: cover; object-position: 40% 50%; display: block; }
+  .hero__far::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--marble) 0%, rgba(246,243,239,.55) 22%, rgba(246,243,239,0) 48%); }
+  .slab { position: relative; z-index: 2; background: rgba(255,255,255,.94); border-radius: 4px; padding: clamp(1.6rem, 3.6vw, 3.2rem); box-shadow: 0 1px 0 rgba(42,35,36,.05), 0 40px 80px -40px rgba(42,35,36,.55); max-width: 36rem; background-image: linear-gradient(115deg, rgba(167,163,163,.10) 0 2%, transparent 2% 38%, rgba(167,163,163,.08) 38% 39%, transparent 39%); }
+  .slab__logo { width: 8.5rem; display: block; margin: 0 0 1.6rem; filter: brightness(.55) contrast(1.2); }
+  .hero h1 { margin: 0; font-size: clamp(2.8rem, 5.6vw, 5.4rem); line-height: .98; max-width: 11ch; }
+  .hero h1 em { color: var(--blush-deep); }
+  .hero .lead { margin: 1.3rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 34ch; }
+  .hero .actions { margin-top: 1.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+  .hero__near { position: absolute; z-index: 3; right: clamp(1.25rem, 6vw, 6rem); bottom: clamp(2rem, 8vh, 5rem); width: clamp(12rem, 22vw, 20rem); margin: 0; background: #fff; padding: .5rem .5rem .75rem; border-radius: 4px; rotate: 3deg; box-shadow: 0 2px 6px rgba(42,35,36,.12), 0 40px 60px -30px rgba(42,35,36,.7); }
+  .hero__near img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .hero__near figcaption { font-size: .7rem; color: var(--sc-ink-soft); padding: .55rem .2rem 0; }
+
+  /* ---------- Act 2 · Mint: the practice ---------- */
+  .about { background: var(--mint); padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 5vw, 5rem) clamp(6rem, 16vh, 10rem) clamp(3.5rem, 7vw, 7rem); }
+  .about__grid { max-width: 74rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  .about h2 { margin: 0; font-size: var(--sc-t-4xl, clamp(2.6rem, 5vw, 4.6rem)); line-height: 1; max-width: 13ch; }
+  .about p { margin: 1.2rem 0 0; line-height: 1.6; max-width: 44ch; color: #32403A; }
+  .about ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(42,35,36,.2); }
+  .about li { padding: 1rem 0; border-bottom: 1px solid rgba(42,35,36,.2); display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .about li b { font-weight: 700; color: var(--mint-deep); }
+  .about__win { margin-top: clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; max-width: 74rem; margin-left: auto; margin-right: auto; }
+  .about__win figure { margin: 0; overflow: hidden; border-radius: 4px; }
+  .about__win img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+
+  /* ---------- Act 3 · Oak: the people ---------- */
+  .people { background: #EFE4D6; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(6rem, 15vh, 9rem) clamp(3.5rem, 7vw, 7rem); }
+  .people__head { max-width: 74rem; margin: 0 auto 2.6rem; display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+  .people h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 14ch; }
+  .people__head p { margin: 0; max-width: 40ch; color: var(--sc-ink-soft); line-height: 1.55; }
+  .grid { max-width: 74rem; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); }
+  .card { background: #fff; border-radius: 4px; padding: 1rem 1rem 1.2rem; box-shadow: 0 20px 34px -28px rgba(42,35,36,.8); display: flex; flex-direction: column; }
+  .card .face { aspect-ratio: 1; border-radius: 3px; display: grid; place-items: center; font: 400 clamp(2.4rem, 4vw, 3.4rem)/1 var(--sc-font-display); color: rgba(42,35,36,.75); background: var(--c, var(--blush)); overflow: hidden; margin-bottom: .9rem; position: relative; }
+  .card .face img { width: 100%; height: 100%; object-fit: cover; }
+  .card .face .award { position: absolute; right: .4rem; bottom: .4rem; width: 32%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+  .card b { font: 400 var(--sc-t-lg)/1.15 var(--sc-font-display); }
+  .card span { font-size: .78rem; font-weight: 600; color: var(--oak-deep); margin-top: .25rem; }
+  .card small { font-size: .74rem; color: var(--sc-ink-soft); line-height: 1.45; margin-top: .5rem; }
+  .card--wide { grid-column: span 2; flex-direction: row; gap: 1.1rem; align-items: start; }
+  .card--wide .face { width: 42%; flex: none; margin: 0; }
+  .card--wide div { display: flex; flex-direction: column; }
+  .voices { max-width: 74rem; margin: clamp(3rem, 7vh, 4.5rem) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .voices blockquote { margin: 0; font: italic 400 var(--sc-t-lg)/1.35 var(--sc-font-display); }
+  .voices cite { display: block; margin-top: .6rem; font: 500 .74rem/1.4 var(--sc-font-text); font-style: normal; color: var(--sc-ink-soft); }
+
+  /* ---------- Act 4 · Ask the price list (peak) ---------- */
+  .ask [data-sc-stage] { background: var(--ink); color: #F4EEEA; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 4.5rem clamp(1.25rem, 5vw, 5rem) 2rem clamp(3.5rem, 7vw, 7rem); }
+  .ask h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: .98; max-width: 9ch; }
+  .ask h2 em { color: var(--blush); }
+  .ask .sub { color: #C9BDBA; margin: 1.1rem 0 0; max-width: 34ch; line-height: 1.55; }
+  .answer { margin-top: 1.8rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 1.2rem; min-height: 7.5rem; }
+  .answer small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blush); font-weight: 700; }
+  .answer strong { display: block; font: 400 clamp(2.6rem, 5vw, 4.4rem)/1 var(--sc-font-display); margin: .5rem 0 .3rem; font-variant-numeric: tabular-nums; }
+  .answer span { font-size: var(--sc-t-sm); color: #C9BDBA; }
+  .desk { background: var(--marble); color: var(--ink); border-radius: 6px; padding: clamp(1rem, 2.4vw, 1.8rem); box-shadow: 0 50px 90px -40px rgba(0,0,0,.9); display: flex; flex-direction: column; max-height: min(74svh, 44rem); }
+  .q { display: flex; align-items: center; gap: .7rem; background: #fff; border-radius: 999px; padding: .2rem .4rem .2rem 1.1rem; box-shadow: inset 0 0 0 1px var(--rule); }
+  .q svg { flex: none; }
+  .q input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 var(--sc-t-md, 1rem)/1 var(--sc-font-text); padding: .85rem 0; color: var(--ink); }
+  .q input:focus { outline: none; }
+  .q:focus-within { box-shadow: inset 0 0 0 2px var(--mint-deep); }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 .9rem; }
+  .chips button { font: 600 .74rem/1 var(--sc-font-text); border: 0; border-radius: 999px; padding: .55rem .8rem; background: var(--blush); color: var(--ink); cursor: pointer; transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .chips button:hover { background: #E2BDBE; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .list { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; border-top: 1px solid var(--rule); }
+  .list h3 { margin: 0; position: sticky; top: 0; background: var(--marble); font: 700 .68rem/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--blush-deep); padding: .9rem 0 .5rem; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); }
+  .list li b { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+  .list li.hit { background: linear-gradient(90deg, rgba(207,229,217,.9), rgba(207,229,217,0)); }
+  .list mark { background: none; color: var(--mint-deep); font-weight: 700; }
+  .none { padding: 1.2rem 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .fine { font-size: .7rem; color: var(--sc-ink-soft); margin: .8rem 0 0; }
+
+  /* ---------- Act 5 · Denplan ---------- */
+  .plan { background: var(--blush); padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(6rem, 15vh, 9rem) clamp(3.5rem, 7vw, 7rem); }
+  .plan__grid { max-width: 74rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .plan h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .plan p { line-height: 1.6; max-width: 44ch; }
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .why div { background: rgba(255,255,255,.7); border-radius: 4px; padding: 1.1rem 1.1rem 1.2rem; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .why b { display: block; font: 400 var(--sc-t-xl, 1.6rem)/1.1 var(--sc-font-display); margin-bottom: .35rem; }
+  .plan .note { font-size: .78rem; color: #5E4A4B; margin-top: 1.2rem; }
+
+  /* ---------- Act 6 · The card turns over ---------- */
+  .close [data-sc-stage] { background: var(--marble); display: grid; place-items: center; padding: 3rem 1.25rem 1.2rem clamp(3.5rem, 7vw, 7rem); grid-template-rows: 1fr auto; }
+  .flip { perspective: 1600px; width: min(46rem, 100%); }
+  .flip__in { position: relative; aspect-ratio: 85/55; transform-style: preserve-3d; transform: rotateY(calc(var(--turn, 0) * 180deg)) rotateX(calc((1 - var(--turn, 0)) * 6deg)); }
+  .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; box-shadow: 0 2px 4px rgba(42,35,36,.08), 0 50px 90px -40px rgba(42,35,36,.65); overflow: hidden; }
+  .front { background: var(--blush) url("photos/blush.jpg") center/cover; display: grid; place-items: center; }
+  .front img { width: 46%; filter: brightness(.5) contrast(1.3); }
+  .front p { position: absolute; bottom: 7%; margin: 0; font: italic 400 var(--sc-t-lg)/1 var(--sc-font-display); color: rgba(42,35,36,.78); }
+  .back { background: #fff; transform: rotateY(180deg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem; padding: clamp(1.2rem, 4%, 2.4rem); align-content: center; }
+  .back h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1; }
+  .back dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; font-size: clamp(.72rem, 1.3vw, .86rem); line-height: 1.35; }
+  .back dt { font-weight: 700; color: var(--blush-deep); }
+  .back dd { margin: 0; }
+  .back .cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; align-items: center; }
+  .foot { width: min(74rem, 100%); margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) { .flip__in { transform: rotateY(180deg); } }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    .swatches { flex-direction: row; left: 50%; transform: translateX(-50%); bottom: .7rem; background: rgba(255,255,255,.92); padding: .45rem .7rem; border-radius: 999px; box-shadow: 0 10px 24px -14px rgba(42,35,36,.7); gap: .7rem; }
+    .swatches span { display: none; }
+    .swatches i { width: 1.2rem; height: 1.2rem; }
+    .callpill { top: .7rem; right: .7rem; font-size: .74rem; padding: .55rem .8rem; }
+    .hero { grid-template-columns: 1fr; align-items: end; padding: 0 1rem 5rem; min-height: 100svh; }
+    .hero__far { width: 100%; height: 52%; bottom: auto; }
+    .hero__far::after { background: linear-gradient(180deg, rgba(246,243,239,0) 50%, var(--marble) 100%); }
+    .hero__near { width: 9.5rem; right: 1rem; top: 37%; bottom: auto; }
+    .slab { margin-top: 48svh; padding: 1.4rem 1.2rem; }
+    .slab__logo { width: 6.5rem; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.2rem); }
+    .hero .lead { font-size: var(--sc-t-md, 1rem); }
+    .about, .people, .plan { padding: 5rem 1.1rem; }
+    .about__grid, .plan__grid { grid-template-columns: 1fr; }
+    .about li { grid-template-columns: 1fr; gap: .2rem; }
+    .about__win { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card--wide { grid-column: 1 / -1; }
+    .voices { grid-template-columns: 1fr; gap: 1.4rem; }
+    .ask [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: .8rem; padding: 3.6rem .9rem 4.4rem; }
+    .ask h2 { font-size: clamp(2.1rem, 9vw, 2.6rem); max-width: none; }
+    .ask .sub { display: none; }
+    .answer { margin-top: .5rem; padding-top: .6rem; min-height: 0; }
+    .answer strong { font-size: 2.1rem; margin: .25rem 0 .1rem; }
+    .answer span { font-size: .78rem; }
+    .desk { max-height: 52svh; padding: .8rem; }
+    .chips { margin: .6rem 0 .5rem; }
+    .why { grid-template-columns: 1fr; }
+    .close [data-sc-stage] { padding: 3.5rem .9rem 4.6rem; }
+    .flip__in { aspect-ratio: auto; height: min(68svh, 34rem); }
+    .back { grid-template-columns: 1fr; gap: .8rem; padding: 1.3rem 1.1rem; align-content: start; }
+    .back dl { font-size: .78rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="swatches" aria-label="Sections">
+  <a href="#welcome" style="--c:#F6F3EF"><i></i><span>Welcome</span></a>
+  <a href="#practice" style="--c:#CFE5D9"><i></i><span>The practice</span></a>
+  <a href="#people" style="--c:#C99D6E"><i></i><span>Dentists</span></a>
+  <a href="#prices" style="--c:#2A2324"><i></i><span>Prices</span></a>
+  <a href="#denplan" style="--c:#EBCFCF"><i></i><span>Denplan</span></a>
+  <a href="#visit" style="--c:#FFFFFF"><i></i><span>Visit</span></a>
+</nav>
+<a class="callpill" href="tel:01132446095">Call 0113 244 6095</a>
+
+<main id="main">
+
+  <!-- 1 · Welcome -->
+  <section class="hero" id="welcome" data-sc-act="flow" data-sc-drift="#F6F3EF">
+    <figure class="hero__far" data-sc-parallax="-0.3"><img src="photos/reception.jpg" width="1800" height="1125" alt="Briggate Dental's reception: mint walls, blush chairs, oak slats and a marble desk"></figure>
+    <div class="slab" data-sc-parallax="0.06">
+      <img class="slab__logo" src="photos/logo.png" width="620" height="352" alt="Briggate Dental">
+      <h1 class="sc-display">Making Leeds smile, from <em>Lower Briggate.</em></h1>
+      <p class="lead">A mixed NHS and private practice in the heart of the city centre, for everyday and cosmetic dentistry. Currently welcoming new private patients.</p>
+      <div class="actions"><a class="btn" href="tel:01132446095">Call 0113 244 6095</a><a class="link" href="mailto:hello@briggatedental.com">hello@briggatedental.com</a></div>
+    </div>
+    <figure class="hero__near" data-sc-parallax="0.32"><img src="photos/reception2.jpg" width="1600" height="1000" alt="The reception desk, with the Briggate Dental lettering on the wall"><figcaption>4 Lower Briggate, Leeds LS1 4AF</figcaption></figure>
+  </section>
+
+  <!-- 2 · The practice -->
+  <section class="about" id="practice" data-sc-act="flow" data-sc-drift="#CFE5D9">
+    <div class="about__grid">
+      <div data-sc-in>
+        <p class="eyebrow">The practice</p>
+        <h2 class="sc-display">Warm, welcoming, and as stress-free as we can make it.</h2>
+        <p>From routine check-ups to complete smile makeovers, Briggate Dental offers general and cosmetic dentistry at competitive prices, with flexible appointments to fit a busy week in town.</p>
+      </div>
+      <ul data-sc-in data-sc-stagger="70">
+        <li><b>Getting here</b><span>Near the high street and easy by car or public transport, for people who live, work or visit in the city.</span></li>
+        <li><b>Late on Tuesdays</b><span>Open until 7pm on Tuesdays and 6pm on Mondays.</span></li>
+        <li><b>NHS and private</b><span>A mixed practice. New private patients welcome now.</span></li>
+        <li><b>Emergencies</b><span>Call during opening hours and the team will do everything they can to see you. Out of hours, NHS 111.</span></li>
+      </ul>
+    </div>
+    <div class="about__win" data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">
+      <figure><img src="photos/reception.jpg" width="1800" height="1125" alt="The waiting area with blush chairs and a mint wall" loading="lazy"></figure>
+      <figure><img src="photos/reception2.jpg" width="1600" height="1000" alt="The oak-slatted reception desk" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 3 · People -->
+  <section class="people" id="people" data-sc-act="flow" data-sc-drift="#EFE4D6">
+    <div class="people__head">
+      <h2 class="sc-display" data-sc-in>Five dentists and a hygiene therapist.</h2>
+      <p data-sc-in>Each one listed with their GDC number and where they trained, so you know exactly who's looking after you.</p>
+    </div>
+    <div class="grid" data-sc-in data-sc-stagger="70">
+      <article class="card card--wide" data-sc-tilt="4"><div class="face" style="--c:#EBCFCF">GB<img class="award" src="photos/award.png" width="420" height="420" alt="Dentistry Awards 2025 winner, Patient Care, North East"></div><div><b>Dr Gayathiri Balasubramaniam</b><span>Multi award-winning dentist · GDC 155763</span><small>BDS, MJDF RCS, Dip Rest RCS, MSc Clin Dent, FFGDP (UK), Dip in Hypnotherapy. A special interest in cosmetic dentistry and dental implants, and an experienced Foundation Training vocational trainer in Yorkshire.</small></div></article>
+      <article class="card card--wide" data-sc-tilt="4"><div class="face"><img src="photos/james.jpg" width="700" height="700" alt="Dr James Cooper" loading="lazy"></div><div><b>Dr James Cooper</b><span>Associate dentist · GDC 211919</span><small>Newcastle, 2011. Owned Briggate Dental from 2017 and still works here part time, with a strong interest in orthodontics and cosmetic dentistry.</small></div></article>
+      <article class="card" data-sc-tilt="4"><div class="face" style="--c:#CFE5D9">AS</div><b>Dr Aileen Shum</b><span>Associate dentist · GDC 69406</span><small>Sheffield, 1993. Oral surgery and implants. Bilingual, for patients who'd like a Chinese-speaking dentist.</small></article>
+      <article class="card" data-sc-tilt="4"><div class="face" style="--c:#E6D3BC">LR</div><b>Dr Laura Reynolds</b><span>Associate dentist · GDC 264785</span><small>Newcastle, 2016. A passion for children's dentistry, with postgraduate training at Leeds Dental Institute.</small></article>
+      <article class="card" data-sc-tilt="4"><div class="face" style="--c:#EBCFCF">BP</div><b>Dr Ben Paris</b><span>Associate dentist · GDC 227461</span><small>Liverpool, 2012. At Briggate Dental since 2025.</small></article>
+      <article class="card" data-sc-tilt="4"><div class="face" style="--c:#CFE5D9">AA</div><b>Dr Aneesah Aslam</b><span>Associate dentist · GDC 296550</span><small>Liverpool, 2021. Hospital and general practice experience. Here since 2025.</small></article>
+      <article class="card" data-sc-tilt="4" style="grid-column: span 2"><div class="face" style="--c:#E6D3BC;aspect-ratio:auto;height:6rem">EM</div><b>Miss Emma Mayor</b><span>Dental hygiene therapist · GDC 310317</span><small>Newcastle, 2023. At Briggate Dental since 2024.</small></article>
+    </div>
+    <div class="voices" data-sc-in data-sc-stagger="90">
+      <blockquote>“James and the team put me at ease straight away and I am a nervous patient.”<cite>Hayley Stansfield</cite></blockquote>
+      <blockquote>“You don't get talked into treatments that are not absolutely necessary.”<cite>Andreas Kießling</cite></blockquote>
+      <blockquote>“Would be a really good dentist for children or for those people with a phobia of the dentist.”<cite>Nicky Austin</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 4 · Ask the price list (peak) -->
+  <section class="ask" id="prices" data-sc-act="pin" data-sc-span="3" data-sc-drift="#2A2324">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Ask the <em>price list.</em></h2>
+        <p class="sub">Every private fee the practice publishes, in one place. Type a treatment, or tap one, and the price comes straight back.</p>
+        <div class="answer" aria-live="polite" id="answer"><small id="a-cat">Private fees</small><strong id="a-price">62 prices</strong><span id="a-name">from a check-up to clear aligners</span></div>
+      </div>
+      <div class="desk">
+        <label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Try “whitening” or “crown”" aria-label="Search the price list" autocomplete="off"></label>
+        <div class="chips" id="chips"></div>
+        <div class="list" id="list" tabindex="0" aria-label="Price list"></div>
+        <p class="fine">Private fees as listed on briggatedental.co.uk. “From” prices depend on what your dentist finds; you'll get a plan before any treatment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Denplan -->
+  <section class="plan" id="denplan" data-sc-act="flow" data-sc-drift="#EBCFCF">
+    <div class="plan__grid">
+      <div data-sc-in>
+        <h2 class="sc-display">Or spread the cost with Denplan.</h2>
+        <p>Denplan Essentials covers your preventative care: check-ups, hygiene visits, x-rays, oral health advice, and emergency dental insurance. You pay a smaller fixed fee each month instead of paying per visit.</p>
+        <p class="note">You'll have a full oral health assessment first, and any treatment you need is finished before the plan starts. The monthly fee is based on your oral health and reviewed each year.</p>
+        <p><a class="btn" href="tel:01132446095">Ask about Denplan</a></p>
+      </div>
+      <div class="why" data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">
+        <div><b>Affordability</b>Split the cost of your dental appointments into a fixed monthly fee.</div>
+        <div><b>Prevention</b>Regular check-ups and hygiene visits, so small things stay small.</div>
+        <div><b>Discounts</b>Discounted dental treatments and lab fees.</div>
+        <div><b>Insurance</b>Emergency dental cover when you're away from the practice.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · The card turns over -->
+  <section class="close" id="visit" data-sc-act="pin" data-sc-span="1.5" data-sc-drift="#F6F3EF">
+    <div data-sc-stage>
+      <div class="flip"><div class="flip__in" id="flip">
+        <div class="side front" aria-hidden="true"><img src="photos/logo.png" width="620" height="352" alt=""><p>Making Leeds smile</p></div>
+        <div class="side back">
+          <h2 class="sc-display">Come and see us on Lower Briggate.</h2>
+          <dl>
+            <dt>Address</dt><dd>4 Lower Briggate, Leeds LS1 4AF</dd>
+            <dt>Phone</dt><dd><a href="tel:01132446095">0113 244 6095</a></dd>
+            <dt>Email</dt><dd><a href="mailto:hello@briggatedental.com">hello@briggatedental.com</a></dd>
+            <dt>Out of hours</dt><dd>NHS 111</dd>
+          </dl>
+          <dl>
+            <dt>Monday</dt><dd>9 to 1, 2 to 6</dd>
+            <dt>Tuesday</dt><dd>9 to 1, 2 to 7</dd>
+            <dt>Wed, Thu</dt><dd>9 to 1, 2 to 5</dd>
+            <dt>Friday</dt><dd>9 to 3</dd>
+            <dt>Weekend</dt><dd>Closed</dd>
+          </dl>
+          <div class="cta"><a class="btn" href="tel:01132446095">Call 0113 244 6095</a><a class="link" href="mailto:hello@briggatedental.com">or email the team</a></div>
+        </div>
+      </div></div>
+      <footer class="foot">
+        <span>© Briggate Dental</span>
+        <span>Concept redesign, not the practice's official website. Details taken from briggatedental.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Nav: the swatch for the surface you're on grows ---- */
+  var sw = Array.prototype.slice.call(document.querySelectorAll('.swatches a'));
+  var secs = sw.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    sw.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+  }
+
+  /* ---- Signature: ask the price list ---- */
+  // Every private fee on briggatedental.co.uk (Treatments and Fee Guide), as published.
+  var F = [
+    ['Check-ups and emergencies', [['New patient consultation', 'From £60'], ['Routine dental exam (adult)', 'From £48'], ['Routine dental exam (child)', 'From £19'], ['Radiograph (x-ray)', 'From £10'], ['Emergency appointment (registered patient)', 'From £48'], ['Emergency appointment (not registered)', 'From £60 + treatment']]],
+    ['Hygiene', [['Routine with hygienist', 'From £84'], ['Extended with hygienist', 'From £100'], ['Routine with dentist', 'From £84'], ['Direct access hygiene', 'From £100']]],
+    ['Fillings, crowns and veneers', [['Silver filling (amalgam)', 'From £95'], ['White filling (composite)', 'From £125'], ['CEREC veneer', 'From £500'], ['CEREC crown', 'From £500'], ['CEREC inlay or onlay', 'From £400'], ['Translucent veneer', 'From £500'], ['Bonded crown', 'From £500'], ['Emax crown or veneer', 'From £700'], ['Bridges', 'From £700'], ['Implant with crown', 'From £2,500']]],
+    ['Root canal treatment', [['Root canal, front teeth and premolars', 'From £330'], ['Root canal, molars', 'From £450']]],
+    ['Extractions', [['Routine extraction', 'From £120'], ['Wisdom tooth or apicectomy (surgical)', 'From £320']]],
+    ['Dentures', [['Complete dentures', 'From £700'], ['Partial acrylic denture', 'From £300'], ['Partial chrome denture', 'From £400'], ['Vertex denture', 'From £500'], ['Valplast denture', 'From £500']]],
+    ['Braces and aligners', [['Invisalign, one arch', 'From £2,575'], ['Invisalign, both arches', 'From £3,200'], ['Cfast lingual braces', 'From £2,150 per arch'], ['Metal fixed braces', 'From £1,250 per arch'], ['White ceramic fixed braces', 'From £1,500 per arch'], ['SureSmile clear aligners', 'From £3,000'], ['Debonding (brace removal)', 'From £400'], ['Removable retainer', 'From £120'], ['Fixed retainer', 'From £120'], ['Retainer package, fixed and removable, both arches', 'From £400']]],
+    ['Cosmetic dentistry', [['Teeth whitening', 'From £350'], ['Composite edge bonding', 'From £200 per tooth'], ['Bioclear composite bonding', 'From £250 upper, £180 lower, per tooth'], ['Icon treatment (white spots)', 'From £150, then £75 per extra tooth']]],
+    ['Facial aesthetics', [['Anti-wrinkle injections', 'POA'], ['Gummy smile toxin', '£190'], ['Masseter toxin (jawtox)', '£315'], ['Hyperhidrosis treatment', '£400'], ['Lip fillers', '£260 (0.7ml), £295 (1.0ml)'], ['Peri-oral dermal fillers', '£275 (1.0ml)'], ['Cheek, chin or jaw fillers', '£315 (1.0ml), £475 (2.0ml)'], ['Facial sculpting package', 'From £295'], ['Tear trough fillers', 'From £320'], ['Skin health consultation', '£20, redeemable'], ['ZO Skin Health products', 'POA'], ['SkinPen microneedling', '£650 for 3, £1,100 for 6'], ['Profhilo', '£275'], ['Restylane skin boosters', '£200 (1.0ml)'], ['Polynucleotides', 'From £295'], ['Light Eyes Ultra', 'From £220'], ['Radiofrequency microneedling', 'POA'], ['Radiesse filler', 'From £375'], ['Radiesse wash', 'From £375'], ['Non-surgical rhinoplasty', 'From £420'], ['Filler dissolving', 'From £180'], ['ZO Stimulator Peel', '£80'], ['Sculpt and ZO Glow facial', '£135']]]
+  ];
+  var ALIAS = { 'check-up': 'exam', 'checkup': 'exam', 'check up': 'exam', 'braces': 'brace', 'x-ray': 'radiograph', 'xray': 'radiograph', 'clean': 'hygien', 'cleaning': 'hygien', 'scale': 'hygien', 'implant': 'implant', 'botox': 'toxin', 'tooth out': 'extraction', 'pulled': 'extraction', 'white': 'white', 'straighten': 'invisalign' };
+  var CHIPS = [['Check-up', 'exam'], ['Hygienist', 'hygien'], ['Whitening', 'whitening'], ['Filling', 'filling'], ['Crown', 'crown'], ['Invisalign', 'invisalign'], ['Implant', 'implant'], ['Emergency', 'emergency']];
+  var total = 0; F.forEach(function (g) { total += g[1].length; });
+  document.getElementById('a-price').textContent = total + ' prices';
+  var list = document.getElementById('list'), q = document.getElementById('q'), chipsEl = document.getElementById('chips');
+  var aCat = document.getElementById('a-cat'), aPrice = document.getElementById('a-price'), aName = document.getElementById('a-name');
+  chipsEl.innerHTML = CHIPS.map(function (c) { return '<button type="button" data-q="' + c[1] + '" aria-pressed="false">' + c[0] + '</button>'; }).join('');
+  var chips = Array.prototype.slice.call(chipsEl.children);
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function render(term) {
+    var t = (term || '').trim().toLowerCase(); if (ALIAS[t]) t = ALIAS[t];
+    var html = '', first = null, n = 0;
+    var byName = !t || F.some(function (g) { return g[1].some(function (r) { return r[0].toLowerCase().indexOf(t) > -1; }); });
+    F.forEach(function (g) {
+      var rows = g[1].filter(function (r) { return !t || (byName ? r[0] : g[0] + ' ' + r[0]).toLowerCase().indexOf(t) > -1; });
+      if (!rows.length) return;
+      html += '<h3>' + g[0] + '</h3><ul>' + rows.map(function (r) {
+        n++; if (!first) first = [g[0], r[0], r[1]];
+        var name = esc(r[0]);
+        if (t) { var i = r[0].toLowerCase().indexOf(t); if (i > -1) name = esc(r[0].slice(0, i)) + '<mark>' + esc(r[0].slice(i, i + t.length)) + '</mark>' + esc(r[0].slice(i + t.length)); }
+        return '<li' + (t ? ' class="hit"' : '') + '><span>' + name + '</span><b>' + r[1] + '</b></li>';
+      }).join('') + '</ul>';
+    });
+    list.innerHTML = html || '<p class="none">Nothing on the list by that name. Call 0113 244 6095 and the team will tell you the price.</p>';
+    list.scrollTop = 0;
+    if (!t) { aCat.textContent = 'Private fees'; aPrice.textContent = total + ' prices'; aName.textContent = 'from a check-up to clear aligners'; }
+    else if (first) { aCat.textContent = first[0]; aPrice.textContent = first[2].replace(/ per .*| \(.*|, .*/, ''); aName.textContent = first[1] + (n > 1 ? ' · and ' + (n - 1) + ' more below' : ''); }
+    else { aCat.textContent = 'Not listed'; aPrice.textContent = 'Ask us'; aName.textContent = 'Call 0113 244 6095'; }
+  }
+  var touched = false, lastAuto = -1;
+  function pick(i, byUser) {
+    chips.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var term = i > -1 ? chips[i].getAttribute('data-q') : '';
+    if (byUser) q.value = i > -1 ? chips[i].textContent : '';
+    render(term);
+  }
+  chips.forEach(function (c, i) { c.addEventListener('click', function () { touched = true; pick(c.getAttribute('aria-pressed') === 'true' ? -1 : i, true); }); });
+  q.addEventListener('input', function () { touched = true; chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); render(q.value); });
+  render('');
+
+  // While the act is pinned, the scroll walks through a few questions people ask, until the visitor takes over.
+  var ask = document.getElementById('prices'), flip = document.getElementById('flip'), close = document.getElementById('visit');
+  var DEMO = [-1, 0, 2, 4, 5];
+  function frame() {
+    mark();
+    var p = parseFloat(getComputedStyle(ask).getPropertyValue('--sc-p')) || 0;
+    if (!touched && !reduce) {
+      var k = p <= 0.12 ? 0 : Math.min(DEMO.length - 1, 1 + Math.floor((p - 0.12) / 0.2));
+      if (k !== lastAuto) { lastAuto = k; pick(DEMO[k], false); }
+    }
+    if (!reduce) {
+      var c = parseFloat(getComputedStyle(close).getPropertyValue('--sc-p')) || 0;
+      var turn = Math.max(0, Math.min(1, (c - 0.08) / 0.42));
+      turn = turn < .5 ? 2 * turn * turn : 1 - Math.pow(-2 * turn + 2, 2) / 2;
+      flip.style.setProperty('--turn', turn.toFixed(4));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
