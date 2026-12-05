@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>East Leigh Dental Care · Old Road, Farsley</title>
+<meta name="description" content="East Leigh Dental Care, 103 Old Road, Farsley, Leeds LS28. A private practice between Leeds and Bradford, with same-visit Cerec crowns and a team used to nervous patients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23125CA1'/><path d='M16 6v10l6 4' stroke='%23F7A8D3' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F6F9FC; --sc-surface: #FFFFFF;
+    --sc-ink: #0F2338; --sc-ink-soft: #4E6075;
+    --sc-accent: #125CA1; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Newsreader", Georgia, serif;
+    --sc-font-text: "Albert Sans", system-ui, sans-serif;
+    --blue: #125CA1; --blue-deep: #0B3A68; --sky: #3EA0D4; --sky-tint: #E6F2FA; --pink: #D9418F; --pink-soft: #F7C3DE; --pink-tint: #FCEEF5; --paper: #F6F9FC;
+    --rule: color-mix(in oklab, var(--sc-ink) 12%, transparent);
+  }
+  html, body { background: var(--paper); color: var(--sc-ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.01em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.4rem; border-radius: 999px; background: var(--blue); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(11,58,104,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--blue-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--ghost { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .btn--ghost:hover { background: var(--sky-tint); }
+  .quiet { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .wrap { max-width: 74rem; margin: 0 auto; }
+
+  /* ---------- Nav: the dial ---------- */
+  .dial { position: fixed; right: clamp(1rem, 2.4vw, 2rem); bottom: clamp(1rem, 2.4vw, 2rem); width: 6.4rem; height: 6.4rem; z-index: 50; }
+  .dial__face { position: absolute; inset: 0; border-radius: 50%; background: rgba(255,255,255,.94); box-shadow: 0 18px 40px -22px rgba(11,58,104,.7), inset 0 0 0 1px var(--rule); }
+  .dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dial .track { fill: none; stroke: var(--sky-tint); stroke-width: 4; }
+  .dial .done { fill: none; stroke: var(--pink); stroke-width: 4; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .dial .hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 2.1rem; margin-left: -1px; background: var(--blue); border-radius: 2px; transform-origin: 50% 100%; translate: 0 -100%; rotate: calc(var(--t, 0) * 360deg); }
+  .dial .hub { position: absolute; left: 50%; top: 50%; width: .5rem; height: .5rem; translate: -50% -50%; border-radius: 50%; background: var(--blue); }
+  .dial ol { list-style: none; margin: 0; padding: 0; }
+  .dial li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .dial li a { position: absolute; width: 1.1rem; height: 1.1rem; translate: -50% -50%; left: calc(cos(var(--a)) * 2.65rem); top: calc(sin(var(--a)) * 2.65rem); border-radius: 50%; display: grid; place-items: center; text-decoration: none; }
+  .dial li a::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--sky); opacity: .45; transition: transform 200ms var(--sc-ease-out), opacity 200ms var(--sc-ease-out), background-color 200ms var(--sc-ease-out); }
+  .dial li a.past::before { opacity: 1; background: var(--pink); }
+  .dial li a[aria-current="true"]::before { opacity: 1; background: var(--blue); transform: scale(1.6); }
+  .dial li a span { position: absolute; right: calc(100% + 3.4rem); top: 50%; translate: 0 -50%; white-space: nowrap; font: 600 .72rem/1 var(--sc-font-text); letter-spacing: .03em; background: #fff; color: var(--blue); padding: .45rem .65rem; border-radius: 999px; box-shadow: 0 8px 18px -12px rgba(11,58,104,.7); opacity: 0; pointer-events: none; transition: opacity 200ms var(--sc-ease-out); }
+  .dial li a:hover span, .dial li a:focus-visible span { opacity: 1; }
+  .dial__now { position: absolute; right: calc(100% + .8rem); top: 50%; translate: 0 -50%; white-space: nowrap; font: 600 .72rem/1 var(--sc-font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: rgba(255,255,255,.92); padding: .45rem .7rem; border-radius: 999px; box-shadow: 0 8px 18px -14px rgba(11,58,104,.7); }
+
+  /* ---------- Act 1 · Welcome ---------- */
+  .hello { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 5vw, 5rem); }
+  .hello__ring { position: absolute; right: -14vw; top: 50%; width: min(78vw, 66rem); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; border: 1.5px solid var(--pink-soft); pointer-events: none; }
+  .hello__ring::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed color-mix(in oklab, var(--sky) 45%, transparent); }
+  .hello__copy { position: relative; z-index: 3; }
+  .logo { display: block; width: clamp(11rem, 17vw, 15rem); margin: 0 0 2.6rem; }
+  .hello h1 { margin: 0; font-size: clamp(2.7rem, 5.4vw, 5.2rem); line-height: 1; max-width: 11ch; color: var(--blue-deep); text-wrap: balance; }
+  .hello h1 em { color: var(--pink); }
+  .hello .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 38ch; }
+  .hello .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+  .hello__photo { position: relative; z-index: 2; margin: 0; justify-self: center; width: min(100%, 34rem); }
+  .hello__photo .circ { aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 50px 80px -44px rgba(11,58,104,.8); border: .7rem solid #fff; }
+  .hello__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+  .hello__photo figcaption { position: absolute; left: -1rem; bottom: 1.2rem; background: #fff; border-radius: .8rem; padding: .75rem 1rem; font-size: var(--sc-t-xs); line-height: 1.4; color: var(--sc-ink-soft); box-shadow: 0 16px 30px -20px rgba(11,58,104,.6); max-width: 17rem; }
+  .hello__photo figcaption b { color: var(--blue); display: block; }
+
+  /* ---------- Act 2 · Promises ---------- */
+  .promise { padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); background: #fff; }
+  .promise__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .promise h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1.02; color: var(--blue-deep); max-width: 12ch; }
+  .promise .sub { margin: 1.2rem 0 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 40ch; }
+  .promise figure { margin: 2rem 0 0; border-radius: 1rem; overflow: hidden; }
+  .promise figure img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  .vows { list-style: none; margin: 0; padding: 0; }
+  .vows li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+  .vows li:first-child { border-top: 1px solid var(--rule); }
+  .vows i { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pink-tint); position: relative; }
+  .vows i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: .8rem; background: var(--pink); transform-origin: 50% 100%; translate: -50% -100%; rotate: var(--r); border-radius: 2px; }
+  .vows b { display: block; font: 500 var(--sc-t-lg)/1.25 var(--sc-font-display); color: var(--blue-deep); }
+  .vows p { margin: .35rem 0 0; color: var(--sc-ink-soft); line-height: 1.55; font-size: var(--sc-t-sm); max-width: 46ch; }
+
+  /* ---------- Act 3 · The crown hour (peak) ---------- */
+  .hour [data-sc-stage] { background: var(--sky-tint); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 3rem clamp(1.25rem, 5vw, 5rem) 2rem; }
+  .hour h2 { margin: 0; font-size: clamp(2.3rem, 4.2vw, 3.9rem); line-height: 1; color: var(--blue-deep); max-width: 13ch; }
+  .hour .sub { margin: 1rem 0 1.4rem; color: var(--sc-ink-soft); line-height: 1.55; max-width: 40ch; }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .stages button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; gap: .8rem; align-items: start; width: 100%; padding: .8rem 1rem; border-radius: .8rem; background: rgba(255,255,255,.5); opacity: .5; transition: opacity 240ms var(--sc-ease-out), background-color 240ms var(--sc-ease-out); }
+  .stages button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .stages i { width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--sky); margin-top: .1rem; }
+  .stages b { display: block; font: 500 var(--sc-t-lg)/1.2 var(--sc-font-display); color: var(--blue-deep); }
+  .stages span { display: block; margin-top: .25rem; font-size: var(--sc-t-sm); line-height: 1.45; color: var(--sc-ink-soft); }
+  .stages li.on button { opacity: 1; background: #fff; box-shadow: 0 16px 30px -24px rgba(11,58,104,.7); }
+  .stages li.on i { background: var(--pink); box-shadow: none; }
+  .clock { position: relative; justify-self: center; width: min(100%, 30rem); }
+  .clock__face { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 40px 70px -40px rgba(11,58,104,.6), inset 0 0 0 1px var(--rule); }
+  .clock__face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .clock .ticks line { stroke: var(--sky); stroke-width: 1.5; }
+  .clock .ticks line.big { stroke: var(--blue); stroke-width: 3; }
+  .clock .sweep { fill: none; stroke: var(--pink-soft); stroke-width: 34; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .clock .mhand { position: absolute; left: 50%; top: 50%; width: 4px; height: 38%; margin-left: -2px; border-radius: 4px; background: var(--blue-deep); transform-origin: 50% 100%; translate: 0 -100%; rotate: calc(var(--m, 0) * 6deg); }
+  .clock .chub { position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; translate: -50% -50%; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px #fff; }
+  .clock__read { position: absolute; left: 50%; top: 64%; translate: -50% 0; text-align: center; }
+  .clock__read strong { display: block; font: 400 clamp(2rem, 3.6vw, 3rem)/1 var(--sc-font-display); color: var(--blue-deep); font-variant-numeric: tabular-nums; }
+  .clock__read small { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); letter-spacing: .08em; text-transform: uppercase; }
+  .versus { margin-top: 1.4rem; display: grid; gap: .7rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .bar { display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; align-items: center; }
+  .bar b { color: var(--sc-ink); font-weight: 600; }
+  .bar .line { position: relative; height: .7rem; border-radius: 999px; background: rgba(255,255,255,.7); overflow: hidden; }
+  .bar .line i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+  .bar--lab .line i { width: calc(var(--lab, 0) * 100%); background: color-mix(in oklab, var(--sky) 60%, #fff); }
+  .bar--cerec .line i { width: calc(var(--cer, 0) * 1.2%); min-width: .7rem; background: var(--pink); }
+  .versus p { margin: .2rem 0 0; }
+
+  /* ---------- Act 4 · The team (pan) ---------- */
+  .team [data-sc-stage] { background: var(--paper); display: flex; align-items: center; overflow: hidden; }
+  .rail { display: flex; align-items: flex-end; gap: clamp(1.2rem, 2.4vw, 2.4rem); padding: 0 clamp(1.25rem, 5vw, 5rem); }
+  .rail__lead { flex: 0 0 auto; width: clamp(17rem, 28vw, 25rem); align-self: center; }
+  .rail__lead h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--blue-deep); }
+  .rail__lead p { margin: 1rem 0 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 32ch; }
+  .mate { flex: 0 0 auto; width: clamp(13rem, 18vw, 16.5rem); margin: 0; }
+  .mate .ph { aspect-ratio: 4/5; border-radius: 1rem; overflow: hidden; background: var(--sky-tint); display: grid; place-items: center; font: 400 3rem/1 var(--sc-font-display); color: var(--blue); }
+  .mate .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  .mate.pink .ph { background: var(--pink-tint); color: var(--pink); }
+  .mate figcaption { padding-top: .8rem; font-size: var(--sc-t-xs); line-height: 1.45; color: var(--sc-ink-soft); }
+  .mate figcaption b { display: block; font: 500 1.15rem/1.2 var(--sc-font-display); color: var(--blue-deep); }
+  .mate figcaption em { display: block; font-style: normal; margin-top: .25rem; }
+  .rail__end { flex: 0 0 auto; width: clamp(14rem, 20vw, 18rem); align-self: center; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+  .rail__end img { border-radius: 1rem; display: block; margin-bottom: 1rem; aspect-ratio: 3/2; object-fit: cover; }
+
+  /* ---------- Act 5 · In their words ---------- */
+  .words { background: var(--blue-deep); color: #fff; padding: clamp(6rem, 17vh, 10rem) clamp(1.25rem, 6vw, 6rem); }
+  .words__in { max-width: 64rem; margin: 0 auto; }
+  .words blockquote { margin: 0; padding: .3em 0; font: 400 clamp(1.7rem, 3.3vw, 2.9rem)/1.24 var(--sc-font-display); text-wrap: pretty; }
+  .words blockquote em { color: var(--pink-soft); }
+  .words cite { display: block; margin-top: 1.4rem; font: 600 var(--sc-t-sm)/1.4 var(--sc-font-text); font-style: normal; color: #A9CBEA; }
+  .words__more { margin-top: 3.4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .words__more p { margin: 0; color: #D5E4F3; font-size: var(--sc-t-sm); line-height: 1.6; border-top: 1px solid rgba(255,255,255,.18); padding-top: 1rem; }
+
+  /* ---------- Act 6 · Fees and plans ---------- */
+  .fees { background: #fff; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); }
+  .fees__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.4rem; }
+  .fees h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--blue-deep); max-width: 12ch; }
+  .fees__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 44ch; justify-self: end; }
+  .fees__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .tabs button { all: unset; cursor: pointer; padding: .6rem 1rem; border-radius: 999px; font: 600 var(--sc-t-xs)/1 var(--sc-font-text); color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--sky-tint); transition: background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out); }
+  .tabs button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: none; }
+  .tabs button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .price { width: 100%; border-collapse: collapse; font-size: var(--sc-t-sm); }
+  .price td { padding: .75rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .price td:last-child { text-align: right; white-space: nowrap; padding-left: 1rem; font-weight: 600; color: var(--blue-deep); font-variant-numeric: tabular-nums; }
+  .price[hidden] { display: none; }
+  .fees .note { margin: 1rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); line-height: 1.5; }
+  .plan { border-radius: 1rem; padding: 1.4rem 1.5rem; background: var(--sky-tint); margin-bottom: 1rem; }
+  .plan.pinkish { background: var(--pink-tint); }
+  .plan small { font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .plan.pinkish small { color: var(--pink); }
+  .plan strong { display: block; margin: .6rem 0 .2rem; font: 400 2.2rem/1 var(--sc-font-display); color: var(--blue-deep); }
+  .plan p { margin: .4rem 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); line-height: 1.5; }
+
+  /* ---------- Act 7 · The dial closes ---------- */
+  .close [data-sc-stage] { background: var(--paper); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 2.4rem clamp(1.25rem, 5vw, 5rem) 1.2rem; }
+  .seal { position: relative; width: min(34rem, 86vw); aspect-ratio: 1; display: grid; place-items: center; }
+  .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seal .r1 { fill: none; stroke: var(--sky-tint); stroke-width: 3; }
+  .seal .r2 { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .seal__in { position: relative; text-align: center; max-width: 72%; }
+  .seal h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.02; color: var(--blue-deep); }
+  .seal p { margin: .9rem auto 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.5; max-width: 30ch; }
+  .seal .btn { margin-top: 1.3rem; }
+  .seal .alt { display: block; margin-top: .8rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .hours { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; width: min(52rem, 100%); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); text-align: center; }
+  .hours div { background: #fff; border-radius: .7rem; padding: .6rem .4rem; box-shadow: inset 0 0 0 1px var(--rule); }
+  .hours b { display: block; color: var(--blue-deep); margin-bottom: .2rem; }
+  .foot { width: min(74rem, 100%); margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); padding-right: 7rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seal .r2 { stroke-dashoffset: 0 !important; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    .dial { width: 3.6rem; height: 3.6rem; right: .8rem; bottom: .8rem; }
+    .dial ol, .dial .hand { display: none; }
+    .dial .hub { width: .4rem; height: .4rem; }
+    .dial__now { font-size: .64rem; }
+    .hello { grid-template-columns: 1fr; min-height: 0; padding-top: 1.6rem; padding-bottom: 3rem; gap: 2rem; }
+    .hello__ring { right: -40vw; top: 26rem; width: 120vw; }
+    .logo { margin-bottom: 1.6rem; width: 11rem; }
+    .hello h1 { font-size: clamp(2.4rem, 11vw, 3.1rem); }
+    .hello .lead { font-size: var(--sc-t-md, 1rem); }
+    .hello__photo { width: 86%; }
+    .hello__photo figcaption { left: -.6rem; bottom: -.6rem; }
+    .promise__grid, .fees__head, .fees__grid, .words__more { grid-template-columns: 1fr; }
+    .fees__head p { justify-self: start; }
+    .hour [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: .8rem; padding: 1.2rem 1rem 4.6rem; }
+    .hour h2 { font-size: 1.9rem; }
+    .hour .sub { display: none; }
+    .stages { gap: .3rem; }
+    .stages button { padding: .5rem .7rem; }
+    .stages li:not(.now) span { display: none; }
+    .stages b { font-size: 1.05rem; }
+    .stages span { font-size: .8rem; }
+    .clock { width: min(62vw, 15.5rem); }
+    .clock__read { top: 60%; }
+    .clock__read strong { font-size: 1.5rem; }
+    .clock__read small { font-size: .58rem; }
+    .versus { margin-top: .7rem; gap: .4rem; }
+    .bar { grid-template-columns: 6.6rem 1fr; }
+    .versus p { display: none; }
+    .rail__lead { width: 78vw; }
+    .mate { width: 62vw; }
+    .rail__end { width: 70vw; }
+    .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hours div:last-child { grid-column: 1 / -1; }
+    .seal { width: min(23rem, 88vw); }
+    .seal__in { max-width: 78%; }
+    .seal h2 { font-size: 1.7rem; }
+    .seal p { font-size: .8rem; }
+    .close [data-sc-stage] { padding: 1rem 1rem 1rem; }
+    .foot { padding-right: 4.4rem; }
+  }
+  @media (max-width: 900px) and (max-height: 760px) {
+    .clock { width: 12rem; }
+    .hours { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="dial" aria-label="Sections">
+  <div class="dial__face" aria-hidden="true"></div>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="done" id="dial-done" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+  <i class="hand" aria-hidden="true"></i><i class="hub" aria-hidden="true"></i>
+  <span class="dial__now" id="dial-now" aria-hidden="true">Welcome</span>
+  <ol>
+    <li><a href="#hello" style="--a:-90deg"><span>Welcome</span></a></li>
+    <li><a href="#promise" style="--a:-38.6deg"><span>Our promises</span></a></li>
+    <li><a href="#hour" style="--a:12.9deg"><span>A crown in an hour</span></a></li>
+    <li><a href="#team" style="--a:64.3deg"><span>The team</span></a></li>
+    <li><a href="#words" style="--a:115.7deg"><span>Patients' words</span></a></li>
+    <li><a href="#fees" style="--a:167.1deg"><span>Fees and plans</span></a></li>
+    <li><a href="#close" style="--a:218.6deg"><span>Come and see us</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · Welcome -->
+  <section class="hello" id="hello" data-sc-act="flow" data-sc-drift="#F6F9FC" data-name="Welcome">
+    <div class="hello__ring" aria-hidden="true" data-sc-parallax="-0.18"></div>
+    <div class="hello__copy" data-sc-parallax="0.04">
+      <img class="logo" src="photos/logo.png" width="900" height="263" alt="East Leigh Dental Care">
+      <h1 class="sc-display">Nervous of the dentist? <em>You're in good company.</em></h1>
+      <p class="lead">A private practice on Old Road in Farsley, between Leeds and Bradford. Our aim is simple: for you to enjoy coming to see us.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01132565459">Call 0113 256 5459</a>
+        <a class="btn btn--ghost" href="https://www.eastleighdentalcare.co.uk/book-now">Request an appointment</a>
+      </div>
+    </div>
+    <figure class="hello__photo" data-sc-parallax="0.16">
+      <div class="circ"><img src="photos/banner.jpg" width="799" height="533" alt="The East Leigh Dental Care team in blue and pink scrubs in front of the practice sign"></div>
+      <figcaption><b>The East Leigh team.</b> Run by Matthew and James since 2018, with Becky and Gill here since 2011 and 2012.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2 · Promises -->
+  <section class="promise" id="promise" data-sc-act="flow" data-sc-drift="#FFFFFF" data-name="Our promises">
+    <div class="wrap promise__grid">
+      <div data-sc-in>
+        <h2 class="sc-display">What we promise, in writing.</h2>
+        <p class="sub">We know people can be anxious about visiting the dentist, and often need time to decide. So we talk through every option openly, and you decide. There's always complimentary coffee, tea and water if you'd like to come early or stay a while.</p>
+        <figure><img src="photos/reception.jpg" width="1500" height="1000" alt="The reception desk at East Leigh Dental Care with two team members and a patient" loading="lazy"></figure>
+      </div>
+      <ol class="vows" data-sc-in data-sc-stagger="90">
+        <li><i style="--r:0deg"></i><div><b>Costs discussed before anything happens.</b><p>We'll talk through the cost of any treatment in advance, and give it to you in writing if you'd like.</p></div></li>
+        <li><i style="--r:90deg"></i><div><b>The highest quality care, with minimum discomfort.</b><p>Prevention comes first. When treatment is needed, we take care to keep it comfortable.</p></div></li>
+        <li><i style="--r:180deg"></i><div><b>We'll keep to time.</b><p>We usually see patients promptly, and if we ever keep you waiting we'll apologise and tell you how long it will be.</p></div></li>
+        <li><i style="--r:270deg"></i><div><b>We'll listen.</b><p>If there's anything you're unhappy with, tell us, and we'll try to make amends.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · The crown hour (peak) -->
+  <section class="hour" id="hour" data-sc-act="pin" data-sc-span="3" data-sc-drift="#E6F2FA" data-name="A crown in an hour">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">A crown in one visit, usually within the hour.</h2>
+        <p class="sub">With Cerec, Matthew can make crowns, bridges and inlays here at the practice, without the usual wait for a dental laboratory.</p>
+        <ol class="stages" id="stages">
+          <li><button type="button" data-k="0"><i></i><div><b>A small scanner, not a mould</b><span>A digital impression is taken with a small scanner, which is much more comfortable than a traditional mould.</span></div></button></li>
+          <li><button type="button" data-k="1"><i></i><div><b>Made here, not at a lab</b><span>Your restoration is made at the practice with Cerec, instead of being sent away for one to two weeks.</span></div></button></li>
+          <li><button type="button" data-k="2"><i></i><div><b>Fitted the same visit</b><span>Usually within an hour, or sometimes within a few hours if longer is needed. One appointment, not two.</span></div></button></li>
+        </ol>
+      </div>
+      <div class="clock" aria-live="polite">
+        <div class="clock__face">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="sweep" id="sweep" cx="100" cy="100" r="62" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <g class="ticks" id="ticks"></g>
+          </svg>
+          <i class="mhand" aria-hidden="true"></i><i class="chub" aria-hidden="true"></i>
+          <div class="clock__read"><strong id="mins">0 min</strong><small id="mlabel">Scan</small></div>
+        </div>
+        <div class="versus">
+          <div class="bar bar--lab"><b>The usual way</b><span class="line"><i></i></span></div>
+          <div class="bar bar--cerec"><b>Cerec at East Leigh</b><span class="line"><i></i></span></div>
+          <p>Bars drawn to scale: a one to two week lab wait against about an hour in the chair.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The team (pan) -->
+  <section class="team" id="team" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#F6F9FC" data-name="The team">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2 class="sc-display">Blue scrubs, pink scrubs, familiar faces.</h2>
+          <p>Some of the team have looked after patients here for more than a decade. Everyone clinical is listed with their General Dental Council number.</p>
+        </div>
+        <figure class="mate"><div class="ph"><img src="photos/matthew.jpg" width="750" height="946" alt="Matthew Booth" loading="lazy"></div><figcaption><b>Dr Matthew Booth</b>Principal dentist and director<em>BDS Sheffield 2010 · PG Dip Implant Dentistry · GDC 195060</em></figcaption></figure>
+        <figure class="mate pink"><div class="ph"><img src="photos/james.jpg" width="506" height="759" alt="James Chippendale" loading="lazy"></div><figcaption><b>James Chippendale</b>Practice manager and director<em>Bought the practice with Matthew in 2018</em></figcaption></figure>
+        <figure class="mate"><div class="ph" aria-hidden="true">AJ</div><figcaption><b>Dr Amina Javed</b>Dentist<em>BChD Leeds · GDC 299505</em></figcaption></figure>
+        <figure class="mate"><div class="ph"><img src="photos/rebecca.jpg" width="533" height="799" alt="Rebecca Suggitt" loading="lazy"></div><figcaption><b>Becky Suggitt</b>Hygienist and therapist<em>Here since 2011 · GDC 200207</em></figcaption></figure>
+        <figure class="mate"><div class="ph" aria-hidden="true">JF</div><figcaption><b>Julie Fish</b>Hygienist and therapist<em>Over 30 years as a clinician · GDC 4957</em></figcaption></figure>
+        <figure class="mate pink"><div class="ph"><img src="photos/gill.jpg" width="533" height="799" alt="Gill Clough" loading="lazy"></div><figcaption><b>Gill Clough</b>Head nurse<em>Here since 2012 · GDC 250063</em></figcaption></figure>
+        <figure class="mate pink"><div class="ph"><img src="photos/sam.jpg" width="750" height="713" alt="Sam Pickles" loading="lazy"></div><figcaption><b>Sam Pickles</b>Treatment coordinator and receptionist<em>In dentistry since 2015</em></figcaption></figure>
+        <figure class="mate pink"><div class="ph"><img src="photos/emma.jpg" width="750" height="842" alt="Emma Brogden" loading="lazy"></div><figcaption><b>Emma Brogden</b>Dental nurse<em>27 years a dental nurse</em></figcaption></figure>
+        <figure class="mate pink"><div class="ph" aria-hidden="true">BB</div><figcaption><b>Bianca Barrett</b>Dental nurse<em>Joined February 2026</em></figcaption></figure>
+        <div class="rail__end">
+          <img src="photos/contact.jpg" width="1500" height="1001" alt="Two of the team on the phones at reception" loading="lazy">
+          <p>Reception answers on 0113 256 5459. Tell them if you're nervous; they're used to it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Patients' words -->
+  <section class="words" id="words" data-sc-act="flow" data-sc-drift="#0B3A68" data-name="Patients' words">
+    <div class="words__in">
+      <div data-sc-reveal="iris" data-sc-reveal-at="0.05 0.42">
+        <blockquote>“I had been petrified of dentists all my life. On my first visit as a 37 year old woman I took my mum with me. <em>My fears completely turned around even on the first visit.</em>”</blockquote>
+      </div>
+      <cite data-sc-in>A patient, on the practice's testimonials page</cite>
+      <div class="words__more" data-sc-in data-sc-stagger="100">
+        <p>“I have always been nervous going to the dentist, but I can say since having my treatment at East Leigh I now feel confident knowing I am in good hands.”</p>
+        <p>“Having had a phobia of dentists all of my life, I hadn't had any treatment for many years and found the staff at East Leigh very friendly, patient and sensitive to my needs and fears.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Fees and plans -->
+  <section class="fees" id="fees" data-sc-act="flow" data-sc-drift="#FFFFFF" data-name="Fees and plans">
+    <div class="wrap">
+      <div class="fees__head" data-sc-in>
+        <h2 class="sc-display">Every price, in plain sight.</h2>
+        <p>Our private fee list, so you know where you stand before you call. Your dentist will always confirm the cost of your own treatment first, in writing if you'd like.</p>
+      </div>
+      <div class="fees__grid">
+        <div data-sc-in>
+          <div class="tabs" role="tablist" aria-label="Fee categories">
+            <button role="tab" aria-selected="true" aria-controls="f0" id="t0">Consultations</button>
+            <button role="tab" aria-selected="false" aria-controls="f1" id="t1">Hygienist</button>
+            <button role="tab" aria-selected="false" aria-controls="f2" id="t2">Treatment</button>
+            <button role="tab" aria-selected="false" aria-controls="f3" id="t3">Straightening and whitening</button>
+          </div>
+          <table class="price" id="f0" role="tabpanel" aria-labelledby="t0"><tbody>
+            <tr><td>16 point dental health review</td><td>£60</td></tr>
+            <tr><td>Child review</td><td>£50</td></tr>
+            <tr><td>New patient dental health consultation (including 2 bitewing x-rays)</td><td>£140</td></tr>
+            <tr><td>Non-registered patient emergency appointment (assessment, no treatment)</td><td>£99</td></tr>
+            <tr><td>X-ray radiographs</td><td>£25 each</td></tr>
+          </tbody></table>
+          <table class="price" id="f1" role="tabpanel" aria-labelledby="t1" hidden><tbody>
+            <tr><td>Routine scaling, prevention and plaque control (20 minutes)</td><td>£60</td></tr>
+            <tr><td>Air Flow polishing (20 minutes)</td><td>£65</td></tr>
+            <tr><td>Extended scaling, prevention and plaque control (30 minutes)</td><td>£90</td></tr>
+            <tr><td>Air Flow polishing (additional 10 minutes)</td><td>£35</td></tr>
+            <tr><td>Children's plaque prevention and control</td><td>£50</td></tr>
+            <tr><td>Child or adult oral health instruction</td><td>£50</td></tr>
+            <tr><td>Gum disease treatment, prevention and plaque control, per visit</td><td>£135</td></tr>
+          </tbody></table>
+          <table class="price" id="f2" role="tabpanel" aria-labelledby="t2" hidden><tbody>
+            <tr><td>Amalgam (silver) fillings</td><td>£100 to £180</td></tr>
+            <tr><td>Composite (white) fillings</td><td>£180 to £280</td></tr>
+            <tr><td>Glass ionomer</td><td>£100 to £200</td></tr>
+            <tr><td>Preventive fissure or proximal sealants</td><td>£25 each</td></tr>
+            <tr><td>Root canal therapy: incisor, premolar, molar</td><td>£400, £500, £600</td></tr>
+            <tr><td>Tooth removal</td><td>from £160</td></tr>
+            <tr><td>Composite bonding</td><td>£450 per tooth</td></tr>
+            <tr><td>Crowns</td><td>from £700</td></tr>
+            <tr><td>Veneers</td><td>£650 each</td></tr>
+            <tr><td>Dentures, per arch</td><td>£550 to £1,500</td></tr>
+            <tr><td>Sports and night guards</td><td>from £175</td></tr>
+          </tbody></table>
+          <table class="price" id="f3" role="tabpanel" aria-labelledby="t3" hidden><tbody>
+            <tr><td>Orthodontic tooth straightening (clear, white or Incognito braces)</td><td>from £1,600</td></tr>
+            <tr><td>Removable retainers, per arch</td><td>£175</td></tr>
+            <tr><td>Fixed retainers, per arch</td><td>£250</td></tr>
+            <tr><td>Tooth whitening</td><td>£375</td></tr>
+          </tbody></table>
+          <p class="note">From the practice's private fee list (January 2025). The new patient examination includes two routine bitewing x-rays, treatment planning and a follow-up consultation if needed.</p>
+        </div>
+        <div data-sc-in data-sc-stagger="90">
+          <div class="plan pinkish"><small>New patients</small><strong>£70</strong><p>Half-price new patient examination, including two bitewing x-rays. Usually £140.</p></div>
+          <div class="plan"><small>Maintenance plan</small><strong>£20.25<span class="quiet"> a month</span></strong><p>Two hygiene visits and two check-ups a year, small x-rays, oral cancer screening and 10% off treatment.</p></div>
+          <div class="plan"><small>Preventive plan</small><strong>£29.70<span class="quiet"> a month</span></strong><p>The same, with four hygiene visits a year. Plans are run by DPAS, with a one-off £10 registration fee.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · The dial closes -->
+  <section class="close" id="close" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#F6F9FC" data-name="Come and see us">
+    <div data-sc-stage>
+      <div>
+        <div class="seal">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" id="seal" cx="100" cy="100" r="96" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+          <div class="seal__in">
+            <h2 class="sc-display">Come and see us. The kettle's on.</h2>
+            <p>103 Old Road, Farsley, Leeds LS28 5BR. Parking right outside, buses past the door, ten minutes' walk from New Pudsey station.</p>
+            <a class="btn" href="tel:01132565459">Call 0113 256 5459</a>
+            <a class="alt" href="mailto:reception@eldc.dentist">or email reception@eldc.dentist</a>
+          </div>
+        </div>
+        <div class="hours" aria-label="Opening hours">
+          <div><b>Mon</b>8.30 to 12.30<br>1 to 4.30</div><div><b>Tue</b>8.30 to 12.30<br>1.30 to 5</div><div><b>Wed</b>8.30 to 12.30<br>1.30 to 7</div><div><b>Thu</b>10 to 1.30<br>2.30 to 7</div><div><b>Fri</b>8.30 to 12.30</div>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© East Leigh Dental Care</span>
+        <span>Concept redesign, not the practice's official website. Details taken from eastleighdentalcare.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* ---- Nav: the dial ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.dial li a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var dial = document.querySelector('.dial'), done = document.getElementById('dial-done'), now = document.getElementById('dial-now');
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); a.classList.toggle('past', i < cur); });
+    var max = document.documentElement.scrollHeight - innerHeight, t = max > 0 ? scrollY / max : 0;
+    dial.style.setProperty('--t', t.toFixed(4));
+    done.setAttribute('stroke-dashoffset', (100 - t * 100).toFixed(2));
+    now.textContent = secs[cur].getAttribute('data-name');
+  }
+
+  /* ---- Signature: the crown hour ---- */
+  var ticks = document.getElementById('ticks'), svgNS = 'http://www.w3.org/2000/svg';
+  for (var i = 0; i < 60; i++) {
+    var a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 80 : 85, l = document.createElementNS(svgNS, 'line');
+    l.setAttribute('x1', 100 + Math.sin(a) * r1); l.setAttribute('y1', 100 - Math.cos(a) * r1);
+    l.setAttribute('x2', 100 + Math.sin(a) * 92); l.setAttribute('y2', 100 - Math.cos(a) * 92);
+    if (big) l.setAttribute('class', 'big'); ticks.appendChild(l);
+  }
+  var hour = document.getElementById('hour'), clock = document.querySelector('.clock'), sweep = document.getElementById('sweep');
+  var mins = document.getElementById('mins'), mlabel = document.getElementById('mlabel');
+  var stages = Array.prototype.slice.call(document.querySelectorAll('#stages li'));
+  var LABEL = ['Scan', 'Made here', 'Fitted'], manual = -1, lastP = -1;
+  function setTime(m) {
+    var k = m < 18 ? 0 : (m < 45 ? 1 : 2);
+    clock.style.setProperty('--m', m.toFixed(2));
+    sweep.setAttribute('stroke-dashoffset', (100 - m / 60 * 100).toFixed(2));
+    mins.textContent = m >= 59.5 ? 'About an hour' : Math.round(m) + ' min';
+    mlabel.textContent = LABEL[k];
+    clock.style.setProperty('--cer', (m / 60).toFixed(3));
+    clock.style.setProperty('--lab', Math.min(1, 0.25 + m / 60 * 0.75).toFixed(3));
+    stages.forEach(function (li, j) { li.classList.toggle('on', j <= k); li.classList.toggle('now', j === k); });
+  }
+  stages.forEach(function (li, j) {
+    li.querySelector('button').addEventListener('click', function () {
+      manual = j; setTime([8, 32, 60][j]);
+      var r = hour.getBoundingClientRect(), travel = hour.offsetHeight - innerHeight;
+      if (!reduce && travel > 0) scrollTo({ top: scrollY + r.top + travel * [0.12, 0.5, 0.92][j], behavior: 'smooth' });
+    });
+  });
+  setTime(reduce ? 60 : 0);
+
+  /* ---- Fees tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  tabs.forEach(function (t, j) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (u, k) { u.setAttribute('aria-selected', k === j ? 'true' : 'false'); document.getElementById('f' + k).hidden = k !== j; });
+    });
+  });
+
+  /* ---- Close: the ring closes ---- */
+  var close = document.getElementById('close'), seal = document.getElementById('seal');
+  if (reduce) seal.setAttribute('stroke-dashoffset', 0);
+
+  function frame() {
+    mark();
+    if (!reduce) {
+      var p = P(hour);
+      if (Math.abs(p - lastP) > 0.001) { lastP = p; manual = -1; }
+      if (manual < 0) setTime(60 * clamp((p - 0.06) / 0.82));
+      var c = clamp((P(close) - 0.05) / 0.6);
+      seal.setAttribute('stroke-dashoffset', (100 - (1 - Math.pow(1 - c, 3)) * 100).toFixed(2));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
