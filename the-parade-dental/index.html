@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Parade Dental · Holt Park, North Leeds</title>
+<meta name="description" content="The Parade Dental, Unit 5, Holt Park Shopping Centre, Leeds LS16. Family dentistry with no monthly membership fee: you only pay for the treatment you need.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23282437'/><path d='M8 21h16' stroke='%23C9BEE6' stroke-width='2'/><text x='16' y='18' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #FAF8F4; --sc-surface: #FFFFFF;
+    --sc-ink: #282437; --sc-ink-soft: #5F5B6E;
+    --sc-accent: #282437; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Instrument Serif", Georgia, serif;
+    --sc-font-text: "Manrope", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --ink: #282437; --ink-deep: #1A1726; --lilac: #8E7CC3; --lilac-soft: #C9BEE6; --lilac-tint: #EFEBF8; --paper: #FAF8F4; --receipt: #FFFFFF;
+    --rule: color-mix(in oklab, var(--ink) 12%, transparent);
+  }
+  html, body { background: var(--paper); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.005em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.4rem; border-radius: .5rem; background: var(--ink); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(26,23,38,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--ink-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn--line:hover { background: var(--lilac-tint); }
+  .wrap { max-width: 74rem; margin: 0 auto; }
+  .mono { font-family: var(--mono); }
+  .serrate { --s: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--s) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--s) 100%; }
+
+  /* ---------- Nav: the receipt ---------- */
+  .bill { position: fixed; top: 1rem; right: 1rem; z-index: 50; width: 15.5rem; background: var(--receipt); padding: .9rem 1rem 1.3rem; font: 400 .7rem/1.2 var(--mono); color: var(--ink); filter: drop-shadow(0 14px 22px rgba(26,23,38,.18)); }
+  .bill__head { display: flex; justify-content: space-between; letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft); border-bottom: 1px dashed var(--rule); padding-bottom: .5rem; margin-bottom: .4rem; }
+  .bill ol { list-style: none; margin: 0; padding: 0; }
+  .bill a { display: flex; align-items: baseline; gap: .35rem; padding: .28rem 0; text-decoration: none; color: var(--sc-ink-soft); }
+  .bill a::after { content: ""; flex: 1; border-bottom: 1px dotted var(--lilac-soft); order: 1; translate: 0 -.2rem; }
+  .bill a b { font-weight: 400; order: 0; }
+  .bill a i { order: 2; font-style: normal; width: 1rem; text-align: right; color: var(--lilac); }
+  .bill a.past i::before { content: "✓"; }
+  .bill a[aria-current="true"] { color: var(--ink); }
+  .bill a[aria-current="true"] b { font-weight: 500; }
+  .bill a[aria-current="true"] i::before { content: "●"; font-size: .55rem; }
+  .bill__foot { border-top: 1px dashed var(--rule); margin-top: .4rem; padding-top: .5rem; display: flex; justify-content: space-between; color: var(--ink); }
+  .bill__mobile { display: none; }
+
+  /* ---------- Act 1 · Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(2rem, 7vh, 4rem) clamp(1.25rem, 5vw, 5rem); padding-right: clamp(1.25rem, 19rem, 22vw); }
+  .hero__pound { position: absolute; left: 31%; top: 50%; translate: 0 -50%; margin: 0; font: 400 clamp(30rem, 66vw, 62rem)/.8 var(--sc-font-display); color: transparent; -webkit-text-stroke: 2px var(--lilac-soft); user-select: none; pointer-events: none; }
+  .hero__copy { position: relative; z-index: 3; }
+  .logo { display: block; width: clamp(12rem, 17vw, 15rem); margin: 0 0 2.6rem; }
+  .hero h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .96; max-width: 11ch; color: var(--ink-deep); text-wrap: balance; }
+  .hero h1 em { color: var(--lilac); }
+  .hero .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 36ch; }
+  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+  .hero__photo { position: relative; z-index: 2; margin: 0; }
+  .hero__photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 62% 50%; border-radius: .4rem; box-shadow: 0 50px 80px -44px rgba(26,23,38,.75); }
+  .hero__slip { position: absolute; z-index: 4; left: -2.4rem; bottom: 2.2rem; width: 13.5rem; background: var(--receipt); padding: 1rem 1rem 1.6rem; font: 400 .72rem/1.45 var(--mono); color: var(--ink); filter: drop-shadow(0 20px 26px rgba(26,23,38,.25)); }
+  .hero__slip p { margin: 0; display: flex; justify-content: space-between; gap: .6rem; }
+  .hero__slip p + p { margin-top: .2rem; }
+  .hero__slip .t { border-top: 1px dashed var(--rule); margin-top: .5rem; padding-top: .5rem; font-weight: 500; }
+  .hero__slip small { display: block; margin-top: .6rem; color: var(--sc-ink-soft); font-size: .64rem; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ---------- Act 2 · Story ---------- */
+  .story { background: var(--ink); color: #fff; padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 6vw, 6rem); }
+  .story__in { max-width: 66rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  .story h2 { margin: 0; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; text-wrap: balance; }
+  .story h2 em { color: var(--lilac-soft); }
+  .story p { margin: 0; color: #D7D2E6; line-height: 1.65; font-size: var(--sc-t-sm); }
+  .story p + p { margin-top: 1rem; }
+  .story .tag { margin-top: 1.6rem; font: 500 .74rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lilac-soft); }
+
+  /* ---------- Act 3 · Team ---------- */
+  .team { padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); padding-right: clamp(1.25rem, 19rem, 22vw); }
+  .team__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
+  .team h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--ink-deep); max-width: 12ch; }
+  .team__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.55; max-width: 42ch; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .card { background: #fff; border-radius: .6rem; padding: 1.2rem; box-shadow: inset 0 0 0 1px var(--rule); display: flex; flex-direction: column; }
+  .card .mono-mark { width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--lilac-tint); font: 400 1.5rem/1 var(--sc-font-display); color: var(--ink); margin-bottom: 1rem; }
+  .card img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: .4rem; margin-bottom: 1rem; display: block; }
+  .card h3 { margin: 0; font: 400 1.45rem/1.1 var(--sc-font-display); color: var(--ink-deep); }
+  .card .role { margin: .25rem 0 0; font-size: var(--sc-t-xs); color: var(--lilac); font-weight: 600; letter-spacing: .02em; }
+  .card p { margin: .7rem 0 0; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--sc-ink-soft); }
+  .card .reg { margin-top: auto; padding-top: .9rem; font: 400 .68rem/1.3 var(--mono); color: var(--sc-ink-soft); border-top: 1px dashed var(--rule); }
+  .card .reg { margin-top: 1rem; }
+
+  /* ---------- Act 4 · Build your bill (peak) ---------- */
+  .build [data-sc-stage] { background: var(--lilac-tint); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 2.4rem clamp(1.25rem, 5vw, 5rem) 1.6rem; padding-right: clamp(1.25rem, 19rem, 22vw); }
+  .build h2 { margin: 0; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1; color: var(--ink-deep); max-width: 14ch; }
+  .build .sub { margin: .8rem 0 1.1rem; color: var(--sc-ink-soft); line-height: 1.5; font-size: var(--sc-t-sm); max-width: 46ch; }
+  .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .menu button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .6rem .8rem; border-radius: .4rem; background: rgba(255,255,255,.65); font-size: var(--sc-t-xs); line-height: 1.3; color: var(--ink); box-shadow: inset 0 0 0 1px transparent; transition: background-color 160ms var(--sc-ease-out), box-shadow 160ms var(--sc-ease-out); }
+  .menu button:hover { background: #fff; }
+  .menu button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+  .menu button span:last-child { font-family: var(--mono); color: var(--sc-ink-soft); white-space: nowrap; }
+  .menu button[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .menu button[aria-pressed="true"] span:first-child::before { content: "✓ "; color: var(--lilac); }
+  .till { justify-self: center; width: min(100%, 22rem); }
+  .till__slot { height: .7rem; border-radius: .4rem .4rem 0 0; background: var(--ink); margin: 0 -.6rem; }
+  .paper { background: var(--receipt); padding: 1.2rem 1.2rem 1.8rem; font: 400 .76rem/1.4 var(--mono); color: var(--ink); filter: drop-shadow(0 26px 30px rgba(26,23,38,.2)); transform-origin: 50% 0; clip-path: inset(0 0 calc((1 - var(--feed, 1)) * 100%) 0); }
+  .paper__top { text-align: center; border-bottom: 1px dashed var(--rule); padding-bottom: .7rem; margin-bottom: .5rem; }
+  .paper__top img { width: 9rem; display: block; margin: 0 auto .4rem; }
+  .paper__top span { display: block; font-size: .66rem; color: var(--sc-ink-soft); }
+  .lines { list-style: none; margin: 0; padding: 0; min-height: 9.5rem; }
+  .lines li { display: flex; justify-content: space-between; gap: .8rem; padding: .22rem 0; animation: print 320ms var(--sc-ease-out) both; }
+  .lines li span:last-child { white-space: nowrap; }
+  @keyframes print { from { opacity: 0; transform: translateY(-.4rem); } to { opacity: 1; transform: none; } }
+  .total { display: flex; justify-content: space-between; border-top: 1px dashed var(--rule); margin-top: .5rem; padding-top: .6rem; font-size: .92rem; font-weight: 500; }
+  .paper__note { margin: .7rem 0 0; font-size: .64rem; line-height: 1.45; color: var(--sc-ink-soft); }
+  .till__actions { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 1rem; font-size: var(--sc-t-xs); }
+  .till__actions button { all: unset; cursor: pointer; text-decoration: underline; color: var(--sc-ink-soft); }
+  .till__actions button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+
+  /* ---------- Act 5 · NHS ---------- */
+  .nhs { background: #fff; padding: clamp(6rem, 15vh, 9rem) clamp(1.25rem, 5vw, 5rem); padding-right: clamp(1.25rem, 19rem, 22vw); }
+  .nhs__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .nhs h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--ink-deep); max-width: 11ch; }
+  .nhs .sub { margin: 1rem 0 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 40ch; }
+  .bands { display: grid; gap: .8rem; }
+  .band { display: grid; grid-template-columns: 5.4rem 1fr; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: .6rem; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
+  .band b { font: 400 1.6rem/1 var(--sc-font-display); color: var(--ink-deep); }
+  .band p { margin: 0; font-size: var(--sc-t-sm); line-height: 1.55; color: var(--sc-ink-soft); }
+  .nhs .fine { margin: 1rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ---------- Act 6 · Angela ---------- */
+  .angela { padding: clamp(6rem, 17vh, 10rem) clamp(1.25rem, 6vw, 6rem); padding-right: clamp(1.25rem, 19rem, 22vw); background: var(--paper); }
+  .angela blockquote { margin: 0 auto; max-width: 54rem; font: 400 clamp(1.9rem, 3.6vw, 3.2rem)/1.18 var(--sc-font-display); color: var(--ink-deep); text-align: right; text-wrap: pretty; }
+  .angela blockquote em { color: var(--lilac); }
+  .angela cite { display: block; max-width: 54rem; margin: 1.6rem auto 0; text-align: right; font: 500 .78rem/1.4 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-ink-soft); }
+
+  /* ---------- Act 7 · Shop window ---------- */
+  .window [data-sc-stage] { background: var(--ink-deep); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 2.4rem clamp(1.25rem, 5vw, 5rem) 1.2rem; }
+  .glass { position: relative; width: min(64rem, 100%); aspect-ratio: 16/8.6; border-radius: .4rem; overflow: hidden; box-shadow: 0 0 0 .7rem #3A3550, 0 50px 80px -30px rgba(0,0,0,.6); }
+  .glass > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transform: scale(calc(1.08 - var(--w, 0) * .08)); }
+  .glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.18) 0 18%, rgba(255,255,255,0) 18% 40%, rgba(255,255,255,.08) 40% 46%, rgba(255,255,255,0) 46%); pointer-events: none; }
+  .vinyl { position: absolute; left: 0; top: 0; bottom: 0; width: min(58%, 32rem); padding: clamp(1.4rem, 3.4vw, 2.6rem); background: rgba(26,23,38,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; display: flex; flex-direction: column; justify-content: center; opacity: calc(.2 + var(--w, 1) * .8); }
+  .vinyl .name { font: 600 clamp(1.4rem, 2.6vw, 2.2rem)/1 var(--sc-font-text); letter-spacing: .28em; text-transform: uppercase; }
+  .vinyl .name small { display: block; margin-top: .6rem; font-size: .62em; letter-spacing: .9em; font-weight: 500; color: var(--lilac-soft); }
+  .vinyl h2 { margin: 1.6rem 0 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.04; max-width: 14ch; }
+  .vinyl dl { margin: 1.2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font: 400 .76rem/1.4 var(--mono); color: #DCD6EE; }
+  .vinyl dt { color: var(--lilac-soft); }
+  .vinyl dd { margin: 0; }
+  .vinyl .acts { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .vinyl .btn { background: #fff; color: var(--ink); }
+  .vinyl .btn--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+  .foot { width: min(64rem, 100%); margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: #A9A3BF; }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 1100px) {
+    .bill { display: none; }
+    .bill__mobile { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 50; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1rem .9rem; background: var(--receipt); font: 400 .7rem/1 var(--mono); color: var(--ink); filter: drop-shadow(0 8px 12px rgba(26,23,38,.14)); }
+    .bill__mobile b { font-weight: 500; }
+    .bill__mobile span { color: var(--sc-ink-soft); }
+    main { padding-top: 2.3rem; }
+    .hero, .team, .build [data-sc-stage], .nhs, .angela { padding-right: clamp(1.25rem, 5vw, 5rem); }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 1.8rem; padding-bottom: 3.4rem; gap: 2rem; }
+    .hero__pound { left: auto; right: -5rem; top: 34rem; font-size: 26rem; }
+    .logo { width: 11.5rem; margin-bottom: 1.6rem; }
+    .hero h1 { font-size: clamp(2.7rem, 12vw, 3.4rem); }
+    .hero .lead { font-size: var(--sc-t-md, 1rem); }
+    .hero__photo img { aspect-ratio: 4/3.4; }
+    .hero__slip { left: auto; right: .8rem; bottom: -1.6rem; width: 11.5rem; font-size: .66rem; }
+    .story__in, .team__head, .nhs__grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .card { padding: .9rem; }
+    .card p { display: none; }
+    .card h3 { font-size: 1.2rem; }
+    .build [data-sc-stage] { grid-template-columns: 1fr; align-content: start; gap: .8rem; padding: 3.3rem 1rem 1.2rem; }
+    .build h2 { font-size: 1.8rem; }
+    .build .sub { display: none; }
+    .menu { grid-template-columns: 1fr 1fr; gap: .3rem; }
+    .menu button { padding: .45rem .55rem; font-size: .68rem; flex-direction: column; gap: .1rem; }
+    .menu button:nth-child(n+11) { display: none; }
+    .till { width: 100%; }
+    .paper { padding: .8rem .9rem 1.2rem; font-size: .68rem; }
+    .paper__top img { width: 7rem; }
+    .paper__top span { display: none; }
+    .lines { min-height: 4.5rem; }
+    .paper__note { display: none; }
+    .till__actions { margin-top: .5rem; }
+    .angela blockquote, .angela cite { text-align: left; }
+    .glass { aspect-ratio: auto; min-height: 33rem; }
+    .vinyl { width: 100%; top: auto; padding: 1.4rem; }
+    .vinyl .name { font-size: 1.2rem; }
+    .vinyl h2 { margin-top: 1rem; font-size: 1.6rem; }
+    .window [data-sc-stage] { padding: 3.2rem 1rem 1rem; }
+  }
+  @media (max-width: 900px) and (max-height: 760px) {
+    .menu button:nth-child(n+9) { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="bill" aria-label="Sections">
+  <div class="bill__head"><span>The Parade</span><span>Unit 5</span></div>
+  <ol>
+    <li><a href="#hero"><b>Welcome</b><i></i></a></li>
+    <li><a href="#story"><b>Since 2019</b><i></i></a></li>
+    <li><a href="#team"><b>Your clinicians</b><i></i></a></li>
+    <li><a href="#build"><b>Build your bill</b><i></i></a></li>
+    <li><a href="#nhs"><b>NHS urgent care</b><i></i></a></li>
+    <li><a href="#angela"><b>A patient's word</b><i></i></a></li>
+    <li><a href="#window"><b>Find us</b><i></i></a></li>
+  </ol>
+  <div class="bill__foot"><span>Membership fee</span><span>£0.00</span></div>
+</nav>
+<div class="bill__mobile" aria-hidden="true"><b id="bm-now">Welcome</b><span>Membership fee £0.00</span></div>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-sc-act="flow" data-sc-drift="#FAF8F4">
+    <p class="hero__pound" aria-hidden="true" data-sc-parallax="-0.22">£</p>
+    <div class="hero__copy" data-sc-parallax="0.04">
+      <img class="logo" src="photos/logo.png" width="1400" height="276" alt="The Parade Dental">
+      <h1 class="sc-display">Pay only for <em>what you need.</em></h1>
+      <p class="lead">Family dentistry at Holt Park Shopping Centre in North Leeds, with no monthly membership fee. Reliable, professional and friendly, for the whole family.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01132614228">Call 0113 261 4228</a>
+        <a class="btn btn--line" href="https://www.theparadedental.co.uk/registercareplus">Register as a private patient</a>
+      </div>
+    </div>
+    <figure class="hero__photo" data-sc-parallax="0.12">
+      <img src="photos/reception.jpg" width="1600" height="945" alt="The bright white reception desk at The Parade Dental, with The Parade lettered on the front">
+      <div class="hero__slip serrate" data-sc-parallax="0.22">
+        <p><span>New patient assessment</span><span>£60</span></p>
+        <p><span>Monthly membership</span><span>£0</span></p>
+        <p class="t"><span>To join</span><span>£60</span></p>
+        <small>Parade Dental Health</small>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 2 · Story -->
+  <section class="story" id="story" data-sc-act="flow" data-sc-drift="#282437">
+    <div class="story__in">
+      <div data-sc-reveal="left" data-sc-reveal-at="0.05 0.42">
+        <h2 class="sc-display">Rebuilt in 2019. Grown <em>by recommendation</em> ever since.</h2>
+      </div>
+      <div data-sc-in>
+        <p>Since rebuilding the practice in 2019, many of our new patients have registered with us because someone they know recommended us.</p>
+        <p>We look after you and your family in a caring and gentle manner, from your first consultation right through to the end of treatment. Our philosophy is simple: to treat you as we would like to be treated ourselves.</p>
+        <p class="tag">Reliable · Professional · Friendly</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Team -->
+  <section class="team" id="team" data-sc-act="flow" data-sc-drift="#FAF8F4">
+    <div class="team__head" data-sc-in>
+      <h2 class="sc-display">Who looks after you.</h2>
+      <p>Four dentists and two hygiene-therapists, each with where and when they qualified and their General Dental Council number, plus the nurses who'll put you at ease.</p>
+    </div>
+    <div class="cards" data-sc-in data-sc-stagger="60">
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">PN</span><h3>Paresh Nakeshree</h3><p class="role">Dentist</p><p>Dedicated to nervous patients, helping them overcome their fear with a gentle, friendly manner. A keen interest in prosthodontics.</p><p class="reg">University of Leeds 2008 · GDC 156844</p></article>
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">HS</span><h3>Haramitpal (Shiney) Singh</h3><p class="role">Dentist</p><p>An excellent eye for detail, restoring smiles with natural-looking composite repairs. An interest in surgical dentistry.</p><p class="reg">University of Leeds 2008 · GDC 153607</p></article>
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">GG</span><h3>George Gilbert</h3><p class="role">Dentist, lead Invisalign provider</p><p>Further training in Invisalign, composite bonding and implant placement, and always happy to talk smile design.</p><p class="reg">University of Sheffield 2020 · GDC 290271</p></article>
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">CS</span><h3>Charlie Sheard</h3><p class="role">Dentist</p><p>Brings restorative treatment and full mouth rehabilitation together for complete smile makeovers, with complex cases treated in house.</p><p class="reg">University of Manchester 2020 · GDC 290957</p></article>
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">SC</span><h3>Sophia Chaggar</h3><p class="role">Hygiene-therapist</p><p>Builds a rapport and keeps up with the latest research in oral hygiene.</p><p class="reg">University of Leeds 2017 · GDC 168658</p></article>
+      <article class="card" data-sc-tilt="3"><span class="mono-mark" aria-hidden="true">RR</span><h3>Reena Riyat</h3><p class="role">Hygiene-therapist</p><p>Children's dentistry, adult fillings and hygiene, with a caring and relaxing approach.</p><p class="reg">University of Leeds 2022 · GDC 279484</p></article>
+      <article class="card" data-sc-tilt="3"><img src="photos/joanna.jpg" width="800" height="640" alt="Joanna North" loading="lazy"><h3>Joanna North</h3><p class="role">Dental nurse</p><p>Calming and reassuring, and loves seeing patients' reactions to their new smile.</p></article>
+      <article class="card" data-sc-tilt="3"><img src="photos/faeza.jpg" width="800" height="640" alt="Faeza Iqbal" loading="lazy"><h3>Faeza Iqbal</h3><p class="role">Dental nurse</p><p>A wealth of experience, and a key part of running the practice day to day.</p></article>
+    </div>
+  </section>
+
+  <!-- 4 · Build your bill (peak) -->
+  <section class="build" id="build" data-sc-act="pin" data-sc-span="3" data-sc-drift="#EFEBF8">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Build your bill before you book.</h2>
+        <p class="sub">Tap what you think you might need. Every price is the practice's own published starting price, and there's never a monthly membership fee on top.</p>
+        <div class="menu" id="menu">
+          <button type="button" data-p="40" aria-pressed="false"><span>Routine examination</span><span>£40</span></button>
+          <button type="button" data-p="60" data-from aria-pressed="false"><span>Scale and polish</span><span>from £60</span></button>
+          <button type="button" data-p="120" data-from aria-pressed="false"><span>White filling, back tooth</span><span>from £120</span></button>
+          <button type="button" data-p="75" data-from aria-pressed="false"><span>White filling, front tooth</span><span>from £75</span></button>
+          <button type="button" data-p="300" data-from aria-pressed="false"><span>Tooth whitening</span><span>from £300</span></button>
+          <button type="button" data-p="60" data-from aria-pressed="false"><span>Extraction</span><span>from £60</span></button>
+          <button type="button" data-p="350" data-from aria-pressed="false"><span>Root canal treatment</span><span>from £350</span></button>
+          <button type="button" data-p="495" data-from aria-pressed="false"><span>White ceramic crown</span><span>from £495</span></button>
+          <button type="button" data-p="120" data-from aria-pressed="false"><span>Gum treatment, per session</span><span>from £120</span></button>
+          <button type="button" data-p="20" aria-pressed="false"><span>Child's examination</span><span>£20</span></button>
+          <button type="button" data-p="495" data-from aria-pressed="false"><span>Porcelain veneer</span><span>from £495</span></button>
+          <button type="button" data-p="3500" data-from aria-pressed="false"><span>Invisalign, with retainers</span><span>from £3,500</span></button>
+        </div>
+      </div>
+      <div class="till">
+        <div class="till__slot" aria-hidden="true"></div>
+        <div class="paper serrate" aria-live="polite">
+          <div class="paper__top"><img src="photos/logo.png" width="1400" height="276" alt=""><span>Unit 5 · Holt Park Shopping Centre</span></div>
+          <ol class="lines" id="lines"></ol>
+          <div class="total"><span id="tlabel">Total</span><span id="total">£60</span></div>
+          <p class="paper__note">Starting prices from the practice's Parade Dental Health list. Your dentist explains the cost of your own treatment before you book it.</p>
+        </div>
+        <div class="till__actions"><button type="button" id="reset">Start again</button><a class="btn" href="tel:01132614228">Call to book</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · NHS -->
+  <section class="nhs" id="nhs" data-sc-act="flow" data-sc-drift="#FFFFFF">
+    <div class="nhs__grid">
+      <div data-sc-in>
+        <h2 class="sc-display">NHS urgent care, when it's available.</h2>
+        <p class="sub">We have limited NHS urgent dental care appointments, and we're currently accepting urgent care patients through NHS 111. Email or call us for more information.</p>
+        <p class="fine">You may not have to pay NHS charges, depending on your circumstances. The NHS has an online tool to help you check.</p>
+      </div>
+      <div class="bands" data-sc-in data-sc-stagger="90">
+        <div class="band"><b>Band 1</b><p>An examination, diagnosis including x-rays, advice on preventing future problems, a scale and polish if clinically needed, and preventative care such as fluoride varnish.</p></div>
+        <div class="band"><b>Band 2</b><p>Everything in Band 1, plus further treatment such as fillings, root canal work or removing teeth.</p></div>
+        <div class="band"><b>Band 3</b><p>Everything in Bands 1 and 2, plus crowns, dentures, bridges and other laboratory work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Angela -->
+  <section class="angela" id="angela" data-sc-act="flow" data-sc-drift="#FAF8F4">
+    <blockquote data-sc-kinetic="lines" data-sc-cue="0.1">“The receptionist was delightful and friendly, putting me at ease straight away as I'm not a great patient at the dentist. <em>I think I've found the perfect dental practice at last.</em>”</blockquote>
+    <cite data-sc-in>Angela, a patient</cite>
+  </section>
+
+  <!-- 7 · Shop window -->
+  <section class="window" id="window" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#1A1726">
+    <div data-sc-stage>
+      <div class="glass" id="glass">
+        <img src="photos/reception.jpg" width="1600" height="945" alt="" loading="lazy">
+        <div class="vinyl">
+          <p class="name">The Parade<small>Dental</small></p>
+          <h2 class="sc-display">Come and register with us.</h2>
+          <dl>
+            <dt>Where</dt><dd>Unit 5, Holt Park Shopping Centre, Holt Park Road, Leeds LS16 7SR</dd>
+            <dt>Mon to Thu</dt><dd>8.30am to 1pm, 2pm to 5.30pm</dd>
+            <dt>Friday</dt><dd>8.30am to 1.30pm</dd>
+            <dt>Email</dt><dd><a href="mailto:hello@theparadedental.co.uk">hello@theparadedental.co.uk</a></dd>
+          </dl>
+          <div class="acts"><a class="btn" href="tel:01132614228">Call 0113 261 4228</a><a class="btn btn--line" href="https://www.theparadedental.co.uk/registercareplus">Register online</a></div>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© The Parade Dental</span>
+        <span>Concept redesign, not the practice's official website. Details taken from theparadedental.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* ---- Nav: the receipt ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.bill a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var bm = document.getElementById('bm-now');
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); a.classList.toggle('past', i < cur); });
+    bm.textContent = links[cur].textContent;
+  }
+
+  /* ---- Signature: build your bill ---- */
+  var menu = Array.prototype.slice.call(document.querySelectorAll('#menu button'));
+  var lines = document.getElementById('lines'), total = document.getElementById('total'), tlabel = document.getElementById('tlabel');
+  function money(n) { return '£' + n.toLocaleString('en-GB'); }
+  function render() {
+    lines.innerHTML = '';
+    var sum = 60, from = false;
+    function add(name, price, isFrom) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span></span><span></span>';
+      li.firstChild.textContent = name; li.lastChild.textContent = (isFrom ? 'from ' : '') + money(price);
+      lines.appendChild(li);
+    }
+    add('New adult patient assessment', 60, false);
+    menu.forEach(function (b) {
+      if (b.getAttribute('aria-pressed') === 'true') {
+        var p = +b.getAttribute('data-p'), f = b.hasAttribute('data-from');
+        add(b.firstElementChild.textContent, p, f); sum += p; if (f) from = true;
+      }
+    });
+    add('Monthly membership fee', 0, false);
+    tlabel.textContent = from ? 'Total, from' : 'Total';
+    total.textContent = money(sum);
+  }
+  menu.forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); render(); });
+  });
+  document.getElementById('reset').addEventListener('click', function () { menu.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); render(); });
+  // A first example so the receipt is never empty: a check-up and a scale and polish.
+  menu[0].setAttribute('aria-pressed', 'true'); menu[1].setAttribute('aria-pressed', 'true');
+  render();
+
+  var build = document.getElementById('build'), paper = document.querySelector('.paper');
+  var win = document.getElementById('window'), glass = document.getElementById('glass');
+  if (reduce) { paper.style.setProperty('--feed', 1); glass.style.setProperty('--w', 1); }
+
+  function frame() {
+    mark();
+    if (!reduce) {
+      var b = P(build);
+      paper.style.setProperty('--feed', (0.35 + 0.65 * (1 - Math.pow(1 - clamp(b / 0.35), 3))).toFixed(4));
+      var w = clamp((P(win) - 0.05) / 0.5);
+      glass.style.setProperty('--w', (1 - Math.pow(1 - w, 3)).toFixed(4));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
