@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Olney Dental Care · Lister Avenue, Bradford, since 1982</title>
+<meta name="description" content="Olney Dental Care, 5 Lister Avenue, Bradford BD4 7QP. A friendly, modern dental practice established in 1982, now accepting new patients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231E3A7B'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23F4EFE4' stroke-width='2' stroke-dasharray='3 2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F4EFE4; --sc-surface: #FFFDF8;
+    --sc-ink: #1B2438; --sc-ink-soft: #545C6E;
+    --sc-accent: #1E3A7B; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Zilla Slab", Rockwell, Georgia, serif;
+    --sc-font-text: "Karla", system-ui, sans-serif;
+    --navy: #1E3A7B; --navy-deep: #142A5C; --ink: #1B2438; --cream: #F4EFE4; --card: #FFFDF8;
+    --stamp: #B8432C; --stamp-soft: #E9C9BF; --sky: #DCE4F2;
+    --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+  }
+  html, body { background: var(--cream); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 500; letter-spacing: -0.01em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.4rem; border-radius: .45rem; background: var(--navy); color: #fff; text-decoration: none; font: 700 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(20,42,92,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--navy-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .btn--line:hover { background: var(--sky); }
+  .stampmark { display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--stamp); color: var(--stamp); font: 600 .62rem/1 var(--sc-font-display); letter-spacing: .06em; box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--stamp); }
+
+  /* ---------- Nav: the stamp card ---------- */
+  .card-nav { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; width: 12.6rem; background: var(--card); border-radius: .55rem; padding: .7rem .8rem .8rem; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 30px -16px rgba(27,36,56,.45); }
+  .card-nav__head { display: flex; justify-content: space-between; align-items: baseline; font: 600 .62rem/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); margin-bottom: .55rem; }
+  .card-nav__head b { color: var(--navy); font: 600 .82rem/1 var(--sc-font-display); letter-spacing: .02em; text-transform: none; }
+  .card-nav ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .card-nav a { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed color-mix(in oklab, var(--navy) 35%, transparent); text-decoration: none; }
+  .card-nav a .lbl { position: absolute; left: -9999px; }
+  .card-nav a .ink { opacity: 0; transform: scale(1.5) rotate(var(--rot, -12deg)); width: 82%; height: 82%; transition: opacity 220ms var(--sc-ease-out), transform 260ms var(--sc-ease-out); }
+  .card-nav a.past { border-style: solid; border-color: transparent; }
+  .card-nav a.past .ink { opacity: .92; transform: scale(1) rotate(var(--rot, -12deg)); }
+  .card-nav a[aria-current="true"] { border: 2px solid var(--navy); }
+  .card-nav a[aria-current="true"]::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + .35rem); translate: -50% 0; white-space: nowrap; background: var(--navy); color: #fff; font: 600 .62rem/1 var(--sc-font-text); letter-spacing: .1em; text-transform: uppercase; padding: .3rem .45rem; border-radius: 3px; pointer-events: none; }
+
+  /* ---------- Act 1 · Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(2rem, 7vh, 4rem) var(--gutter) clamp(2rem, 7vh, 4rem) clamp(1.25rem, 15rem, 16vw); }
+  .hero__year { position: absolute; z-index: 0; right: -4vw; bottom: -6vw; margin: 0; font: 600 clamp(16rem, 34vw, 36rem)/.8 var(--sc-font-display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--navy) 22%, transparent); user-select: none; pointer-events: none; }
+  .hero__copy { position: relative; z-index: 3; }
+  .brand { display: flex; align-items: center; gap: .9rem; margin: 0 0 2.4rem; }
+  .brand img { width: 3.4rem; height: auto; border-radius: 3px; }
+  .brand span { font: 600 1rem/1.15 var(--sc-font-display); color: var(--navy); }
+  .brand small { display: block; font: 600 .66rem/1.4 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .hero h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .98; color: var(--navy-deep); max-width: 12ch; text-wrap: balance; }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--stamp); }
+  .hero .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 38ch; }
+  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+  .hero .open { margin-top: 1.3rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); display: flex; align-items: center; gap: .5rem; }
+  .hero .open::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #2F8F5B; }
+  .member { position: relative; z-index: 2; justify-self: center; width: min(100%, 25rem); aspect-ratio: 1.586; border-radius: 1rem; background: radial-gradient(120% 140% at 0% 0%, #2C4E98 0%, var(--navy) 45%, var(--navy-deep) 100%); color: #fff; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-6deg); box-shadow: 0 2px 0 rgba(255,255,255,.08) inset, 0 50px 70px -36px rgba(20,42,92,.85); }
+  .member__top { display: flex; justify-content: space-between; align-items: start; }
+  .member__top b { font: 600 1.6rem/1 var(--sc-font-display); letter-spacing: .12em; }
+  .member__top span { font: 600 .62rem/1.4 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: #BFCBE6; text-align: right; }
+  .member__mid { font: 500 1.25rem/1.15 var(--sc-font-display); }
+  .member__mid small { display: block; margin-top: .3rem; font: 500 .78rem/1.3 var(--sc-font-text); color: #C9D4EC; }
+  .member__bot { display: flex; justify-content: space-between; align-items: end; }
+  .member__bot p { margin: 0; font: 600 2rem/1 var(--sc-font-display); }
+  .member__bot p small { font: 500 .8rem/1 var(--sc-font-text); color: #C9D4EC; margin-left: .2rem; }
+  .member .stampmark { width: 3.6rem; height: 3.6rem; background: var(--card); transform: rotate(14deg); }
+
+  /* ---------- Act 2 · People ---------- */
+  .people { padding: clamp(6rem, 16vh, 10rem) var(--gutter); background: var(--card); }
+  .people__in { max-width: 64rem; margin-left: auto; padding-left: clamp(0rem, 10rem, 10vw); }
+  .people h2 { margin: 0 0 2.4rem; font: 600 .74rem/1.4 var(--sc-font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--stamp); }
+  .people blockquote { margin: 0; font: 400 clamp(1.8rem, 3.4vw, 3rem)/1.2 var(--sc-font-display); color: var(--navy-deep); text-wrap: pretty; }
+  .people blockquote + blockquote { margin-top: 1.6rem; }
+  .people blockquote b { font-weight: 600; }
+  .people .who { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .people .who strong { color: var(--ink); }
+
+  /* ---------- Act 3 · First visit ---------- */
+  .visit { padding: clamp(6rem, 15vh, 9rem) var(--gutter) clamp(6rem, 15vh, 9rem) clamp(1.25rem, 15rem, 16vw); background: var(--navy); color: #fff; }
+  .visit__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
+  .visit h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .visit__head p { margin: 0; color: #C9D4EC; line-height: 1.6; max-width: 44ch; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.16); }
+  .step { background: var(--navy); padding: 1.6rem 1.4rem 1.8rem; }
+  .step b { display: block; font: 600 clamp(1.6rem, 2.4vw, 2.2rem)/1 var(--sc-font-display); color: #fff; }
+  .step span { display: block; margin-top: .3rem; font: 600 .66rem/1.3 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--stamp-soft); }
+  .step p { margin: 1rem 0 0; font-size: var(--sc-t-sm); line-height: 1.55; color: #D5DDEE; }
+  .visit .fine { margin: 1.6rem 0 0; font-size: var(--sc-t-xs); color: #AEBBD9; max-width: 72ch; line-height: 1.6; }
+
+  /* ---------- Act 4 · Your year (peak) ---------- */
+  .year [data-sc-stage] { background: var(--cream); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 2rem var(--gutter) 2rem clamp(1.25rem, 15rem, 16vw); }
+  .year h2 { margin: 0; font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1; color: var(--navy-deep); }
+  .year .sub { margin: .7rem 0 1.1rem; color: var(--sc-ink-soft); line-height: 1.5; font-size: var(--sc-t-sm); max-width: 54ch; }
+  .plans { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.1rem; }
+  .plans button { all: unset; cursor: pointer; box-sizing: border-box; padding: .6rem .9rem; border-radius: .45rem; background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); font: 600 var(--sc-t-xs)/1.2 var(--sc-font-text); color: var(--ink); transition: background-color 160ms var(--sc-ease-out); }
+  .plans button small { display: block; font-weight: 500; color: var(--sc-ink-soft); margin-top: .15rem; }
+  .plans button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: none; }
+  .plans button[aria-pressed="true"] small { color: #C9D4EC; }
+  .plans button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+  .months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+  .mo { position: relative; background: var(--card); border-radius: .5rem; padding: .55rem .6rem .6rem; min-height: 6.4rem; box-shadow: inset 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: .35rem; }
+  .mo__n { font: 600 .66rem/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .mo__pay { font: 500 .95rem/1 var(--sc-font-display); color: var(--navy); opacity: .28; }
+  .mo .stampmark { position: absolute; right: .45rem; top: .4rem; width: 1.9rem; height: 1.9rem; font-size: .5rem; opacity: 0; transform: scale(1.6) rotate(-14deg); transition: opacity 200ms var(--sc-ease-out), transform 240ms var(--sc-ease-out); }
+  .mo__v { margin-top: auto; display: flex; flex-direction: column; gap: .2rem; }
+  .mo__v span { display: block; font: 600 .62rem/1.2 var(--sc-font-text); padding: .22rem .35rem; border-radius: 3px; background: var(--sky); color: var(--navy-deep); opacity: .3; }
+  .mo.paid { box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .mo.paid .mo__pay { opacity: 1; }
+  .mo.paid .stampmark { opacity: .9; transform: scale(1) rotate(-14deg); }
+  .mo.paid .mo__v span { opacity: 1; background: var(--navy); color: #fff; }
+  .ledger { background: var(--card); border-radius: .8rem; padding: 1.4rem 1.4rem 1.2rem; box-shadow: 0 30px 50px -34px rgba(27,36,56,.5), inset 0 0 0 1px var(--rule); }
+  .ledger h3 { margin: 0 0 .9rem; font: 600 .7rem/1.3 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .ledger dl { margin: 0; display: grid; gap: .1rem; }
+  .ledger .ln { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  .ledger dt { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .ledger dd { margin: 0; font: 600 1.45rem/1 var(--sc-font-display); color: var(--navy-deep); white-space: nowrap; }
+  .ledger .ln--std dd { color: var(--sc-ink-soft); font-weight: 500; }
+  .ledger ul { margin: .9rem 0 0; padding: 0 0 0 1rem; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--ink); }
+  .ledger .note { margin: .8rem 0 0; font-size: .7rem; line-height: 1.5; color: var(--sc-ink-soft); }
+  .ledger__acts { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 1rem; }
+  .ledger__acts button { all: unset; cursor: pointer; font-size: var(--sc-t-xs); color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+  .ledger__acts button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+
+  /* ---------- Act 5 · Price guide ---------- */
+  .guide { padding: clamp(6rem, 15vh, 9rem) var(--gutter) clamp(6rem, 15vh, 9rem) clamp(1.25rem, 15rem, 16vw); background: var(--card); }
+  .guide__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.2rem; }
+  .guide h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--navy-deep); max-width: 10ch; }
+  .guide__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 46ch; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: var(--sc-t-sm); }
+  .tbl th { text-align: right; font: 600 .66rem/1.3 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); padding: 0 0 .7rem; border-bottom: 1.5px solid var(--navy); }
+  .tbl th:first-child { text-align: left; }
+  .tbl td { padding: .8rem 0; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .tbl td:first-child { text-align: left; white-space: normal; padding-right: 1rem; }
+  .tbl td:nth-child(2) { color: var(--sc-ink-soft); }
+  .tbl td:nth-child(3) { font: 600 1.1rem/1 var(--sc-font-display); color: var(--navy-deep); padding-left: 1.4rem; }
+  .tbl td.inc { color: var(--stamp); font: 600 .95rem/1 var(--sc-font-display); }
+  .tbl small { font-size: .72rem; color: var(--sc-ink-soft); margin-right: .2rem; }
+  .extras { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .extras div { padding: 1.2rem 1.3rem; border-radius: .6rem; background: var(--cream); }
+  .extras b { display: block; font: 600 1.15rem/1.2 var(--sc-font-display); color: var(--navy-deep); }
+  .extras p { margin: .5rem 0 0; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--sc-ink-soft); }
+
+  /* ---------- Act 6 · The full card ---------- */
+  .full [data-sc-stage] { background: var(--navy-deep); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 2rem var(--gutter) 1rem clamp(1.25rem, 15rem, 16vw); }
+  .big { width: min(60rem, 100%); background: var(--card); border-radius: 1.2rem; padding: clamp(1.4rem, 3vw, 2.6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); box-shadow: 0 60px 90px -40px rgba(0,0,0,.7); }
+  .big h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; color: var(--navy-deep); }
+  .big dl { margin: 1.4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: var(--sc-t-sm); line-height: 1.45; }
+  .big dt { font-weight: 700; color: var(--navy); }
+  .big dd { margin: 0; color: var(--sc-ink-soft); }
+  .slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 1.6vw, 1.2rem); align-content: center; }
+  .slots li { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px dashed color-mix(in oklab, var(--navy) 30%, transparent); display: grid; place-items: center; }
+  .slots .stampmark { width: 84%; height: 84%; font-size: clamp(.6rem, 1.1vw, .85rem); text-align: center; line-height: 1.15; opacity: 0; transform: scale(1.6) rotate(var(--rot, -10deg)); transition: opacity 220ms var(--sc-ease-out), transform 260ms var(--sc-ease-out); }
+  .slots li.on { border-color: transparent; }
+  .slots li.on .stampmark { opacity: .92; transform: scale(1) rotate(var(--rot, -10deg)); }
+  .slots li.call { border-color: var(--navy); border-style: solid; }
+  .slots li.call a { position: absolute; inset: 6%; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--navy); color: #fff; text-decoration: none; font: 700 clamp(.62rem, 1.05vw, .85rem)/1.25 var(--sc-font-text); padding: .4rem; opacity: .35; transform: scale(.9); transition: opacity 240ms var(--sc-ease-out), transform 240ms var(--sc-ease-out), background-color 160ms; }
+  .slots li.call.on a { opacity: 1; transform: none; }
+  .slots li.call a:hover { background: var(--stamp); }
+  .foot { width: min(60rem, 100%); margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: #A9B6D3; }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    main { padding-bottom: 3.8rem; }
+    .card-nav { left: 0; right: 0; bottom: 0; width: auto; border-radius: 0; display: flex; align-items: center; gap: .8rem; padding: .5rem 1rem; }
+    .card-nav__head { margin: 0; flex-direction: column; align-items: start; gap: .2rem; }
+    .card-nav ol { grid-template-columns: repeat(6, 1fr); flex: 1; gap: .35rem; }
+    .card-nav a { width: 2.2rem; justify-self: center; }
+    .card-nav a[aria-current="true"]::after { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding: 2rem 1.25rem 4rem; gap: 2.6rem; }
+    .hero__year { right: -2rem; bottom: 1rem; font-size: 11rem; }
+    .brand { margin-bottom: 1.6rem; }
+    .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.3rem); }
+    .hero .lead { font-size: 1rem; }
+    .member { width: 88%; padding: 1.1rem 1.2rem; }
+    .member__mid { font-size: 1.05rem; }
+    .member__bot p { font-size: 1.6rem; }
+    .member .stampmark { width: 3rem; height: 3rem; }
+    .visit__head, .guide__head { grid-template-columns: 1fr; }
+    .visit { padding: 5rem 1.25rem; }
+    .people__in { padding-left: 0; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .year [data-sc-stage] { grid-template-columns: 1fr; align-content: center; gap: .9rem; padding: 1rem 1rem 4.4rem; }
+    .year h2 { font-size: 1.75rem; }
+    .year .sub { display: none; }
+    .plans { margin-bottom: .6rem; gap: .3rem; }
+    .plans button { padding: .45rem .55rem; font-size: .7rem; }
+    .months { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+    .mo { min-height: 4.1rem; padding: .35rem .4rem; gap: .2rem; }
+    .mo__pay { font-size: .78rem; }
+    .mo .stampmark { width: 1.3rem; height: 1.3rem; font-size: .36rem; right: .25rem; top: .25rem; }
+    .mo__v span { font-size: .52rem; padding: .12rem .2rem; }
+    .ledger { padding: .8rem .9rem .7rem; }
+    .ledger h3, .ledger ul, .ledger .note { display: none; }
+    .ledger .ln { padding: .35rem 0; }
+    .ledger dd { font-size: 1.1rem; }
+    .ledger__acts { margin-top: .5rem; }
+    .guide { padding: 5rem 1.25rem; }
+    .tbl { font-size: .82rem; }
+    .tbl td:nth-child(3) { padding-left: .8rem; }
+    .extras { grid-template-columns: 1fr; }
+    .full [data-sc-stage] { padding: 1rem 1rem 4.4rem; }
+    .big { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.3rem; }
+    .big dl { font-size: .82rem; margin-top: .9rem; }
+    .slots { width: 78%; justify-self: center; gap: .5rem; }
+    .foot { font-size: .7rem; }
+  }
+  @media (max-width: 900px) and (max-height: 760px) {
+    .mo { min-height: 3.6rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="card-nav" aria-label="Sections">
+  <div class="card-nav__head"><b>Olney</b><span>Since 1982</span></div>
+  <ol>
+    <li><a href="#hero" data-name="Welcome" style="--rot:-14deg"><span class="ink stampmark">ODC</span><span class="lbl">Welcome</span></a></li>
+    <li><a href="#people" data-name="The people" style="--rot:9deg"><span class="ink stampmark">ODC</span><span class="lbl">The people</span></a></li>
+    <li><a href="#visit" data-name="First visit" style="--rot:-6deg"><span class="ink stampmark">ODC</span><span class="lbl">Your first visit</span></a></li>
+    <li><a href="#year" data-name="Your year" style="--rot:16deg"><span class="ink stampmark">ODC</span><span class="lbl">Your year as a member</span></a></li>
+    <li><a href="#guide" data-name="Prices" style="--rot:-18deg"><span class="ink stampmark">ODC</span><span class="lbl">Price guide</span></a></li>
+    <li><a href="#full" data-name="Find us" style="--rot:5deg"><span class="ink stampmark">ODC</span><span class="lbl">Find us</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-sc-act="flow" data-sc-drift="#F4EFE4">
+    <p class="hero__year" aria-hidden="true" data-sc-parallax="-0.2">1982</p>
+    <div class="hero__copy" data-sc-parallax="0.04">
+      <div class="brand"><img src="photos/logo.png" width="88" height="91" alt=""><span>Olney Dental Care<small>Lister Avenue · Bradford</small></span></div>
+      <h1 class="sc-display">Looking after Bradford smiles <em>since 1982.</em></h1>
+      <p class="lead">A friendly, modern dental practice on Lister Avenue, BD4, for dental care and facial aesthetics. Unrushed appointments, clear prices, and a plan that rewards you for coming back.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01274720980">Call 01274 720980</a>
+        <a class="btn btn--line" href="mailto:info@olneydentalcare.co.uk">Email the practice</a>
+      </div>
+      <p class="open">Currently accepting new patients</p>
+    </div>
+    <div class="member" data-sc-parallax="0.16" aria-hidden="true">
+      <div class="member__top"><b>ODC</b><span>Olney Dental Care<br>Member</span></div>
+      <div class="member__mid">Dental Care Plan<small>A check-up and a hygiene visit every six months, and 20% off further treatment</small></div>
+      <div class="member__bot"><p>£15.60<small>a month</small></p><span class="stampmark">ODC</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · People -->
+  <section class="people" id="people" data-sc-act="flow" data-sc-drift="#FFFDF8">
+    <div class="people__in">
+      <h2>Who you'll meet</h2>
+      <blockquote data-sc-kinetic="lines" data-sc-cue="0.08">Our receptionists will greet you and book appointments in a <b>friendly and unrushed</b> but efficient manner.</blockquote>
+      <blockquote data-sc-kinetic="lines" data-sc-cue="0.2">Dr Omar Farooq will explain each aspect of your treatment, <b>keeping you in control</b> throughout.</blockquote>
+      <blockquote data-sc-kinetic="lines" data-sc-cue="0.32">Our nurses will make sure you're <b>relaxed and comfortable.</b></blockquote>
+      <p class="who" data-sc-in><span><strong>Dr Omar Farooq</strong>, principal dentist, GDC 85334</span><span>Nervous patients made comfortable and relaxed</span></p>
+    </div>
+  </section>
+
+  <!-- 3 · First visit -->
+  <section class="visit" id="visit" data-sc-act="flow" data-sc-drift="#1E3A7B">
+    <div class="visit__head" data-sc-in>
+      <h2 class="sc-display">Your first appointment, unhurried.</h2>
+      <p>A chance to get to know you, and for you to ask anything you like about your smile. You leave with a full treatment plan, and the cost of any treatment is set out before it's done.</p>
+    </div>
+    <div class="steps" data-sc-reveal="left" data-sc-reveal-at="0.05 0.45">
+      <div class="step"><b>20 to 30</b><span>minutes</span><p>Your first appointment, with your full medical history recorded first.</p></div>
+      <div class="step"><b>13-point</b><span>examination</span><p>Mouth, teeth and gums, tongue, cheeks, glands and bite, with x-rays if needed.</p></div>
+      <div class="step"><b>Every visit</b><span>oral cancer screening</span><p>Hard and soft tissues of the mouth checked at every examination.</p></div>
+      <div class="step"><b>Specialists</b><span>when you need them</span><p>Referral to implant, orthodontic, gum and maxillofacial specialists when it's best for you.</p></div>
+    </div>
+    <p class="fine">Can't make it? Cancelled appointments won't usually incur any charge, even on the same day. Just let the practice know as soon as you can.</p>
+  </section>
+
+  <!-- 4 · Your year (peak) -->
+  <section class="year" id="year" data-sc-act="pin" data-sc-span="3" data-sc-drift="#F4EFE4">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Your year as a member.</h2>
+        <p class="sub">Pick a plan and watch the year fill in: every monthly payment, and every check-up and hygiene visit it includes.</p>
+        <div class="plans" role="group" aria-label="Choose a plan">
+          <button type="button" aria-pressed="true" data-plan="care">Dental Care Plan<small>£15.60 a month</small></button>
+          <button type="button" aria-pressed="false" data-plan="plus">Care Plan Plus<small>£21.34 a month</small></button>
+          <button type="button" aria-pressed="false" data-plan="annual">Annual Care Plan<small>£10.89 a month</small></button>
+        </div>
+        <ol class="months" id="months" aria-hidden="true"></ol>
+      </div>
+      <div class="ledger" aria-live="polite">
+        <h3 id="lhead">Dental Care Plan · after 0 months</h3>
+        <dl>
+          <div class="ln"><dt>Paid into the plan</dt><dd id="paid">£0.00</dd></div>
+          <div class="ln"><dt>Visits included so far</dt><dd id="visits">0</dd></div>
+          <div class="ln ln--std"><dt>Same visits at standard fees</dt><dd id="std">£0.00</dd></div>
+        </dl>
+        <ul>
+          <li>20% off fillings, crowns, bridges, dentures, extractions and extra hygiene</li>
+          <li>No £75 emergency charge</li>
+          <li>Worldwide dental emergency assistance</li>
+        </ul>
+        <p class="note">Includes the £9.50 admin fee taken with the first payment. Standard fees: routine examination £55, hygiene visit £52.50; routine x-rays (from £15) are also included for members. Visits become due after the consecutive payments that earn them.</p>
+        <div class="ledger__acts"><button type="button" id="fill">Show the whole year</button><a class="btn" href="tel:01274720980">Ask about joining</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Price guide -->
+  <section class="guide" id="guide" data-sc-act="flow" data-sc-drift="#FFFDF8">
+    <div class="guide__head" data-sc-in>
+      <h2 class="sc-display">The price guide.</h2>
+      <p>Standard fees, and what you'd pay as a Dental Care Plan member. New patients start with a full examination, and quotes are given for anything not listed.</p>
+    </div>
+    <table class="tbl" data-sc-in>
+      <thead><tr><th scope="col">Treatment</th><th scope="col">Standard</th><th scope="col">Member</th></tr></thead>
+      <tbody>
+        <tr><td>New patient examination</td><td>£55</td><td>£55</td></tr>
+        <tr><td>Routine examination</td><td>£55</td><td class="inc">Included</td></tr>
+        <tr><td>Hygiene visit</td><td>£52.50</td><td class="inc">Included</td></tr>
+        <tr><td>Emergency charge</td><td>£75 + treatment</td><td class="inc">Free</td></tr>
+        <tr><td>White filling</td><td><small>from</small>£120</td><td><small>from</small>£96</td></tr>
+        <tr><td>Root filling</td><td><small>from</small>£350</td><td><small>from</small>£280</td></tr>
+        <tr><td>Extraction</td><td><small>from</small>£100</td><td><small>from</small>£80</td></tr>
+        <tr><td>Crown, all ceramic</td><td><small>from</small>£450</td><td><small>from</small>£360</td></tr>
+        <tr><td>Veneer</td><td><small>from</small>£525</td><td><small>from</small>£420</td></tr>
+        <tr><td>Tooth whitening</td><td><small>from</small>£350</td><td><small>from</small>£280</td></tr>
+        <tr><td>Full dentures</td><td><small>from</small>£925</td><td><small>from</small>£740</td></tr>
+      </tbody>
+    </table>
+    <div class="extras" data-sc-in data-sc-stagger="80">
+      <div><b>Straighter teeth</b><p>Quick Straight Teeth braces, fixed or removable and almost invisible. Free, no-obligation consultation for registered patients.</p></div>
+      <div><b>Facial aesthetics</b><p>Anti-wrinkle injections from £180 for one area (£162 for members) and dermal fillers from £250, with a free consultation and a free review two weeks later.</p></div>
+      <div><b>0% finance</b><p>Spread the cost of agreed treatment over 6 or 10 months, interest free, subject to status.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 · The full card -->
+  <section class="full" id="full" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#142A5C">
+    <div data-sc-stage>
+      <div class="big">
+        <div>
+          <h2 class="sc-display">Come and join us at Olney.</h2>
+          <dl>
+            <dt>Where</dt><dd>5 Lister Avenue, Bradford BD4 7QP</dd>
+            <dt>Mon to Thu</dt><dd>8.45am to 5.30pm</dd>
+            <dt>Friday</dt><dd>8.45am to 12.30pm</dd>
+            <dt>Weekends</dt><dd>Closed</dd>
+            <dt>Email</dt><dd><a href="mailto:info@olneydentalcare.co.uk">info@olneydentalcare.co.uk</a></dd>
+          </dl>
+        </div>
+        <ol class="slots" id="slots">
+          <li style="--rot:-12deg"><span class="stampmark">ODC<br>1982</span></li>
+          <li style="--rot:8deg"><span class="stampmark">ODC<br>BD4</span></li>
+          <li style="--rot:-4deg"><span class="stampmark">ODC<br>13-point</span></li>
+          <li style="--rot:15deg"><span class="stampmark">ODC<br>£15.60</span></li>
+          <li style="--rot:-16deg"><span class="stampmark">ODC<br>20% off</span></li>
+          <li class="call"><a href="tel:01274720980">Call<br>01274 720980</a></li>
+        </ol>
+      </div>
+      <footer class="foot">
+        <span>© Olney Dental Care · Principal dentist Dr Omar Farooq, GDC 85334</span>
+        <span>Concept redesign, not the practice's official website. Details taken from olneydentalcare.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* ---- Nav: the stamp card ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.card-nav a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); a.classList.toggle('past', i < cur); });
+  }
+
+  /* ---- Signature: your year as a member ---- */
+  var PLANS = {
+    care:   { name: 'Dental Care Plan', m: 15.60, v: { 6: ['Check-up', 'Hygiene'], 12: ['Check-up', 'Hygiene'] } },
+    plus:   { name: 'Care Plan Plus',   m: 21.34, v: { 3: ['Hygiene'], 6: ['Check-up', 'Hygiene'], 9: ['Hygiene'], 12: ['Check-up', 'Hygiene'] } },
+    annual: { name: 'Annual Care Plan', m: 10.89, v: { 12: ['Check-up', 'Hygiene'] } }
+  };
+  var FEE = { 'Check-up': 55, 'Hygiene': 52.5 }, ADMIN = 9.5;
+  var monthsEl = document.getElementById('months'), plan = 'care', shown = -1, forced = false;
+  var paidEl = document.getElementById('paid'), visitsEl = document.getElementById('visits'), stdEl = document.getElementById('std'), lhead = document.getElementById('lhead');
+  function money(n) { return '£' + n.toFixed(2); }
+  function build() {
+    var p = PLANS[plan], html = '';
+    for (var i = 1; i <= 12; i++) {
+      var vs = (p.v[i] || []).map(function (x) { return '<span>' + x + '</span>'; }).join('');
+      html += '<li class="mo" data-i="' + i + '"><span class="mo__n">Month ' + i + '</span><span class="mo__pay">' + money(p.m + (i === 1 ? ADMIN : 0)) + '</span><span class="stampmark">ODC</span><span class="mo__v">' + vs + '</span></li>';
+    }
+    monthsEl.innerHTML = html; shown = -1;
+  }
+  function show(n) {
+    if (n === shown) return; shown = n;
+    var p = PLANS[plan], paid = 0, visits = 0, std = 0;
+    Array.prototype.forEach.call(monthsEl.children, function (li, k) { li.classList.toggle('paid', k < n); });
+    for (var i = 1; i <= n; i++) {
+      paid += p.m + (i === 1 ? ADMIN : 0);
+      (p.v[i] || []).forEach(function (x) { visits++; std += FEE[x]; });
+    }
+    paidEl.textContent = money(paid); visitsEl.textContent = visits; stdEl.textContent = money(std);
+    lhead.textContent = p.name + ' · after ' + n + (n === 1 ? ' month' : ' months');
+  }
+  var planBtns = Array.prototype.slice.call(document.querySelectorAll('.plans button'));
+  planBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      planBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      plan = b.getAttribute('data-plan'); var keep = shown; build(); show(Math.max(keep, 0));
+    });
+  });
+  document.getElementById('fill').addEventListener('click', function () { forced = true; show(12); });
+  build(); show(reduce ? 12 : 0);
+
+  var year = document.getElementById('year');
+  var full = document.getElementById('full'), slots = Array.prototype.slice.call(document.querySelectorAll('#slots li'));
+  if (reduce) slots.forEach(function (s) { s.classList.add('on'); });
+
+  function frame() {
+    mark();
+    if (!reduce) {
+      if (!forced) show(Math.round(clamp((P(year) - 0.04) / 0.78) * 12));
+      var f = clamp((P(full) - 0.02) / 0.55), on = Math.round(f * slots.length);
+      slots.forEach(function (s, i) { s.classList.toggle('on', i < on); });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
