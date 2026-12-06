@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Horsforth Smile Clinic · 2 Town Street, Horsforth, Leeds</title>
+<meta name="description" content="Horsforth Smile Clinic, 2 Town Street, Horsforth, Leeds LS18 4RJ. Private family and cosmetic dentistry led by Dr Zafar Khan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232F383E'/><path d='M7 14c4 6 14 6 18 0' fill='none' stroke='%2388D4E3' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F6F5F2; --sc-surface: #FFFFFF;
+    --sc-ink: #2F383E; --sc-ink-soft: #5B656C;
+    --sc-accent: #2F383E; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Bodoni Moda", Didot, Georgia, serif;
+    --sc-font-text: "Public Sans", system-ui, sans-serif;
+    --ink: #2F383E; --ink-deep: #1E2529; --slate: #6A747C; --mist: #ADB5BB;
+    --aqua: #88D4E3; --aqua-deep: #1F7385; --aqua-tint: #E6F4F7; --paper: #F6F5F2;
+    --rule: color-mix(in oklab, var(--ink) 13%, transparent);
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --strip: 6.2rem;
+  }
+  html, body { background: var(--paper); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.01em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(30,37,41,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--ink-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn--line:hover { background: var(--aqua-tint); }
+  .print { background: #fff; padding: .7rem .7rem 2.2rem; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 50px -30px rgba(30,37,41,.55); }
+  .print img { display: block; width: 100%; }
+  .caption { font: italic 400 .95rem/1.3 var(--sc-font-display); color: var(--sc-ink-soft); }
+
+  /* ---------- Nav: the filmstrip ---------- */
+  .strip { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; width: 4.4rem; background: var(--ink-deep); display: flex; flex-direction: column; justify-content: center; gap: .7rem; padding: 1rem .55rem; }
+  .strip::before, .strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: .32rem; background: repeating-linear-gradient(to bottom, transparent 0 .45rem, var(--paper) .45rem .85rem, transparent .85rem 1.25rem); opacity: .5; }
+  .strip::before { left: .05rem; } .strip::after { right: .05rem; }
+  .strip ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; }
+  .strip a { position: relative; display: block; width: 3.3rem; height: 2.3rem; margin: 0 auto; border-radius: 2px; overflow: hidden; background: #3A444A; opacity: .55; transition: opacity 200ms var(--sc-ease-out); }
+  .strip a img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .strip a span.t { position: absolute; inset: 0; display: grid; place-items: center; font: italic 400 .8rem/1 var(--sc-font-display); color: var(--aqua); }
+  .strip a span.lbl { position: absolute; left: -9999px; }
+  .strip a:hover { opacity: .85; }
+  .strip a[aria-current="true"] { opacity: 1; overflow: visible; }
+  .strip a[aria-current="true"]::after { content: ""; position: absolute; inset: -.3rem -.35rem; border: 2px solid var(--aqua); border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; transform: rotate(-4deg); }
+  .strip__tip { position: fixed; left: 5rem; z-index: 51; font: 500 .7rem/1 var(--sc-font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--aqua-deep); background: rgba(246,245,242,.9); padding: .35rem .55rem; border-radius: 4px; pointer-events: none; opacity: 0; transition: top 260ms var(--sc-ease-out), opacity 300ms var(--sc-ease-out); }
+  .strip__tip.on { opacity: 1; }
+  main { padding-left: 4.4rem; }
+
+  /* ---------- Act 1 · Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; padding: clamp(2rem, 7vh, 4rem) var(--gutter); }
+  .hero__arc { position: absolute; z-index: 0; left: 40%; top: 50%; width: min(70vw, 64rem); translate: 0 -6%; pointer-events: none; }
+  .hero__arc path { fill: none; stroke: var(--aqua); stroke-width: 10; stroke-linecap: round; opacity: .55; }
+  .hero__copy { position: relative; z-index: 3; }
+  .logo { display: block; width: clamp(14rem, 22vw, 19rem); margin: 0 0 2.6rem; }
+  .hero h1 { margin: 0; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 1; color: var(--ink-deep); text-wrap: balance; max-width: 11ch; }
+  .hero h1 em { color: var(--aqua-deep); }
+  .hero .lead { margin: 1.4rem 0 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 34ch; }
+  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+  .hero__prints { position: relative; z-index: 2; }
+  .hero__team { margin: 0; transform: rotate(.6deg); }
+  .hero__team img { aspect-ratio: 3/2; object-fit: cover; animation: develop 2.4s var(--sc-ease-out) .2s both; }
+  @keyframes develop { from { filter: grayscale(1) brightness(1.55) contrast(.6); } to { filter: none; } }
+  .hero__team figcaption { position: absolute; left: .9rem; bottom: .55rem; }
+  .hero__khan { position: absolute; z-index: 4; width: 38%; right: -1.2rem; bottom: -3.6rem; margin: 0; padding: .45rem .45rem 1.5rem; transform: rotate(-5deg); }
+  .hero__khan img { aspect-ratio: 4/3; object-fit: cover; object-position: 40% 40%; }
+  .hero__khan figcaption { position: absolute; left: .6rem; bottom: .3rem; font-size: .78rem; }
+
+  /* ---------- Act 2 · Story ---------- */
+  .story { background: var(--ink); color: #fff; padding: clamp(6rem, 16vh, 10rem) var(--gutter); }
+  .story__in { max-width: 70rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .story figure { margin: 0; }
+  .story figure img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 42% 50%; border-radius: 2px; }
+  .story figcaption { margin-top: .8rem; font: italic 400 .95rem/1.3 var(--sc-font-display); color: var(--mist); }
+  .story h2 { margin: 0; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.04; text-wrap: balance; }
+  .story h2 em { color: var(--aqua); }
+  .story p { margin: 1.2rem 0 0; color: #D3D9DC; line-height: 1.65; font-size: var(--sc-t-sm); max-width: 52ch; }
+  .facts { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); }
+  .facts li { background: var(--ink); padding: 1rem 1.1rem; font-size: var(--sc-t-xs); line-height: 1.5; color: #C9D0D4; }
+  .facts b { display: block; font: 400 1.45rem/1.1 var(--sc-font-display); color: #fff; margin-bottom: .25rem; }
+
+  /* ---------- Act 3 · The loupe (peak) ---------- */
+  .loupe [data-sc-stage] { background: var(--aqua-tint); display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 2rem var(--gutter); }
+  .loupe h2 { margin: 0; font-size: clamp(2.3rem, 4vw, 3.6rem); line-height: 1.02; color: var(--ink-deep); max-width: 11ch; }
+  .loupe .sub { margin: 1rem 0 1.4rem; color: var(--sc-ink-soft); line-height: 1.55; font-size: var(--sc-t-sm); max-width: 36ch; }
+  .cases { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .cases button { all: unset; cursor: pointer; padding: .55rem .95rem; border-radius: 999px; font: 500 var(--sc-t-xs)/1 var(--sc-font-text); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); background: rgba(255,255,255,.6); transition: background-color 160ms var(--sc-ease-out); }
+  .cases button:hover { background: #fff; }
+  .cases button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+  .cases button:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 2px; }
+  .whole { all: unset; cursor: pointer; margin-top: 1.2rem; display: inline-block; font-size: var(--sc-t-xs); color: var(--aqua-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .whole:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 2px; }
+  .glass { position: relative; margin: 0; }
+  .glass__frame { position: relative; overflow: hidden; border-radius: 2px; aspect-ratio: 3/2; background: #222; cursor: grab; touch-action: pan-y; box-shadow: 0 40px 70px -40px rgba(30,37,41,.7); outline: .6rem solid #fff; }
+  .glass__frame:active { cursor: grabbing; }
+  .glass__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+  .glass__after { clip-path: circle(var(--r, 17%) at var(--x, 30%) var(--y, 55%)); transition: clip-path 420ms var(--sc-ease-out); }
+  .glass__frame.dragging .glass__after, .glass__frame.live .glass__after { transition: none; }
+  .glass__ring { position: absolute; left: var(--x, 30%); top: var(--y, 55%); width: calc(var(--r, 17%) * 2 * var(--ar, .6667)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; box-shadow: 0 0 0 .55rem rgba(30,37,41,.92), 0 0 0 .7rem rgba(255,255,255,.35), inset 0 0 18px rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.35); pointer-events: none; transition: left 420ms var(--sc-ease-out), top 420ms var(--sc-ease-out), width 420ms var(--sc-ease-out); }
+  .glass__frame.dragging .glass__ring, .glass__frame.live .glass__ring { transition: none; }
+  .glass__ring::after { content: ""; position: absolute; right: -24%; bottom: -24%; width: 30%; height: 9%; background: rgba(30,37,41,.92); border-radius: 99px; rotate: 45deg; }
+  .glass__frame.open .glass__ring, .glass__frame.open .tag--b { opacity: 0; }
+  .tag { position: absolute; top: 1rem; padding: .35rem .6rem; border-radius: 4px; background: rgba(255,255,255,.92); font: 600 .68rem/1 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+  .tag--b { left: 1rem; } .tag--a { right: 1rem; color: var(--aqua-deep); }
+  .glass figcaption { margin-top: 1.4rem; display: flex; justify-content: space-between; gap: 1rem; }
+
+  /* ---------- Act 4 · Voices ---------- */
+  .voices { padding: clamp(6rem, 16vh, 10rem) var(--gutter); background: var(--paper); }
+  .voices blockquote { margin: 0; max-width: 56rem; font: 400 clamp(1.9rem, 3.5vw, 3.1rem)/1.18 var(--sc-font-display); color: var(--ink-deep); text-wrap: pretty; }
+  .voices blockquote em { color: var(--aqua-deep); }
+  .voices cite { display: block; margin-top: 1.4rem; font: 600 .74rem/1.4 var(--sc-font-text); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .more { margin-top: clamp(3rem, 8vh, 5rem); margin-left: auto; max-width: 52rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .more figure { margin: 0; padding: 1.4rem 1.5rem; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+  .more p { margin: 0; line-height: 1.6; font-size: var(--sc-t-sm); }
+  .more figcaption { margin-top: .8rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .stars { color: var(--aqua-deep); letter-spacing: .15em; font-size: .8rem; margin-bottom: .6rem; }
+
+  /* ---------- Act 5 · Prices ---------- */
+  .prices { padding: clamp(6rem, 15vh, 9rem) var(--gutter); background: #fff; }
+  .prices__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.4rem; }
+  .prices h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--ink-deep); max-width: 10ch; }
+  .prices__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 44ch; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 5rem); margin: 0; }
+  .row { display: flex; align-items: baseline; gap: .6rem; padding: .95rem 0; border-bottom: 1px solid var(--rule); }
+  .row dt { font-size: var(--sc-t-sm); }
+  .row::after { content: ""; flex: 1; order: 1; }
+  .row dd { order: 2; margin: 0; font: 400 1.3rem/1 var(--sc-font-display); color: var(--ink-deep); white-space: nowrap; }
+  .row dd small { font: 400 .72rem/1 var(--sc-font-text); color: var(--sc-ink-soft); margin-right: .25rem; }
+  .row--free dd { color: var(--aqua-deep); }
+  .prices .fine { margin: 1.4rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 70ch; line-height: 1.6; }
+
+  /* ---------- Act 6 · The mounted print ---------- */
+  .mount [data-sc-stage] { background: var(--ink-deep); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 2rem var(--gutter) 1rem; }
+  .mat { --m: 0; position: relative; width: min(66rem, 100%); background: #F2EFE8; padding: calc(.6rem + var(--m) * 2.4rem) calc(.6rem + var(--m) * 2.4rem) calc(.6rem + var(--m) * 9.5rem); box-shadow: 0 0 0 .5rem #11161A, 0 60px 90px -40px rgba(0,0,0,.7); display: grid; }
+  .mat__photo { position: relative; aspect-ratio: 16/7.2; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .mat__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .mat__cap { position: absolute; left: calc(.6rem + var(--m) * 2.4rem); right: calc(.6rem + var(--m) * 2.4rem); bottom: calc(.6rem + var(--m) * 1.4rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; opacity: var(--m); }
+  .mat__cap h2 { margin: 0; font: italic 400 clamp(1.5rem, 2.6vw, 2.3rem)/1.05 var(--sc-font-display); color: var(--ink-deep); }
+  .mat__cap p { margin: .4rem 0 0; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--sc-ink-soft); }
+  .mat__cap dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; font-size: var(--sc-t-xs); line-height: 1.45; color: var(--sc-ink-soft); }
+  .mat__cap dt { color: var(--ink); font-weight: 600; }
+  .mat__cap dd { margin: 0; }
+  .mat__cap .acts { display: flex; flex-direction: column; gap: .5rem; align-items: stretch; }
+  .mat__cap .btn { justify-content: center; }
+  .foot { width: min(66rem, 100%); margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: var(--sc-t-xs); color: #9AA5AC; }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    main { padding-left: 0; padding-bottom: 3.6rem; }
+    .strip { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 3.6rem; flex-direction: row; padding: .55rem 1rem; }
+    .strip::before, .strip::after { display: none; }
+    .strip ol { flex-direction: row; justify-content: center; gap: .5rem; }
+    .strip a { width: 3.2rem; height: 2.3rem; }
+    .strip__tip { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 2rem; padding-bottom: 5rem; gap: 2.2rem; }
+    .hero__arc { left: -20%; top: 62%; width: 160vw; }
+    .logo { width: 14rem; margin-bottom: 1.6rem; }
+    .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.3rem); }
+    .hero .lead { font-size: 1rem; }
+    .hero__khan { width: 46%; right: -.3rem; bottom: -3rem; }
+    .story__in, .prices__head { grid-template-columns: 1fr; }
+    .story figure img { aspect-ratio: 4/3; }
+    .loupe [data-sc-stage] { grid-template-columns: 1fr; align-content: center; gap: 1.1rem; padding: 1.2rem 1rem 4.4rem; }
+    .loupe h2 { font-size: 1.9rem; max-width: none; }
+    .loupe .sub { margin: .5rem 0 .8rem; font-size: .85rem; }
+    .whole { margin-top: .7rem; }
+    .glass figcaption { margin-top: 1rem; font-size: .8rem; }
+    .more { grid-template-columns: 1fr; }
+    .list { grid-template-columns: 1fr; }
+    .mount [data-sc-stage] { padding: 1rem 1rem 4.2rem; }
+    .mat { padding: calc(.5rem + var(--m) * .9rem) calc(.5rem + var(--m) * .9rem) calc(.5rem + var(--m) * 1rem); }
+    .mat__photo { aspect-ratio: 4/3; }
+    .mat__cap { position: static; grid-template-columns: 1fr; gap: .8rem; margin-top: 1rem; opacity: 1; }
+    .mat__cap .acts { flex-direction: row; flex-wrap: wrap; }
+    .foot { font-size: .7rem; }
+  }
+  @media (max-width: 900px) and (max-height: 760px) {
+    .loupe .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="strip" aria-label="Sections">
+  <ol>
+    <li><a href="#hero"><img src="photos/team.jpg" width="1800" height="1200" alt=""><span class="lbl">The team</span></a></li>
+    <li><a href="#story"><img src="photos/dr-khan.jpg" width="1400" height="934" alt=""><span class="lbl">Dr Khan</span></a></li>
+    <li><a href="#loupe"><img src="photos/case1-after.jpg" width="1400" height="931" alt=""><span class="lbl">The work</span></a></li>
+    <li><a href="#voices"><span class="t">“ ”</span><span class="lbl">Patients</span></a></li>
+    <li><a href="#prices"><span class="t">£</span><span class="lbl">Prices</span></a></li>
+    <li><a href="#mount"><img src="photos/team-street.jpg" width="1800" height="1200" alt=""><span class="lbl">Find us</span></a></li>
+  </ol>
+</nav>
+<div class="strip__tip" id="tip" aria-hidden="true">The team</div>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-sc-act="flow" data-sc-drift="#F6F5F2">
+    <svg class="hero__arc" viewBox="0 0 1000 400" aria-hidden="true" data-sc-parallax="-0.18"><path d="M20 60 C 260 420, 740 420, 980 60"/></svg>
+    <div class="hero__copy" data-sc-parallax="0.04">
+      <img class="logo" src="photos/logo.png" width="1200" height="135" alt="Horsforth Smile Clinic">
+      <h1 class="sc-display">Your smile, in <em>safe hands</em> on Town Street.</h1>
+      <p class="lead">Quality private dentistry in North Leeds for families and for smiles that need a little more. Led by Dr Zafar Khan, with over 15 years at 2 Town Street.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01132588780">Call 0113 258 8780</a>
+        <a class="btn btn--line" href="mailto:info@horsforthsmileclinic.co.uk">Email the clinic</a>
+      </div>
+    </div>
+    <div class="hero__prints" data-sc-parallax="0.1">
+      <figure class="hero__team print">
+        <img src="photos/team.jpg" width="1800" height="1200" alt="The Horsforth Smile Clinic team standing together outside the practice on Town Street">
+        <figcaption class="caption">The team, outside 2 Town Street</figcaption>
+      </figure>
+      <figure class="hero__khan print" data-sc-parallax="0.24">
+        <img src="photos/dr-khan.jpg" width="1400" height="934" alt="Dr Khan explaining an x-ray on screen to a patient">
+        <figcaption class="caption">Dr Khan, at work</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 · Story -->
+  <section class="story" id="story" data-sc-act="flow" data-sc-drift="#2F383E">
+    <div class="story__in">
+      <figure data-sc-reveal="up" data-sc-reveal-at="0.05 0.4">
+        <img src="photos/dr-khan.jpg" width="1400" height="934" alt="Dr Zafar Khan in the surgery, pointing to a dental x-ray on the wall screen" loading="lazy">
+        <figcaption>Dr Zafar Khan, principal dentist since 2007</figcaption>
+      </figure>
+      <div data-sc-in>
+        <h2 class="sc-display">One surgery in 2007. <em>Five</em> today.</h2>
+        <p>Dr Khan qualified at Manchester in 1995 and spent his first years in oral and maxillofacial surgery departments, earning the Fellowship in Dental Surgery from the Royal College of Surgeons. He then worked in the Restorative Department at the Leeds Dental Institute and completed the two-year implant diploma at the Royal College.</p>
+        <p>In 2007 he took over the practice from Dr JP Teal and has grown it from a single surgery into a busy five-surgery practice. Other dentists now refer patients here for All-on-4 and same day teeth, and he trains newly qualified Foundation Dentists.</p>
+        <ul class="facts">
+          <li><b>BDS, FDS RCS</b>Manchester 1995, Royal College of Surgeons</li>
+          <li><b>GDC 70874</b>General Dental Council registration</li>
+          <li><b>Sedation</b>Trained and qualified for 22 years, for nervous patients</li>
+          <li><b>Implants</b>Bone grafting and sinus lifts, with sedation included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The loupe (peak) -->
+  <section class="loupe" id="loupe" data-sc-act="pin" data-sc-span="3" data-sc-drift="#E6F4F7">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">Look closer at the work.</h2>
+        <p class="sub">Three real patients from the clinic's own gallery. Hold the loupe over the “before”, and see the “after” through the glass. Drag it, or use the arrow keys.</p>
+        <div class="cases" role="group" aria-label="Choose a patient">
+          <button type="button" aria-pressed="true" data-case="case1" data-y="63">First patient</button>
+          <button type="button" aria-pressed="false" data-case="case2" data-y="44">Second patient</button>
+          <button type="button" aria-pressed="false" data-case="case3" data-y="52">Third patient</button>
+        </div>
+        <button type="button" class="whole" id="whole" aria-pressed="false">Show the whole “after”</button>
+      </div>
+      <figure class="glass">
+        <div class="glass__frame" id="frame" tabindex="0" role="img" aria-label="Before and after photos of the same patient's teeth. The loupe shows the after photo.">
+          <img id="before" src="photos/case1-before.jpg" width="1400" height="931" alt="">
+          <img id="after" class="glass__after" src="photos/case1-after.jpg" width="1400" height="931" alt="">
+          <span class="glass__ring" aria-hidden="true"></span>
+          <span class="tag tag--b">Before</span><span class="tag tag--a">After, in the glass</span>
+        </div>
+        <figcaption><span class="caption">Clinical photographs from the clinic's own before and after gallery</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 · Voices -->
+  <section class="voices" id="voices" data-sc-act="flow" data-sc-drift="#F6F5F2">
+    <blockquote data-sc-kinetic="lines" data-sc-cue="0.1">“I used to feel really self-conscious and paranoid about my teeth, <em>but now I have so much more confidence in my smile.</em>”</blockquote>
+    <cite data-sc-in>Keri N., on Google</cite>
+    <div class="more" data-sc-in data-sc-stagger="90">
+      <figure><div class="stars" aria-label="Five stars">★★★★★</div><p>“I had wanted white teeth for ages but wasn't sure (not keen on dentists like most people)… The bonding work took 3 hours, absolutely painless and very relaxing.”</p><figcaption>Claire B., on Google</figcaption></figure>
+      <figure><div class="stars" aria-label="Five stars">★★★★★</div><p>“Each treatment explained well and also listened to what I wanted. My teeth now are amazing and very natural looking.”</p><figcaption>Janet G., on Google</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 5 · Prices -->
+  <section class="prices" id="prices" data-sc-act="flow" data-sc-drift="#FFFFFF">
+    <div class="prices__head" data-sc-in>
+      <h2 class="sc-display">Prices, in plain sight.</h2>
+      <p>A selection from the clinic's published price list. Consultations for implants, Invisalign and smile makeovers are free, and sedation comes with every implant treatment.</p>
+    </div>
+    <dl class="list" data-sc-in data-sc-stagger="45">
+      <div class="row row--free"><dt>Consultation for implants, Invisalign or a smile makeover</dt><dd>Free</dd></div>
+      <div class="row"><dt>New patient examination, with x-rays</dt><dd>£55</dd></div>
+      <div class="row"><dt>Routine examination</dt><dd>£44.20</dd></div>
+      <div class="row"><dt>Hygienist treatment, 40 minutes</dt><dd>£120</dd></div>
+      <div class="row"><dt>White filling, one surface</dt><dd><small>from</small>£120</dd></div>
+      <div class="row"><dt>Composite bonding, per tooth</dt><dd><small>from</small>£350</dd></div>
+      <div class="row"><dt>Home whitening kit</dt><dd><small>from</small>£349</dd></div>
+      <div class="row"><dt>Porcelain veneer</dt><dd>£750</dd></div>
+      <div class="row"><dt>Porcelain crown</dt><dd><small>from</small>£750</dd></div>
+      <div class="row"><dt>IV sedation, per session</dt><dd><small>from</small>£350</dd></div>
+      <div class="row"><dt>Invisalign, one arch</dt><dd><small>from</small>£2,400</dd></div>
+      <div class="row"><dt>Single dental implant</dt><dd><small>from</small>£2,200</dd></div>
+    </dl>
+    <p class="fine">All-on-4 full arch implants are £9,750. Weekend appointments are available by arrangement for composite bonding and dental implants. All treatment is subject to a clinical assessment, and the full price list is on the clinic's website.</p>
+  </section>
+
+  <!-- 6 · The mounted print -->
+  <section class="mount" id="mount" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#1E2529">
+    <div data-sc-stage>
+      <div class="mat" id="mat">
+        <div class="mat__photo"><img src="photos/team-street.jpg" width="1800" height="1200" alt="The Horsforth Smile Clinic team lined up on the pavement in front of the practice" loading="lazy"></div>
+        <div class="mat__cap">
+          <div>
+            <h2>Horsforth Smile Clinic, 2 Town Street</h2>
+            <p>Horsforth, Leeds LS18 4RJ · <a href="mailto:info@horsforthsmileclinic.co.uk">info@horsforthsmileclinic.co.uk</a></p>
+          </div>
+          <dl>
+            <dt>Mon, Wed, Thu</dt><dd>9am to 1pm, 2pm to 5pm</dd>
+            <dt>Tuesday</dt><dd>9am to 1pm, 2pm to 7.30pm</dd>
+            <dt>Friday</dt><dd>9am to 2.30pm</dd>
+            <dt>Weekends</dt><dd>By appointment, bonding and implants</dd>
+          </dl>
+          <div class="acts"><a class="btn" href="tel:01132588780">Call 0113 258 8780</a></div>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© Horsforth Smile Clinic · Principal dentist Dr Zafar Khan, GDC 70874</span>
+        <span>Concept redesign, not the practice's official website. Details taken from horsforthsmileclinic.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v)); }
+
+  /* ---- Nav: the filmstrip ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.strip a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var tip = document.getElementById('tip'), last = -1;
+  function mark() {
+    var mid = innerHeight * 0.5, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    if (cur === last) return; last = cur;
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    var r = links[cur].getBoundingClientRect();
+    tip.textContent = links[cur].querySelector('.lbl').textContent;
+    tip.style.top = (r.top + r.height / 2 - 11) + 'px';
+    tip.classList.add('on'); clearTimeout(mark.t); mark.t = setTimeout(function () { tip.classList.remove('on'); }, 1400);
+  }
+
+  /* ---- Signature: the loupe ---- */
+  var frame = document.getElementById('frame'), before = document.getElementById('before'), after = document.getElementById('after');
+  var loupe = document.getElementById('loupe'), whole = document.getElementById('whole');
+  var caseBtns = Array.prototype.slice.call(document.querySelectorAll('.cases button'));
+  var pos = { x: 30, y: 63 }, baseY = 63, touched = false, open = false;
+  function radius() { return innerWidth < 900 ? 24 : 17; }
+  function place() {
+    frame.style.setProperty('--x', pos.x + '%');
+    frame.style.setProperty('--y', pos.y + '%');
+    frame.style.setProperty('--r', open ? '150%' : radius() + '%');
+    var b = frame.getBoundingClientRect();
+    if (b.width) frame.style.setProperty('--ar', (Math.hypot(b.width, b.height) / Math.SQRT2 / b.width).toFixed(4));
+  }
+  function fromEvent(e) {
+    var b = frame.getBoundingClientRect();
+    pos.x = clamp((e.clientX - b.left) / b.width * 100, 6, 94);
+    pos.y = clamp((e.clientY - b.top) / b.height * 100, 10, 90);
+    touched = true; place();
+  }
+  var dragging = false;
+  frame.addEventListener('pointerdown', function (e) { dragging = true; frame.classList.add('dragging'); fromEvent(e); });
+  addEventListener('pointerup', function () { dragging = false; frame.classList.remove('dragging'); });
+  frame.addEventListener('pointermove', function (e) { if (dragging || e.pointerType === 'mouse') { frame.classList.add('dragging'); fromEvent(e); } });
+  frame.addEventListener('pointerleave', function () { if (!dragging) frame.classList.remove('dragging'); });
+  frame.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+    if (!d) return; e.preventDefault(); touched = true;
+    pos.x = clamp(pos.x + d[0], 6, 94); pos.y = clamp(pos.y + d[1], 10, 90); place();
+  });
+  caseBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      caseBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var c = b.getAttribute('data-case');
+      before.src = 'photos/' + c + '-before.jpg'; after.src = 'photos/' + c + '-after.jpg';
+      baseY = +b.getAttribute('data-y'); pos.y = baseY; place();
+    });
+  });
+  whole.addEventListener('click', function () {
+    open = !open; whole.setAttribute('aria-pressed', open ? 'true' : 'false');
+    whole.textContent = open ? 'Back to the loupe' : 'Show the whole “after”';
+    frame.classList.toggle('open', open); place();
+  });
+  addEventListener('resize', place);
+  place();
+
+  var mat = document.getElementById('mat'), mount = document.getElementById('mount');
+  if (reduce) mat.style.setProperty('--m', 1);
+
+  function frameLoop() {
+    mark();
+    if (!reduce) {
+      if (!touched && !open) {
+        var p = clamp((P(loupe) - 0.04) / 0.8);
+        frame.classList.add('live');
+        pos.x = 20 + 60 * p; pos.y = baseY + Math.sin(p * Math.PI) * -3; place();
+      } else frame.classList.remove('live');
+      var m = clamp((P(mount) - 0.02) / 0.45);
+      mat.style.setProperty('--m', (1 - Math.pow(1 - m, 3)).toFixed(4));
+    }
+    requestAnimationFrame(frameLoop);
+  }
+  requestAnimationFrame(frameLoop);
+})();
+</script>
+</body>
+</html>
