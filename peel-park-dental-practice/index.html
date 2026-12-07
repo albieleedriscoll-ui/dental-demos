@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Peel Park Dental Practice · 207 Otley Road, Bradford</title>
+<meta name="description" content="Peel Park Dental Practice, 207 Otley Road, Bradford BD3 0JF. NHS and private dentistry, a team of seven dentists, parking for patients and wheelchair access.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234C6971'/><circle cx='16' cy='13' r='6' fill='%23C8473B'/><rect x='15' y='17' width='2' height='9' fill='%23E8E2D5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #E8E2D5; --sc-surface: #FFFDF7;
+    --sc-ink: #1F2A30; --sc-ink-soft: #52606A;
+    --sc-accent: #2F5D66; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Young Serif", Georgia, serif;
+    --sc-font-text: "Onest", system-ui, sans-serif;
+    --linen: #E8E2D5; --card: #FFFDF7; --ink: #1F2A30; --slate: #4C6971; --teal: #2F5D66; --teal-deep: #1F434B;
+    --aqua: #1F7F88; --aqua-soft: #D3ECEC; --pin: #C8473B; --pin2: #E2A93A; --pin3: #3E8E7E;
+    --rule: color-mix(in oklab, var(--ink) 13%, transparent);
+    --mono: "DM Mono", ui-monospace, monospace;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+  }
+  html, body { background: var(--linen); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text);
+    background-image: repeating-linear-gradient(0deg, rgba(31,42,48,.025) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(31,42,48,.022) 0 1px, transparent 1px 5px); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.01em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pin); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.35rem; border-radius: .4rem; background: var(--teal); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(31,67,75,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--teal-deep); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
+  .btn--line:hover { background: var(--card); }
+  .label { font: 500 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--aqua); }
+  /* a pushpin */
+  .pinhead { position: absolute; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8 0 14%, transparent 16%), var(--c, var(--pin)); box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 8px 12px -4px rgba(0,0,0,.35); z-index: 3; }
+  .card { position: relative; background: var(--card); border-radius: 2px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 40px -26px rgba(31,42,48,.55); }
+
+  /* ---------- Nav: pins along the top ---------- */
+  .pins { position: fixed; top: .9rem; right: 1rem; z-index: 50; display: flex; align-items: center; gap: .3rem; background: color-mix(in oklab, var(--card) 88%, transparent); backdrop-filter: blur(8px); padding: .45rem .6rem .45rem .9rem; border-radius: 999px; box-shadow: 0 12px 24px -16px rgba(31,42,48,.5); }
+  .pins__now { font: 500 .66rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-right: .45rem; min-width: 7.2rem; }
+  .pins ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .2rem; }
+  .pins a { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; text-decoration: none; }
+  .pins a i { width: .95rem; height: .95rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff9 0 14%, transparent 16%), var(--c); box-shadow: 0 4px 0 rgba(0,0,0,.16), 0 7px 9px -3px rgba(0,0,0,.35); transform: translateY(-2px); transition: transform 200ms var(--sc-ease-out), box-shadow 200ms; }
+  .pins a[aria-current="true"] i { transform: translateY(1px) scale(.82); box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 2px 3px rgba(0,0,0,.3); }
+  .pins a .lbl { position: absolute; left: -9999px; }
+
+  /* ---------- Act 1 · Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(5rem, 12vh, 7rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
+  .hero__notice { position: relative; z-index: 3; padding: clamp(1.8rem, 3.4vw, 3rem); transform: rotate(-1deg); }
+  .hero__notice .pinhead { top: -.55rem; left: 50%; margin-left: -.65rem; }
+  .logo { display: inline-block; background: var(--slate); padding: .55rem .8rem; border-radius: 3px; margin-bottom: 1.8rem; }
+  .logo img { display: block; width: 11rem; height: auto; }
+  .hero h1 { margin: 0; font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.04; color: var(--teal-deep); text-wrap: balance; }
+  .hero .lead { margin: 1.2rem 0 0; font-size: 1.08rem; line-height: 1.55; color: var(--sc-ink-soft); max-width: 40ch; }
+  .hero .actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
+  .hero .facts { margin: 1.6rem 0 0; padding: 1.1rem 0 0; border-top: 1px dashed var(--rule); display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; font-size: var(--sc-t-xs); color: var(--ink); }
+  .hero .facts li::before { content: "✓"; color: var(--aqua); font-weight: 700; margin-right: .4rem; }
+  .hero__print { position: relative; z-index: 2; justify-self: center; width: min(100%, 30rem); padding: .8rem .8rem 2.6rem; background: #fff; transform: rotate(3deg); box-shadow: 0 50px 70px -40px rgba(31,42,48,.7); }
+  .hero__print img { display: block; width: 100%; aspect-ratio: 639 / 629; object-fit: cover; }
+  .hero__print .pinhead { --c: var(--pin2); top: -.5rem; left: 46%; }
+  .hero__print figcaption { position: absolute; left: 1rem; bottom: .85rem; font: 500 .72rem/1 var(--mono); letter-spacing: .06em; color: var(--sc-ink-soft); }
+  .hero__slip { position: absolute; z-index: 1; right: 8%; bottom: 9%; width: 13rem; padding: 1rem 1.1rem; background: var(--aqua-soft); transform: rotate(-5deg); }
+  .hero__slip .pinhead { --c: var(--pin3); top: -.5rem; left: 1rem; width: 1rem; height: 1rem; }
+  .hero__slip b { display: block; font: 400 1.6rem/1 var(--sc-font-display); color: var(--teal-deep); }
+  .hero__slip span { display: block; margin-top: .3rem; font-size: .78rem; color: var(--ink); }
+
+  /* ---------- Act 2 · The rooms ---------- */
+  .rooms { padding: clamp(6rem, 15vh, 9rem) var(--gutter); }
+  .rooms__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 3rem; }
+  .rooms h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1.02; color: var(--teal-deep); max-width: 13ch; }
+  .rooms__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 44ch; }
+  .rooms__grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: clamp(1.2rem, 3vw, 2.6rem); align-items: start; }
+  .rp { position: relative; margin: 0; padding: .7rem .7rem 2.4rem; background: #fff; box-shadow: 0 30px 46px -30px rgba(31,42,48,.6); }
+  .rp:nth-child(1) { transform: rotate(-2.2deg); }
+  .rp:nth-child(2) { transform: rotate(1.4deg); margin-top: 3rem; }
+  .rp:nth-child(3) { transform: rotate(-1deg); margin-top: 1rem; }
+  .rp img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .rp .pinhead { top: -.5rem; left: 50%; margin-left: -.65rem; }
+  .rp:nth-child(2) .pinhead { --c: var(--pin3); }
+  .rp:nth-child(3) .pinhead { --c: var(--pin2); }
+  .rp figcaption { position: absolute; left: .9rem; right: .9rem; bottom: .8rem; font: 500 .74rem/1.2 var(--mono); color: var(--ink); }
+  .access { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .access .card { padding: 1.3rem 1.4rem; }
+  .access b { display: block; font: 400 1.25rem/1.2 var(--sc-font-display); color: var(--teal-deep); }
+  .access p { margin: .5rem 0 0; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--sc-ink-soft); }
+
+  /* ---------- Act 3 · The register (peak) ---------- */
+  .reg [data-sc-stage] { display: grid; grid-template-rows: auto 1fr auto; gap: 1.2rem; padding: clamp(5rem, 11vh, 6.5rem) var(--gutter) clamp(1.5rem, 5vh, 3rem); }
+  .reg__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+  .reg h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.02; color: var(--teal-deep); max-width: 16ch; }
+  .total { text-align: right; }
+  .total b { display: block; font: 400 clamp(3.2rem, 7vw, 6.2rem)/.9 var(--sc-font-display); color: var(--pin); font-variant-numeric: tabular-nums; }
+  .total span { display: block; margin-top: .4rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 26ch; margin-left: auto; }
+  .line { position: relative; align-self: end; height: 100%; min-height: 24rem; max-height: 30rem; }
+  .line__rule { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--ink); transform-origin: 0 50%; }
+  .tick { position: absolute; top: 50%; translate: -50% 0; padding-top: .7rem; font: 500 .7rem/1 var(--mono); color: var(--sc-ink-soft); }
+  .tick::before { content: ""; position: absolute; top: -4px; left: 50%; width: 1px; height: 10px; background: var(--ink); }
+  .doc { position: absolute; translate: -50% 0; width: clamp(8.5rem, 12.5vw, 11rem); padding: .75rem .8rem .8rem; background: var(--card); box-shadow: 0 18px 30px -20px rgba(31,42,48,.6); opacity: 0; transition: opacity 240ms var(--sc-ease-out), transform 300ms var(--sc-ease-out); }
+  .doc .pinhead { width: .95rem; height: .95rem; top: -.45rem; left: 50%; margin-left: -.48rem; }
+  .doc.up { bottom: calc(50% + 1.6rem); transform: translateY(-14px) rotate(var(--r, -2deg)); }
+  .doc.dn { top: calc(50% + 2.4rem); transform: translateY(14px) rotate(var(--r, 2deg)); }
+  .doc.on { opacity: 1; transform: rotate(var(--r, -2deg)); }
+  .doc b { display: block; font: 400 1rem/1.15 var(--sc-font-display); color: var(--teal-deep); }
+  .doc span { display: block; margin-top: .3rem; font-size: .7rem; line-height: 1.35; color: var(--sc-ink-soft); }
+  .doc em { display: block; margin-top: .35rem; font: 500 .66rem/1 var(--mono); font-style: normal; color: var(--aqua); }
+  .doc::after { content: ""; position: absolute; left: 50%; width: 1px; background: color-mix(in oklab, var(--ink) 35%, transparent); }
+  .doc.up::after { top: 100%; height: 1.6rem; }
+  .doc.dn::after { bottom: 100%; height: 2.4rem; }
+  .doc.up2 { bottom: calc(50% + 10.5rem); }
+  .doc.up2::after { height: 10.5rem; }
+  .reg__note { margin: 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 70ch; }
+
+  /* ---------- Act 4 · Team and treatment ---------- */
+  .team { padding: clamp(6rem, 15vh, 9rem) var(--gutter); }
+  .team__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .team h2 { margin: 0 0 1.6rem; font-size: var(--sc-t-3xl); line-height: 1.02; color: var(--teal-deep); }
+  .mgr { padding: 1.4rem 1.5rem; margin-bottom: 1.6rem; }
+  .mgr b { display: block; font: 400 1.5rem/1.1 var(--sc-font-display); color: var(--teal-deep); }
+  .names { margin: 0; font: 400 clamp(1.25rem, 2vw, 1.7rem)/1.45 var(--sc-font-display); color: var(--ink); text-wrap: pretty; }
+  .names span { color: var(--aqua); }
+  .bands { display: grid; gap: .9rem; }
+  .band { padding: 1.2rem 1.4rem 1.3rem; display: grid; grid-template-columns: 7.2rem 1fr; gap: 1rem; align-items: start; }
+  .band b { font: 400 2rem/1 var(--sc-font-display); color: var(--pin); white-space: nowrap; }
+  .band b small { display: block; font: 500 .62rem/1.2 var(--mono); color: var(--sc-ink-soft); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .2rem; }
+  .band p { margin: 0; font-size: var(--sc-t-sm); line-height: 1.55; }
+  .priv { margin-top: 1.6rem; padding: 1.3rem 1.4rem; background: var(--slate); color: #fff; }
+  .priv h3 { margin: 0 0 .7rem; font: 400 1.35rem/1.1 var(--sc-font-display); }
+  .priv ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .priv li { font-size: var(--sc-t-xs); padding: .45rem .7rem; border-radius: 999px; background: rgba(255,255,255,.14); }
+  .fine { margin: 1rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); line-height: 1.55; }
+
+  /* ---------- Act 5 · One notice left ---------- */
+  .last [data-sc-stage] { display: grid; place-items: center; padding: 5rem var(--gutter) 1.5rem; }
+  .ghost { position: absolute; width: 14rem; height: 9rem; background: var(--card); box-shadow: 0 18px 30px -22px rgba(31,42,48,.55); }
+  .ghost::before { content: ""; position: absolute; left: 1.2rem; right: 2rem; top: 1.4rem; height: .7rem; background: var(--linen); box-shadow: 0 1.4rem 0 var(--linen), 0 2.8rem 0 var(--linen); }
+  .ghost .pinhead { top: -.5rem; left: 50%; width: 1rem; height: 1rem; }
+  .final { position: relative; z-index: 2; width: min(44rem, 100%); padding: clamp(1.8rem, 3.6vw, 3rem); }
+  .final .pinhead { top: -.6rem; left: 50%; margin-left: -.65rem; width: 1.4rem; height: 1.4rem; }
+  .final h2 { margin: .4rem 0 0; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.04; color: var(--teal-deep); }
+  .final dl { margin: 1.4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; font-size: var(--sc-t-sm); line-height: 1.45; }
+  .final dt { font: 500 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--aqua); }
+  .final dd { margin: 0; }
+  .final .actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
+  .foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; font-size: .72rem; color: var(--sc-ink-soft); }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    .pins { top: .6rem; right: .6rem; padding: .3rem .4rem .3rem .7rem; }
+    .pins__now { min-width: 0; font-size: .58rem; }
+    .pins a { width: 1.6rem; height: 1.6rem; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding: 4.4rem 1.25rem 4rem; gap: 2.6rem; }
+    .hero__notice { padding: 1.5rem 1.3rem; }
+    .logo img { width: 9rem; }
+    .logo { margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(2.1rem, 9.6vw, 2.7rem); }
+    .hero .lead { font-size: .98rem; }
+    .hero__print { width: 84%; }
+    .hero__slip { right: 1rem; bottom: 1.4rem; width: 10rem; padding: .8rem .9rem; }
+    .hero__slip b { font-size: 1.25rem; }
+    .rooms, .team { padding: 5rem 1.25rem; }
+    .rooms__head, .team__grid { grid-template-columns: 1fr; }
+    .rooms__grid { grid-template-columns: 1fr 1fr; gap: 1.2rem .9rem; }
+    .rp:nth-child(1) { grid-column: 1 / -1; width: 86%; }
+    .rp:nth-child(2) { margin-top: 0; }
+    .access { grid-template-columns: 1fr; }
+    .reg [data-sc-stage] { padding: 4.2rem 1rem 1.2rem; gap: .6rem; }
+    .reg__top { flex-direction: column; align-items: start; gap: .6rem; }
+    .reg h2 { font-size: 1.6rem; }
+    .total { text-align: left; display: flex; align-items: baseline; gap: .7rem; }
+    .total b { font-size: 3rem; }
+    .total span { margin: 0; font-size: .74rem; }
+    .line { min-height: 0; }
+    .line__rule { top: 0; bottom: 0; left: 1.2rem; right: auto; width: 2px; height: auto; transform-origin: 50% 0; }
+    .tick { left: 1.2rem !important; top: auto; translate: 0 -50%; padding: 0 0 0 .6rem; }
+    .tick::before { top: 50%; left: -4px; width: 10px; height: 1px; }
+    .doc, .doc.up, .doc.dn, .doc.up2 { left: 4.2rem !important; right: 0; bottom: auto; width: auto; translate: 0 -50%; padding: .45rem .6rem; transform: none; display: grid; grid-template-columns: 1fr auto; gap: 0 .6rem; align-items: baseline; }
+    .doc.on { transform: none; }
+    .doc .pinhead { left: -.45rem; top: 50%; margin: -.48rem 0 0; }
+    .doc span { display: none; }
+    .doc em { margin: 0; }
+    .doc::after { display: none; }
+    .reg__note { font-size: .7rem; }
+    .band { grid-template-columns: 1fr; gap: .4rem; }
+    .ghost { display: none; }
+    .last [data-sc-stage] { padding: 4.2rem 1rem 4.6rem; }
+    .final dl { grid-template-columns: 1fr; gap: .1rem; }
+    .final dd { margin-bottom: .5rem; }
+    .foot { left: 1rem; right: 1rem; bottom: .6rem; font-size: .64rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="pins" aria-label="Sections">
+  <span class="pins__now" id="now" aria-hidden="true">Welcome</span>
+  <ol>
+    <li><a href="#hero" data-name="Welcome"><i style="--c:#C8473B"></i><span class="lbl">Welcome</span></a></li>
+    <li><a href="#rooms" data-name="The practice"><i style="--c:#E2A93A"></i><span class="lbl">The practice</span></a></li>
+    <li><a href="#reg" data-name="Your dentists"><i style="--c:#3E8E7E"></i><span class="lbl">Your dentists</span></a></li>
+    <li><a href="#team" data-name="Team and care"><i style="--c:#4C6971"></i><span class="lbl">Team and treatment</span></a></li>
+    <li><a href="#last" data-name="Register"><i style="--c:#C8473B"></i><span class="lbl">Register</span></a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-sc-act="flow" data-sc-drift="#E8E2D5">
+    <div class="hero__notice card" data-sc-parallax="0.05">
+      <span class="pinhead" aria-hidden="true"></span>
+      <span class="logo"><img src="photos/logo.png" width="287" height="87" alt="Peel Park Dental Practice"></span>
+      <h1 class="sc-display">A dental practice you can rely on, on Otley Road.</h1>
+      <p class="lead">NHS and private dental care for the whole family in Bradford, BD3. Every part of your treatment talked through, so you feel confident in it.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01274638092">Call 01274 638092</a>
+        <a class="btn btn--line" href="mailto:peelparkdentalpractice@gmail.com">Email the practice</a>
+      </div>
+      <ul class="facts"><li>New patients welcome</li><li>Patient parking</li><li>Wheelchair accessible</li></ul>
+    </div>
+    <figure class="hero__print" data-sc-parallax="0.14" style="margin:0">
+      <span class="pinhead" aria-hidden="true"></span>
+      <img src="photos/reception.jpg" width="639" height="629" alt="Peel Park's reception: a curved white desk under soft lighting">
+      <figcaption>Reception · 207 Otley Road</figcaption>
+    </figure>
+    <div class="hero__slip card" aria-hidden="true" data-sc-parallax="0.24"><span class="pinhead"></span><b>Mon to Fri</b><span>9am to 5pm, Friday until 4pm</span></div>
+  </section>
+
+  <!-- 2 · The rooms -->
+  <section class="rooms" id="rooms" data-sc-act="flow" data-sc-drift="#E8E2D5">
+    <div class="rooms__head" data-sc-in>
+      <h2 class="sc-display">Bright rooms, and easy to get to.</h2>
+      <p>The practice aims to give you a friendly, comfortable appointment every time. This is where you'll wait, and where you'll be seen.</p>
+    </div>
+    <div class="rooms__grid" data-sc-in data-sc-stagger="110">
+      <figure class="rp" data-sc-tilt="6"><span class="pinhead" aria-hidden="true"></span><img src="photos/reception.jpg" width="639" height="629" alt="The reception desk" loading="lazy"><figcaption>Reception</figcaption></figure>
+      <figure class="rp" data-sc-tilt="6"><span class="pinhead" aria-hidden="true"></span><img src="photos/waiting.jpg" width="639" height="632" alt="The waiting area: a row of blue chairs by the window" loading="lazy"><figcaption>The waiting area</figcaption></figure>
+      <figure class="rp" data-sc-tilt="6"><span class="pinhead" aria-hidden="true"></span><img src="photos/surgery.jpg" width="612" height="634" alt="A white treatment room with the dental chair" loading="lazy"><figcaption>A treatment room</figcaption></figure>
+    </div>
+    <div class="access" data-sc-in data-sc-stagger="90">
+      <div class="card"><b>Parking for patients</b><p>Parking is available for all patients at the practice.</p></div>
+      <div class="card"><b>Easy wheelchair access</b><p>The practice is easily accessible for wheelchairs.</p></div>
+      <div class="card"><b>Regulated by the CQC</b><p>The Care Quality Commission inspects the practice, and its report is public.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · The register (peak) -->
+  <section class="reg" id="reg" data-sc-act="pin" data-sc-span="3" data-sc-drift="#E8E2D5">
+    <div data-sc-stage>
+      <div class="reg__top">
+        <h2 class="sc-display">Seven dentists, pinned to the year they joined the register.</h2>
+        <p class="total" aria-live="polite"><b id="years">0</b><span id="yearsLbl">years on the General Dental Council register between them, counted to today</span></p>
+      </div>
+      <div class="line" id="line">
+        <div class="line__rule" id="rule"></div>
+      </div>
+      <p class="reg__note">Registration dates as published by the practice. Total recalculated from today's date each time the page loads.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Team and treatment -->
+  <section class="team" id="team" data-sc-act="flow" data-sc-drift="#E8E2D5">
+    <div class="team__grid">
+      <div>
+        <h2 class="sc-display" data-sc-in>The faces at the desk.</h2>
+        <div class="mgr card" data-sc-in><p class="label" style="margin:0 0 .4rem">Practice manager</p><b>Shahida Ali</b></div>
+        <p class="label" data-sc-in>Nurses and receptionists</p>
+        <p class="names" data-sc-kinetic="lines" data-sc-cue="0.12">Uzma Kauser <span>·</span> Laura McKendrick <span>·</span> Abigail Clarke <span>·</span> Elina Jansone <span>·</span> Karen Leighton <span>·</span> Emma Hodgson <span>·</span> Nazia Hussain <span>·</span> Maria Saleem <span>·</span> Justina Gavinaviciute <span>·</span> Egddie Abubakar <span>·</span> Emma Wall <span>·</span> Lucy Westwood <span>·</span> Zoya Ayub</p>
+      </div>
+      <div>
+        <h2 class="sc-display" data-sc-in>NHS care, explained.</h2>
+        <div class="bands" data-sc-reveal="left" data-sc-reveal-at="0.04 0.4">
+          <div class="band card"><b><small>NHS</small>Band 1</b><p>Examination, diagnosis and x-rays, advice on preventing future problems, a scale and polish if clinically needed, and fluoride varnish or fissure sealant if appropriate.</p></div>
+          <div class="band card"><b><small>NHS</small>Band 2</b><p>Everything in Band 1, plus further treatment such as fillings, root canal work or removing teeth.</p></div>
+          <div class="band card"><b><small>NHS</small>Band 3</b><p>Everything in Bands 1 and 2, plus crowns, dentures, bridges and other laboratory work.</p></div>
+        </div>
+        <p class="fine">NHS charges are set nationally; the practice will tell you the current amount for your course of treatment.</p>
+        <div class="priv" data-sc-in>
+          <h3>Private treatment too</h3>
+          <ul><li>Invisalign, with interest-free finance</li><li>Periodontal gum treatment</li><li>Optident and White Dental Beauty whitening</li><li>Flexi dentures</li><li>Veneers</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · One notice left -->
+  <section class="last" id="last" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#E8E2D5">
+    <div data-sc-stage>
+      <div class="ghost" data-g="0" style="left:6%;top:16%;transform:rotate(-4deg)"><span class="pinhead" style="--c:#E2A93A"></span></div>
+      <div class="ghost" data-g="1" style="right:7%;top:12%;transform:rotate(3deg)"><span class="pinhead" style="--c:#3E8E7E"></span></div>
+      <div class="ghost" data-g="2" style="left:9%;bottom:14%;transform:rotate(2deg)"><span class="pinhead" style="--c:#4C6971"></span></div>
+      <div class="ghost" data-g="3" style="right:5%;bottom:18%;transform:rotate(-3deg)"><span class="pinhead"></span></div>
+      <div class="final card" id="final">
+        <span class="pinhead" aria-hidden="true"></span>
+        <p class="label" style="margin:0">Notice to new patients</p>
+        <h2 class="sc-display">Register with Peel Park.</h2>
+        <dl>
+          <dt>Where</dt><dd>207 Otley Road, Bradford, West Yorkshire BD3 0JF, with parking for patients</dd>
+          <dt>Mon to Thu</dt><dd>9am to 5pm</dd>
+          <dt>Friday</dt><dd>9am to 4pm</dd>
+          <dt>Email</dt><dd><a href="mailto:peelparkdentalpractice@gmail.com">peelparkdentalpractice@gmail.com</a></dd>
+        </dl>
+        <div class="actions"><a class="btn" href="tel:01274638092">Call 01274 638092</a></div>
+      </div>
+      <footer class="foot">
+        <span>© Peel Park Dental Practice</span>
+        <span>Concept redesign, not the practice's official website. Details taken from peelparkdentalpractice.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+
+  /* ---- Nav: pins ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.pins a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var now = document.getElementById('now'), cur = -1;
+  function mark() {
+    var mid = innerHeight * 0.5, c = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) c = i; });
+    if (c === cur) return; cur = c;
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+    now.textContent = links[c].getAttribute('data-name');
+  }
+
+  /* ---- Signature: the register ---- */
+  var DOCS = [
+    { n: 'Mr Robin Bhattacharya', q: 'BDS Manchester 1995', d: '1995-06-14' },
+    { n: 'Mrs Suleena Powar', q: 'BDS Dundee 1998, MFGDP (UK) RCS Eng 2006', d: '1998-07-13' },
+    { n: 'Mr Ajay Mistry', q: 'BDS Manchester 1999', d: '1999-06-24' },
+    { n: 'Mr Naveed Ahmed', q: 'BDS Liverpool 2011', d: '2011-06-29' },
+    { n: 'Mrs Ehmen Malik', q: 'BChD Leeds 2022', d: '2022-08-03' },
+    { n: 'Miss Sumayya Siddique', q: 'BDS', d: '2022-08-13' },
+    { n: 'Ms Simran Hussain', q: 'BDS Leeds 2023', d: '2023-08-06' }
+  ];
+  var today = new Date(), Y0 = 1992, Y1 = today.getFullYear() + 1;
+  var YEAR = 365.2425 * 864e5;
+  DOCS.forEach(function (o) { o.t = new Date(o.d + 'T12:00:00'); o.yrs = (today - o.t) / YEAR; o.x = (o.t.getFullYear() + o.t.getMonth() / 12 - Y0) / (Y1 - Y0); });
+  var line = document.getElementById('line'), rule = document.getElementById('rule');
+  var phone = matchMedia('(max-width: 900px)');
+  var els = [], ticks = [];
+  function fmtDate(t) { return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function layout() {
+    els.concat(ticks).forEach(function (e) { e.remove(); }); els = []; ticks = [];
+    var mob = phone.matches;
+    [1995, 2000, 2005, 2010, 2015, 2020, Y1 - 1].forEach(function (y) {
+      var t = document.createElement('span'); t.className = 'tick'; t.textContent = y === Y1 - 1 ? 'Today' : y;
+      var f = (y - Y0) / (Y1 - Y0);
+      if (mob) t.style.top = (f * 100) + '%'; else t.style.left = (f * 100) + '%';
+      line.appendChild(t); ticks.push(t);
+    });
+    DOCS.forEach(function (o, i) {
+      var e = document.createElement('div');
+      e.className = 'doc ' + ['up', 'dn', 'up up2', 'dn', 'up', 'dn', 'up up2'][i];
+      e.style.setProperty('--r', ((i % 3) - 1) * 2.2 + 'deg');
+      e.innerHTML = '<span class="pinhead" style="--c:' + ['#C8473B', '#E2A93A', '#3E8E7E', '#4C6971'][i % 4] + '"></span><b>' + o.n + '</b><span>' + o.q + '</span><em>Registered ' + fmtDate(o.t) + '</em>';
+      if (mob) { e.style.top = (6 + (i / (DOCS.length - 1)) * 88) + '%'; }
+      else {
+        /* spread crowded cards a little so they don't overlap, keep the stem near the year */
+        e.style.left = (Math.min(0.94, Math.max(0.06, o.x)) * 100) + '%';
+      }
+      line.appendChild(e); els.push(e);
+    });
+  }
+  layout(); phone.addEventListener('change', layout);
+  var yearsEl = document.getElementById('years'), shown = -1;
+  var reg = document.getElementById('reg');
+  function regFrame(p) {
+    var g = reduce ? 1 : ease((p - 0.04) / 0.8);
+    if (phone.matches) rule.style.transform = 'scaleY(' + g.toFixed(3) + ')'; else rule.style.transform = 'scaleX(' + g.toFixed(3) + ')';
+    var sum = 0;
+    DOCS.forEach(function (o, i) {
+      var at = phone.matches ? (0.06 + (i / (DOCS.length - 1)) * 0.88) : o.x;
+      var on = reduce || g >= at - 0.005;
+      els[i].classList.toggle('on', on);
+      if (on) sum += o.yrs;
+    });
+    var v = Math.floor(sum);
+    if (v !== shown) { shown = v; yearsEl.textContent = v; }
+  }
+
+  /* ---- Close: the board clears ---- */
+  var last = document.getElementById('last');
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.ghost'));
+  function lastFrame(p) {
+    ghosts.forEach(function (g, i) {
+      var k = reduce ? 1 : ease((p - 0.05 - i * 0.07) / 0.3);
+      var dx = (i % 2 ? 1 : -1) * k * 60, dy = (i < 2 ? -1 : 1) * k * 30;
+      g.style.translate = dx + 'vw ' + dy + 'vh';
+      g.style.opacity = (1 - k).toFixed(3);
+    });
+  }
+
+  function frame() {
+    mark();
+    regFrame(P(reg));
+    lastFrame(P(last));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
