@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Heaton Dental Care · 206 Toller Lane, Bradford, since 1957</title>
+<meta name="description" content="Heaton Dental Care, 206 Toller Lane, Heaton, Bradford BD9 5BU. A family dental practice since 1957: NHS and private dentistry, braces, implants and whitening.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232E3F72'/><rect x='11' y='8' width='10' height='17' rx='1.5' fill='%23F2EDE4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #F2EDE4; --sc-surface: #FBF8F2;
+    --sc-ink: #1D2433; --sc-ink-soft: #545B6A;
+    --sc-accent: #2E3F72; --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Gloock", Georgia, serif;
+    --sc-font-text: "Hanken Grotesk", system-ui, sans-serif;
+    --stone: #F2EDE4; --paper: #FBF8F2; --ink: #1D2433; --navy: #2E3F72; --navy-deep: #1E2A52;
+    --door: #1F3A93; --rose: #9E3F63; --rose-soft: #F0D9E1; --leaf: #4E6B3A; --sand: #D9CDB8;
+    --rule: color-mix(in oklab, var(--ink) 13%, transparent);
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+  }
+  html, body { background: var(--stone); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .sc-display { font-weight: 400; letter-spacing: -0.005em; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: .55rem; padding: .95rem 1.4rem; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font: 700 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 26px -16px rgba(30,42,82,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: var(--door); }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  .btn--line:hover { background: #fff; }
+  .kicker { margin: 0 0 1.2rem; font: 600 .72rem/1.4 var(--sc-font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--rose); }
+
+  /* ---------- Nav: the switch plate ---------- */
+  .plate { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; background: linear-gradient(160deg, #FFFDF8, #EEE7DA); border-radius: .7rem; padding: .7rem .75rem .6rem; box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(0,0,0,.05), 0 18px 32px -16px rgba(29,36,51,.5); }
+  .plate ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 2.3rem); gap: .5rem .55rem; }
+  .plate a { position: relative; display: block; height: 2.9rem; border-radius: .35rem; background: #E7DFD0; box-shadow: inset 0 0 0 1px rgba(29,36,51,.1); text-decoration: none; }
+  .plate a::before { content: ""; position: absolute; left: 18%; right: 18%; top: 12%; height: 52%; border-radius: .25rem; background: linear-gradient(#FFFEFB, #EFE8DC); box-shadow: 0 2px 2px rgba(29,36,51,.18); transition: transform 200ms var(--sc-ease-out), background 200ms; }
+  .plate a::after { content: ""; position: absolute; left: 50%; bottom: 14%; width: .32rem; height: .32rem; margin-left: -.16rem; border-radius: 50%; background: #CFC4B1; transition: background 200ms, box-shadow 200ms; }
+  .plate a[aria-current="true"]::before { transform: translateY(32%); background: linear-gradient(#3A4E8A, var(--navy)); }
+  .plate a[aria-current="true"]::after { background: #F6B24A; box-shadow: 0 0 6px 1px rgba(246,178,74,.8); }
+  .plate a .lbl { position: absolute; left: -9999px; }
+  .plate__now { margin: .55rem 0 0; text-align: center; font: 600 .6rem/1 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-ink-soft); }
+
+  /* ---------- Act 1 · Hero: the blinds ---------- */
+  .hero [data-sc-stage] { overflow: hidden; background: var(--sand); }
+  .hero__photo { position: absolute; inset: 0; }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; transform: scale(calc(1.12 - var(--sc-p, 0) * .08)); }
+  .slats { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(var(--n, 9), 1fr); pointer-events: none; }
+  .slats i { display: block; background: linear-gradient(#FBF8F2, #E9E1D2 70%, #D9CDB8); box-shadow: 0 1px 0 rgba(29,36,51,.12); transform-origin: 50% 0; }
+  .hero__card { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(1.5rem, 7vh, 4.5rem); width: min(36rem, calc(100% - 2 * var(--gutter))); background: var(--paper); border-radius: .4rem; padding: clamp(1.5rem, 3vw, 2.6rem); box-shadow: 0 50px 80px -40px rgba(29,36,51,.7); }
+  .brand { display: block; margin: 0 0 1.6rem; }
+  .brand img { width: 15rem; height: auto; mix-blend-mode: multiply; }
+  .hero h1 { margin: 0; font-size: clamp(2.5rem, 4.6vw, 4.4rem); line-height: 1.02; color: var(--navy-deep); text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--rose); }
+  .hero .lead { margin: 1.1rem 0 0; font-size: var(--sc-t-md, 1.06rem); line-height: 1.55; color: var(--sc-ink-soft); max-width: 42ch; }
+  .hero .actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; }
+  .tag { position: absolute; z-index: 4; right: clamp(1.5rem, 8vw, 9rem); top: clamp(1.5rem, 12vh, 7rem); background: var(--door); color: #fff; padding: 1rem 1.2rem 1.1rem; border-radius: .3rem; transform: rotate(4deg); box-shadow: 0 26px 40px -22px rgba(0,0,0,.7); }
+  .tag b { display: block; font: 400 2.6rem/1 var(--sc-font-display); }
+  .tag span { display: block; margin-top: .25rem; font: 600 .66rem/1.4 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: #C9D3F0; }
+
+  /* ---------- Act 2 · Walk in (peak) ---------- */
+  .walk [data-sc-stage] { overflow: hidden; background: var(--ink); }
+  .room { position: absolute; inset: 0; }
+  .room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .room--ext img { object-position: 30% 50%; transform-origin: var(--ox, 24%) var(--oy, 50%); }
+  .room:not(.room--ext) { clip-path: inset(50% 50% 50% 50% round 2px); }
+  .room::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(transparent, rgba(16,20,32,.72)); pointer-events: none; }
+  .walk__rooms { position: absolute; z-index: 5; left: var(--gutter); top: clamp(1.2rem, 4vh, 2.4rem); display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+  .walk__rooms li { font: 600 .68rem/1 var(--sc-font-text); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); padding: .5rem .7rem; border-radius: 999px; background: rgba(16,20,32,.45); backdrop-filter: blur(6px); transition: background 200ms, color 200ms; }
+  .walk__rooms li.on { background: #fff; color: var(--navy-deep); }
+  .cap { position: absolute; z-index: 6; left: var(--gutter); bottom: clamp(1.6rem, 8vh, 4.5rem); max-width: min(34rem, calc(100% - 2 * var(--gutter) - 9rem)); color: #fff; opacity: 0; transform: translateY(10px); transition: opacity 260ms var(--sc-ease-out), transform 260ms var(--sc-ease-out); }
+  .cap.on { opacity: 1; transform: none; }
+  .cap h2, .cap h3 { margin: 0; font: 400 clamp(2rem, 3.8vw, 3.4rem)/1.04 var(--sc-font-display); text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+  .cap p { margin: .8rem 0 0; font-size: var(--sc-t-sm); line-height: 1.55; color: #EDEAF2; max-width: 44ch; }
+  .cap--dark { left: auto; right: var(--gutter); text-align: right; }
+
+  /* ---------- Act 3 · The principal ---------- */
+  .people { padding: clamp(6rem, 16vh, 10rem) var(--gutter); background: var(--paper); }
+  .people__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; max-width: 76rem; }
+  .people h2 { margin: 0; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.02; color: var(--navy-deep); }
+  .people h2 b { font-weight: 400; color: var(--rose); }
+  .people__side { margin-top: 1.6rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); line-height: 1.6; }
+  .people__side strong { display: block; font: 400 1.4rem/1.2 var(--sc-font-display); color: var(--ink); }
+  .people blockquote { margin: 0; font: 400 clamp(1.4rem, 2.2vw, 1.95rem)/1.35 var(--sc-font-text); color: var(--ink); text-wrap: pretty; }
+  .people blockquote + blockquote { margin-top: 1.4rem; }
+  .people blockquote strong { font-weight: 600; color: var(--navy); }
+  .creds { margin: 2.4rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .creds li { font-size: var(--sc-t-xs); padding: .5rem .8rem; border-radius: 999px; background: var(--stone); }
+
+  /* ---------- Act 4 · In their words ---------- */
+  .words { padding: clamp(6rem, 15vh, 9rem) var(--gutter); background: var(--stone); }
+  .words__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .prints { position: relative; display: grid; gap: 1.4rem; }
+  .print { background: #fff; padding: .7rem .7rem 1rem; border-radius: 3px; box-shadow: 0 24px 40px -26px rgba(29,36,51,.6); }
+  .print:nth-child(1) { transform: rotate(-2deg); }
+  .print:nth-child(2) { transform: rotate(1.6deg); margin-left: 12%; }
+  .print img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 479; object-fit: cover; }
+  .print figcaption { margin-top: .6rem; font: 600 .68rem/1.3 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .words h2 { margin: 0 0 1.8rem; font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.04; color: var(--navy-deep); }
+  .q { margin: 0; padding: 1.2rem 0; border-top: 1px solid var(--rule); }
+  .q p { margin: 0; font: 400 1.25rem/1.4 var(--sc-font-display); color: var(--ink); }
+  .q footer { margin-top: .5rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ---------- Act 5 · Fees ---------- */
+  .fees { padding: clamp(6rem, 15vh, 9rem) var(--gutter); background: var(--paper); }
+  .fees__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
+  .fees h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; color: var(--navy-deep); }
+  .fees__head p { margin: 0; color: var(--sc-ink-soft); line-height: 1.6; max-width: 46ch; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.6rem); }
+  .col h3 { margin: 0 0 .6rem; font: 600 .7rem/1.3 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--rose); padding-bottom: .6rem; border-bottom: 1.5px solid var(--navy); }
+  .col dl { margin: 0; }
+  .col .ln { display: flex; justify-content: space-between; gap: 1rem; padding: .62rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); }
+  .col dt { color: var(--ink); }
+  .col dd { margin: 0; white-space: nowrap; font: 400 1.08rem/1.2 var(--sc-font-display); color: var(--navy-deep); }
+  .col dd small { font: 500 .7rem/1 var(--sc-font-text); color: var(--sc-ink-soft); margin-right: .2rem; }
+  .plan { margin-top: 2.6rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; }
+  .plan div { padding: 1.3rem 1.4rem; border-radius: .6rem; background: var(--stone); }
+  .plan b { display: block; font: 400 1.9rem/1 var(--sc-font-display); color: var(--navy-deep); }
+  .plan b small { font: 500 .8rem/1 var(--sc-font-text); color: var(--sc-ink-soft); margin-left: .2rem; }
+  .plan span { display: block; margin-top: .25rem; font: 600 .66rem/1.3 var(--sc-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--rose); }
+  .plan p { margin: .7rem 0 0; font-size: var(--sc-t-xs); line-height: 1.55; color: var(--sc-ink-soft); }
+  .fine { margin: 1.4rem 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+
+  /* ---------- Act 6 · Blinds close ---------- */
+  .close [data-sc-stage] { overflow: hidden; background: var(--ink); }
+  .close__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; filter: saturate(.85); }
+  .cslats { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(7, 1fr); }
+  .cs { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gutter); background: linear-gradient(#FBF8F2, #EFE8DB 75%, #E2D8C6); box-shadow: 0 1px 0 rgba(29,36,51,.14); transform-origin: 50% 0; transform: perspective(900px) rotateX(calc(var(--k, 1) * 82deg)); }
+  .cs > * { opacity: calc(1 - var(--k, 1) * 1.6); }
+  .cs--name h2 { margin: 0; font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1; color: var(--navy-deep); }
+  .cs--name img { width: 7rem; mix-blend-mode: multiply; }
+  .cs .l { font: 600 .66rem/1.3 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--rose); width: 9rem; flex: none; }
+  .cs .v { flex: 1; font: 400 clamp(1rem, 1.6vw, 1.35rem)/1.3 var(--sc-font-display); color: var(--ink); }
+  .cs--call { background: linear-gradient(#34488A, var(--navy) 75%, #263766); }
+  .cs--call .l { color: #F6C77A; }
+  .cs--call .v { color: #fff; }
+  .cs--call .btn { background: #fff; color: var(--navy-deep); }
+  .cs--call .btn:hover { background: #F6C77A; }
+  .cs--foot { background: linear-gradient(#EFE8DB, #E2D8C6); }
+  .cs--foot .v { font: 500 var(--sc-t-xs)/1.5 var(--sc-font-text); color: var(--sc-ink-soft); }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    main { padding-bottom: 3.6rem; }
+    .plate { left: 0; right: 0; bottom: 0; border-radius: 0; display: flex; align-items: center; gap: .8rem; padding: .45rem 1rem; }
+    .plate ol { grid-template-columns: repeat(6, 1fr); flex: 1; gap: .4rem; }
+    .plate a { height: 2.3rem; }
+    .plate__now { margin: 0; width: 5.6rem; text-align: left; line-height: 1.3; }
+    .hero__card { left: 1rem; right: 1rem; width: auto; bottom: 4.6rem; padding: 1.3rem 1.3rem 1.4rem; }
+    .brand { margin-bottom: 1rem; }
+    .brand img { width: 11rem; }
+    .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .hero .lead { font-size: .95rem; margin-top: .7rem; }
+    .hero .actions { margin-top: 1.1rem; }
+    .tag { right: 1rem; top: 1rem; padding: .7rem .9rem .8rem; }
+    .tag b { font-size: 1.9rem; }
+    .walk__rooms { left: 1rem; right: 1rem; top: 1rem; }
+    .walk__rooms li { font-size: .58rem; padding: .42rem .55rem; }
+    .cap, .cap--dark { left: 1rem; right: 1rem; max-width: none; text-align: left; bottom: 4.8rem; }
+    .cap h2, .cap h3 { font-size: 1.85rem; }
+    .cap p { font-size: .9rem; }
+    .people__grid, .words__grid, .fees__head { grid-template-columns: 1fr; }
+    .people, .words, .fees { padding: 5rem 1.25rem; }
+    .print:nth-child(2) { margin-left: 6%; }
+    .cols { grid-template-columns: 1fr; gap: 2rem; }
+    .plan { grid-template-columns: 1fr; }
+    .cslats { grid-template-rows: 1.2fr repeat(5, 1fr) 1.4fr; bottom: 3.6rem; }
+    .cs { padding: 0 1rem; flex-wrap: wrap; align-content: center; gap: .15rem .8rem; }
+    .cs .l { width: 100%; font-size: .58rem; }
+    .cs .v { font-size: .98rem; }
+    .cs--name img { width: 4.6rem; }
+    .cs--call { flex-wrap: nowrap; }
+    .cs--call .l { display: none; }
+    .cs--call .btn { padding: .8rem 1rem; }
+    .cs--foot .v { font-size: .66rem; line-height: 1.4; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="plate" aria-label="Rooms">
+  <ol>
+    <li><a href="#hero" data-name="Toller Lane"><span class="lbl">Toller Lane</span></a></li>
+    <li><a href="#walk" data-name="Come in"><span class="lbl">Come in</span></a></li>
+    <li><a href="#people" data-name="Your dentist"><span class="lbl">Your dentist</span></a></li>
+    <li><a href="#words" data-name="Patients"><span class="lbl">What patients say</span></a></li>
+    <li><a href="#fees" data-name="Fees"><span class="lbl">Fees and Denplan</span></a></li>
+    <li><a href="#close" data-name="Find us"><span class="lbl">Find us</span></a></li>
+  </ol>
+  <p class="plate__now" id="now" aria-hidden="true">Toller Lane</p>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · Hero: the blinds open -->
+  <section class="hero" id="hero" data-sc-act="pin" data-sc-span="1.6" data-sc-drift="#F2EDE4">
+    <div data-sc-stage>
+      <div class="hero__photo" data-sc-parallax="-0.06"><img src="photos/exterior.jpg" width="1500" height="906" alt="The front of Heaton Dental Care on Toller Lane: a stone house with a blue door, stained-glass windows and a front garden in flower"></div>
+      <div class="slats" id="slats" aria-hidden="true" style="--n:9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tag" aria-hidden="true" data-sc-parallax="0.14"><b>206</b><span>Toller Lane · Heaton</span></div>
+      <div class="hero__card" data-sc-parallax="0.05">
+        <span class="brand"><img src="photos/logo.png" width="410" height="56" alt="Heaton Dental Care. Family, Cosmetic and Implant Dentistry"></span>
+        <h1 class="sc-display">A family practice on Toller Lane <em>since 1957.</em></h1>
+        <p class="lead">NHS and private dentistry, braces, implants and whitening, in a stone house in Heaton, Bradford. New patients welcome.</p>
+        <div class="actions">
+          <a class="btn" href="tel:01274543150">Call 01274 543150</a>
+          <a class="btn btn--line" href="mailto:info@heatondentalcare.com">Email the practice</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Walk in (peak) -->
+  <section class="walk" id="walk" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#1D2433" aria-label="Come in: a walk from the front door to the treatment rooms">
+    <div data-sc-stage>
+      <div class="room room--ext" id="r0"><img src="photos/exterior.jpg" width="1500" height="906" alt="" id="extImg"></div>
+      <div class="room" id="r1"><img src="photos/waiting.jpg" width="1500" height="906" alt="The waiting room: black leather chairs and a children's table with toys and books"></div>
+      <div class="room" id="r2"><img src="photos/room1.jpg" width="1500" height="906" alt="A bright treatment room with the dental chair by the window"></div>
+      <div class="room" id="r3"><img src="photos/room2.jpg" width="1500" height="906" alt="A second treatment room with a pale blue chair and white cabinets"></div>
+      <ol class="walk__rooms" aria-hidden="true"><li class="on">Front door</li><li>Waiting room</li><li>Treatment room</li><li>Treatment room two</li></ol>
+      <div class="cap on" data-cap="0"><h2>Come in. The blue door's open.</h2><p>Heaton Dental Care has looked after families from this house since 1957, adopting new techniques and technology as it goes.</p></div>
+      <div class="cap" data-cap="1"><h3>Take a seat.</h3><p>Monday to Thursday 8.30am to 5pm, Friday and Saturday by appointment. Registering is a phone call, or a form and they'll call you back.</p></div>
+      <div class="cap cap--dark" data-cap="2"><h3>Prevention first.</h3><p>The practice's philosophy is to help you take an active interest in your own dental health: good hygiene at home, dietary advice and regular visits.</p></div>
+      <div class="cap" data-cap="3"><h3>Then the work, when you need it.</h3><p>Check-ups and hygiene, fillings and root canal, crowns and bridges, dentures, implants, whitening and four kinds of braces, NHS and private.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · The principal -->
+  <section class="people" id="people" data-sc-act="flow" data-sc-drift="#FBF8F2">
+    <div class="people__grid">
+      <div data-sc-in>
+        <p class="kicker">Your dentist</p>
+        <h2 class="sc-display">The dentist other dentists <b>learn from.</b></h2>
+        <p class="people__side"><strong>Dr Waqar Mohammed</strong>Principal dentist since 2011 · BDS Birmingham 2006 · GDC 103081</p>
+      </div>
+      <div>
+        <blockquote data-sc-kinetic="lines" data-sc-cue="0.06">As an education supervisor for the Yorkshire and Humber deanery, Dr Mohammed has <strong>trained six dentists at Heaton Dental Care since 2013.</strong></blockquote>
+        <blockquote data-sc-kinetic="lines" data-sc-cue="0.18">He has trained in dental implants with the Faculty of General Dental Practice, and is a <strong>registered provider of Fastbraces and the Inman Aligner.</strong></blockquote>
+        <blockquote data-sc-kinetic="lines" data-sc-cue="0.3">Alongside him: an associate dentist, a foundation dentist, the practice manager, nurses and receptionists, all <strong>learning together</strong> through regular meetings, study groups and courses.</blockquote>
+        <ul class="creds" data-sc-in data-sc-stagger="70"><li>Implants</li><li>Cosmetic dentistry</li><li>Fastbraces</li><li>Inman Aligner</li><li>Six Month Smiles</li><li>Quick Straight Teeth</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · In their words -->
+  <section class="words" id="words" data-sc-act="flow" data-sc-drift="#F2EDE4">
+    <div class="words__grid">
+      <div class="prints" data-sc-in data-sc-stagger="120">
+        <figure class="print" data-sc-tilt="6"><img src="photos/bridge-before.jpg" width="1000" height="479" alt="Before: a front tooth missing from the upper teeth" loading="lazy"><figcaption>Before the bridge</figcaption></figure>
+        <figure class="print" data-sc-tilt="6"><img src="photos/bridge-after.jpg" width="1000" height="479" alt="After: the gap filled by a bridge matched to the neighbouring teeth" loading="lazy"><figcaption>After, at Heaton Dental Care</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="sc-display" data-sc-in>In their words.</h2>
+        <blockquote class="q" data-sc-in><p>"Was seen very quickly after an incident left me with missing teeth. Bridge fit and matched other teeth perfectly."</p><footer>GJ · bridge</footer></blockquote>
+        <blockquote class="q" data-sc-in><p>"He was very calm and made me feel safe. I would definitely recommend this practice."</p><footer>SZ · cosmetic crowns</footer></blockquote>
+        <blockquote class="q" data-sc-in><p>"Dr Mohammed made sure to put me at ease and to keep me informed through each step."</p><footer>LT · implant</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Fees -->
+  <section class="fees" id="fees" data-sc-act="flow" data-sc-drift="#FBF8F2">
+    <div class="fees__head" data-sc-in>
+      <h2 class="sc-display">What it costs, privately.</h2>
+      <p>Starting prices from the practice's private fee list. Your dentist confirms the cost before any treatment, and NHS treatment is available too.</p>
+    </div>
+    <div class="cols" data-sc-reveal="left" data-sc-reveal-at="0.04 0.4">
+      <div class="col"><h3>Check-ups</h3><dl>
+        <div class="ln"><dt>New patient examination</dt><dd><small>from</small>£49</dd></div>
+        <div class="ln"><dt>Adult examination</dt><dd><small>from</small>£40</dd></div>
+        <div class="ln"><dt>Child examination</dt><dd><small>from</small>£20</dd></div>
+        <div class="ln"><dt>Emergency assessment</dt><dd><small>from</small>£30</dd></div>
+        <div class="ln"><dt>Scale and polish</dt><dd><small>from</small>£25</dd></div>
+      </dl></div>
+      <div class="col"><h3>Treatment</h3><dl>
+        <div class="ln"><dt>White filling</dt><dd><small>from</small>£70</dd></div>
+        <div class="ln"><dt>Root canal treatment</dt><dd><small>from</small>£200</dd></div>
+        <div class="ln"><dt>Crown or bridge unit</dt><dd><small>from</small>£395</dd></div>
+        <div class="ln"><dt>Veneer</dt><dd><small>from</small>£395</dd></div>
+        <div class="ln"><dt>Dental implant</dt><dd><small>from</small>£2,000</dd></div>
+      </dl></div>
+      <div class="col"><h3>Straighter, whiter</h3><dl>
+        <div class="ln"><dt>Clear aligners</dt><dd><small>from</small>£800</dd></div>
+        <div class="ln"><dt>Inman Aligner</dt><dd><small>from</small>£1,200</dd></div>
+        <div class="ln"><dt>Six Month Smiles</dt><dd><small>from</small>£1,500</dd></div>
+        <div class="ln"><dt>Fastbraces, upper and lower</dt><dd><small>from</small>£2,400</dd></div>
+        <div class="ln"><dt>Whitening, home or chairside</dt><dd><small>from</small>£300</dd></div>
+      </dl></div>
+    </div>
+    <div class="plan" data-sc-in data-sc-stagger="90">
+      <div><b>£9.99<small>a month</small></b><span>Denplan Essentials A</span><p>One check-up and one hygiene visit a year, routine x-rays, and 10% off other treatment.</p></div>
+      <div><b>£13.14<small>a month</small></b><span>Denplan Essentials B</span><p>Two check-ups and two hygiene visits a year, routine x-rays, and 10% off other treatment.</p></div>
+      <div><b>£14.23 to £41.77</b><span>Denplan Care A to E</span><p>Routine and major restorative care in one monthly payment, excluding lab fees, cosmetic treatment and implants. Join online with Denplan or call the practice.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 · The blinds close -->
+  <section class="close" id="close" data-sc-act="pin" data-sc-span="1.5" data-sc-drift="#1D2433">
+    <div data-sc-stage>
+      <img class="close__photo" src="photos/exterior.jpg" width="1500" height="906" alt="" loading="lazy">
+      <div class="cslats" id="cslats">
+        <div class="cs cs--name"><h2 class="sc-display">See you on Toller Lane.</h2><img src="photos/logo.png" width="410" height="56" alt=""></div>
+        <div class="cs"><span class="l">Address</span><span class="v">206 Toller Lane, Heaton, Bradford BD9 5BU</span></div>
+        <div class="cs"><span class="l">Mon to Thu</span><span class="v">8.30am to 5pm, closed 1pm to 2pm for lunch</span></div>
+        <div class="cs"><span class="l">Fri and Sat</span><span class="v">By appointment</span></div>
+        <div class="cs cs--call"><span class="l">Book or register</span><span class="v">info@heatondentalcare.com</span><a class="btn" href="tel:01274543150">Call 01274 543150</a></div>
+        <div class="cs"><span class="l">Access</span><span class="v">The old house can't offer full wheelchair access, so call ahead and the team will make arrangements.</span></div>
+        <div class="cs cs--foot"><span class="v">© Heaton Dental Care · Principal dentist Dr Waqar Mohammed, GDC 103081.<br>Concept redesign, not the practice's official website. Details taken from heatondentalcare.com.</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+  function seg(p, a, b) { return ease((p - a) / (b - a)); }
+
+  /* ---- Nav: the switch plate ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.plate a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var now = document.getElementById('now'), cur = -1;
+  function mark() {
+    var mid = innerHeight * 0.5, c = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) c = i; });
+    if (c === cur) return; cur = c;
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+    now.textContent = links[c].getAttribute('data-name');
+  }
+
+  /* ---- Hero: blinds open ---- */
+  var hero = document.getElementById('hero');
+  var slats = Array.prototype.slice.call(document.querySelectorAll('#slats i'));
+  function blinds(t) { /* t: 0 half open, 1 fully open */
+    var k = reduce ? 1 : t;
+    slats.forEach(function (s, i) {
+      var open = clamp(0.42 + k * 0.58 + (k > 0 ? i * 0.012 : 0));
+      s.style.transform = 'scaleY(' + (1 - open).toFixed(3) + ')';
+    });
+  }
+
+  /* ---- Signature: walk in through the blue door ---- */
+  var walk = document.getElementById('walk'), stage = walk.querySelector('[data-sc-stage]');
+  var ext = document.getElementById('extImg');
+  var rooms = [1, 2, 3].map(function (i) { return document.getElementById('r' + i); });
+  var caps = Array.prototype.slice.call(walk.querySelectorAll('.cap'));
+  var chips = Array.prototype.slice.call(walk.querySelectorAll('.walk__rooms li'));
+  var DOOR = { x0: 296, x1: 420, y0: 392, y1: 560, iw: 1500, ih: 906 }; /* the blue door in exterior.jpg */
+  function doorRect(W, H) {
+    var s = Math.max(W / DOOR.iw, H / DOOR.ih), dw = DOOR.iw * s, dh = DOOR.ih * s;
+    var ox = (W - dw) * 0.30, oy = (H - dh) * 0.5;
+    return { l: ox + DOOR.x0 * s, r: ox + DOOR.x1 * s, t: oy + DOOR.y0 * s, b: oy + DOOR.y1 * s };
+  }
+  function clipFrom(rect, W, H, t, rad) {
+    var l = rect.l * (1 - t), r = (W - rect.r) * (1 - t), tp = rect.t * (1 - t), b = (H - rect.b) * (1 - t);
+    return 'inset(' + tp.toFixed(1) + 'px ' + r.toFixed(1) + 'px ' + b.toFixed(1) + 'px ' + l.toFixed(1) + 'px round ' + (rad * (1 - t)).toFixed(1) + 'px)';
+  }
+  function inner(W, H, cx, cy) { /* a doorway in the middle of the room */
+    var w = Math.min(W, H) * 0.16, h = w * 1.9;
+    return { l: W * cx - w / 2, r: W * cx + w / 2, t: H * cy - h / 2, b: H * cy + h / 2 };
+  }
+  var lastStage = -1;
+  function walkFrame(p) {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var a = seg(p, 0.08, 0.34), b = seg(p, 0.44, 0.62), c = seg(p, 0.72, 0.9);
+    var st = p < 0.3 ? 0 : p < 0.58 ? 1 : p < 0.86 ? 2 : 3;
+    if (reduce) {
+      rooms.forEach(function (r, i) { r.style.clipPath = 'none'; r.style.opacity = st > i ? 1 : 0; r.style.transition = 'opacity 300ms'; });
+    } else {
+      var d = doorRect(W, H), cx = (d.l + d.r) / 2, cy = (d.t + d.b) / 2;
+      var k = 1 + a * 1.6; /* step up to the door */
+      ext.style.transformOrigin = cx + 'px ' + cy + 'px';
+      ext.style.transform = 'scale(' + k.toFixed(3) + ')';
+      var sd = { l: cx + (d.l - cx) * k, r: cx + (d.r - cx) * k, t: cy + (d.t - cy) * k, b: cy + (d.b - cy) * k };
+      var a2 = seg(p, 0.16, 0.34);
+      rooms[0].style.clipPath = p < 0.16 ? 'inset(50% 50% 50% 50%)' : clipFrom(sd, W, H, a2, 6);
+      rooms[1].style.clipPath = b <= 0 ? 'inset(50% 50% 50% 50%)' : clipFrom(inner(W, H, 0.62, 0.5), W, H, b, 10);
+      rooms[2].style.clipPath = c <= 0 ? 'inset(50% 50% 50% 50%)' : clipFrom(inner(W, H, 0.4, 0.5), W, H, c, 10);
+      rooms[0].querySelector('img').style.transform = 'scale(' + (1.18 - a2 * 0.18).toFixed(3) + ')';
+      rooms[1].querySelector('img').style.transform = 'scale(' + (1.18 - b * 0.18).toFixed(3) + ')';
+      rooms[2].querySelector('img').style.transform = 'scale(' + (1.18 - c * 0.18).toFixed(3) + ')';
+    }
+    if (st !== lastStage) {
+      lastStage = st;
+      caps.forEach(function (el, i) { el.classList.toggle('on', i === st); });
+      chips.forEach(function (el, i) { el.classList.toggle('on', i === st); });
+    }
+  }
+
+  /* ---- Close: blinds close, each slat a line ---- */
+  var close = document.getElementById('close');
+  var cs = Array.prototype.slice.call(document.querySelectorAll('#cslats .cs'));
+  function closeFrame(p) {
+    cs.forEach(function (el, i) {
+      var k = reduce ? 0 : 1 - seg(p, 0.02 + i * 0.06, 0.24 + i * 0.06);
+      el.style.setProperty('--k', k.toFixed(3));
+    });
+  }
+
+  function frame() {
+    mark();
+    blinds(seg(P(hero), 0.0, 0.6));
+    walkFrame(P(walk));
+    closeFrame(P(close));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
