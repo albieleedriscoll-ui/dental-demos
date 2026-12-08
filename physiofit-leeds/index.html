@@ -1,388 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Physiofit Leeds · Physiotherapy and Pilates at The Orchard, Horsforth</title>
-<meta name="description" content="Physiofit Leeds, The Orchard, Town Street, Horsforth LS18 5BL. Chartered physiotherapists and Pilates instructors since 2000. Initial appointment 45 minutes, £70.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23134B7A'/><path d='M7 20 Q16 6 25 20' stroke='%23F2B33D' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="scrollcraft.css">
-<style>
-  :root {
-    --sc-canvas: #F6F4EE; --sc-surface: #FFFFFF;
-    --sc-ink: #14222E; --sc-ink-soft: #4F5D68;
-    --sc-accent: #134B7A; --sc-accent-ink: #FFFFFF;
-    --sc-font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --sc-font-text: "Instrument Sans", system-ui, sans-serif;
-    --bg: #F6F4EE; --white: #FFFFFF; --ink: #14222E; --soft: #4F5D68;
-    --blue: #134B7A; --blue-2: #2C6FA8; --mat: #2F6BD9; --plum: #7A2A82; --sun: #F2B33D; --oak: #C8A06A; --sky: #DDEBF5;
-    --rule: color-mix(in oklab, var(--ink) 12%, transparent);
-    --gutter: clamp(1.25rem, 5vw, 5.5rem);
-  }
-  html, body { background: var(--bg); color: var(--ink); }
-  body { overflow-x: clip; font-family: var(--sc-font-text); }
-  a { color: inherit; }
-  img { max-width: 100%; height: auto; }
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
-  .sc-display { font-weight: 700; letter-spacing: -0.03em; }
-  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 1.4rem; border-radius: .7rem; background: var(--blue); color: #fff; text-decoration: none; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); box-shadow: 0 14px 24px -16px rgba(19,75,122,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
-  .btn:hover { background: #0E3A5F; }
-  .btn:active { transform: translateY(1px) scale(.98); }
-  .btn--sun { background: var(--sun); color: var(--ink); box-shadow: 0 14px 24px -16px rgba(120,80,0,.8); }
-  .btn--sun:hover { background: #E7A21F; }
-  .btn--line { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
-  .btn--line:hover { background: #fff; }
-  .kicker { font: 600 .74rem/1.3 var(--sc-font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--blue-2); }
-
-  /* ---------- Nav: an exercise band along the bottom ---------- */
-  .band { position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; z-index: 50; display: flex; align-items: center; gap: .25rem; padding: .35rem; border-radius: 999px; background: color-mix(in oklab, var(--white) 88%, transparent); backdrop-filter: blur(10px); box-shadow: 0 16px 30px -18px rgba(20,34,46,.55); }
-  .band a { display: block; padding: .55rem .85rem; border-radius: 999px; text-decoration: none; font: 600 .72rem/1 var(--sc-font-text); color: var(--soft); transition: background-color 220ms, color 220ms, padding 260ms var(--sc-ease-out); }
-  .band a[aria-current="true"] { background: var(--mat); color: #fff; padding-inline: 1.3rem; }
-
-  /* ---------- Act 1 · Hero ---------- */
-  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; align-items: end; padding: clamp(5rem, 12vh, 8rem) var(--gutter) clamp(5.5rem, 13vh, 8rem); color: #fff; }
-  .hero__bg { position: absolute; inset: -8% 0 0; z-index: 0; }
-  .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
-  .hero__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,40,64,.86) 0%, rgba(14,40,64,.62) 42%, rgba(14,40,64,0) 72%); }
-  .hero__copy { position: relative; z-index: 3; max-width: 40rem; }
-  .hero__logo { display: inline-block; background: #fff; padding: .6rem .8rem; border-radius: .6rem; margin-bottom: 1.6rem; }
-  .hero__logo img { display: block; width: 11rem; height: auto; }
-  .hero h1 { margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: .98; text-wrap: balance; }
-  .hero .lead { margin: 1.3rem 0 0; font-size: 1.08rem; line-height: 1.6; color: rgba(255,255,255,.88); max-width: 44ch; }
-  .hero .actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
-  .hero .btn--line { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
-  .hero .btn--line:hover { background: rgba(255,255,255,.12); }
-  .hero__card { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(5.5rem, 13vh, 8rem); width: min(26rem, 32vw); padding: .6rem; background: #fff; border-radius: 1rem; box-shadow: 0 40px 60px -36px rgba(0,0,0,.6); }
-  .hero__card img { display: block; width: 100%; aspect-ratio: 980 / 360; object-fit: cover; border-radius: .6rem; }
-  .hero__card p { margin: .6rem .3rem .2rem; color: var(--ink); font-size: .82rem; line-height: 1.4; }
-  .hero__card b { color: var(--blue); }
-
-  /* ---------- Act 2 · The first 45 minutes (peak) ---------- */
-  .first [data-sc-stage] { display: grid; grid-template-rows: auto 1fr auto; gap: 1.6rem; padding: clamp(4.5rem, 10vh, 6rem) var(--gutter) clamp(4.5rem, 10vh, 6rem); }
-  .first__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
-  .first h2 { margin: .4rem 0 0; font-size: clamp(2rem, 3.8vw, 3.6rem); line-height: 1; max-width: 17ch; }
-  .clock { text-align: right; }
-  .clock b { display: block; font: 700 clamp(3.4rem, 7vw, 6.4rem)/.9 var(--sc-font-display); color: var(--mat); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-  .clock span { font-size: .82rem; color: var(--soft); }
-  .track { position: relative; align-self: center; }
-  .stretch { position: relative; height: 1.4rem; border-radius: 999px; background: color-mix(in oklab, var(--mat) 14%, var(--white)); overflow: hidden; }
-  .stretch i { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, var(--mat), var(--blue-2)); transform-origin: 0 50%; transform: scaleX(var(--g, 0)); }
-  .phases { position: relative; display: grid; grid-template-columns: 1.2fr 1.4fr 1.4fr 1fr; gap: 1rem; margin-top: 1.4rem; }
-  .phase { padding: 1.2rem 1.2rem 1.3rem; border-radius: 1rem; background: #fff; box-shadow: 0 20px 34px -26px rgba(20,34,46,.5); opacity: .35; transform: translateY(10px); transition: opacity 260ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
-  .phase.on { opacity: 1; transform: none; }
-  .phase em { font: 600 .72rem/1 var(--sc-font-text); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); }
-  .phase h3 { margin: .5rem 0 0; font: 700 1.35rem/1.1 var(--sc-font-display); letter-spacing: -.02em; }
-  .phase p { margin: .5rem 0 0; font-size: .88rem; line-height: 1.55; color: var(--soft); }
-  .first__foot { display: flex; flex-wrap: wrap; gap: .6rem 2rem; font-size: .86rem; color: var(--soft); }
-  .first__foot b { color: var(--ink); }
-
-  /* ---------- Act 3 · Who you'll see ---------- */
-  .team { padding: clamp(6rem, 14vh, 9rem) var(--gutter); }
-  .team__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
-  .team h2 { margin: .4rem 0 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 13ch; }
-  .team__head p { margin: 0; color: var(--soft); line-height: 1.6; max-width: 48ch; }
-  .physios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .pt { display: grid; grid-template-columns: 4.2rem 1fr; gap: .9rem; align-items: center; padding: .8rem; border-radius: 1rem; background: #fff; }
-  .pt img { width: 4.2rem; height: 4.2rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
-  .pt b { display: block; font-weight: 600; font-size: .95rem; }
-  .pt span { display: block; font-size: .76rem; line-height: 1.4; color: var(--soft); }
-  .pt--lead { grid-column: span 2; background: var(--blue); color: #fff; }
-  .pt--lead span { color: rgba(255,255,255,.8); }
-  .creds { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .6rem; }
-  .creds span { padding: .55rem .9rem; border-radius: 999px; background: var(--sky); font-size: .82rem; }
-
-  /* ---------- Act 4 · The Orchard (pan) ---------- */
-  .orchard { background: var(--ink); color: #fff; }
-  .orchard [data-sc-stage] { display: grid; grid-template-rows: auto 1fr; gap: 1.6rem; padding: clamp(4.5rem, 10vh, 6rem) 0 clamp(4.5rem, 10vh, 6rem); overflow: hidden; }
-  .orchard__head { padding: 0 var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
-  .orchard h2 { margin: .4rem 0 0; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1; max-width: 16ch; }
-  .orchard__head p { margin: 0; max-width: 46ch; color: rgba(255,255,255,.75); line-height: 1.6; }
-  .rail { display: flex; gap: 1.2rem; padding: 0 var(--gutter); width: max-content; align-items: stretch; }
-  .room { position: relative; margin: 0; width: clamp(18rem, 34vw, 30rem); border-radius: 1rem; overflow: hidden; background: #0d1821; }
-  .room img { display: block; width: 100%; height: clamp(12rem, 34vh, 20rem); object-fit: cover; }
-  .room figcaption { padding: .9rem 1rem 1.1rem; }
-  .room b { display: block; font: 700 1.1rem/1.2 var(--sc-font-display); }
-  .room span { display: block; margin-top: .3rem; font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.72); }
-
-  /* ---------- Act 5 · Fees ---------- */
-  .fees { padding: clamp(6rem, 14vh, 9rem) var(--gutter); }
-  .fees__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 6rem); }
-  .fees h2 { margin: .4rem 0 .8rem; font-size: var(--sc-t-3xl); line-height: 1; }
-  .fees .sub { margin: 0 0 2rem; color: var(--soft); line-height: 1.6; max-width: 52ch; }
-  .tbl { width: 100%; border-collapse: collapse; font-size: var(--sc-t-sm); background: #fff; border-radius: 1rem; overflow: hidden; }
-  .tbl th, .tbl td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .tbl thead th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); background: var(--sky); }
-  .tbl td:not(:first-child), .tbl th:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .tbl td small { display: block; color: var(--soft); font-size: .76rem; }
-  .ins { padding: 1.6rem; border-radius: 1rem; background: var(--blue); color: #fff; }
-  .ins h3 { margin: 0 0 .8rem; font: 700 1.5rem/1.1 var(--sc-font-display); }
-  .ins p { margin: 0 0 1rem; font-size: .9rem; line-height: 1.55; color: rgba(255,255,255,.85); }
-  .chipset { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
-  .chipset span { padding: .45rem .75rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .8rem; }
-  .chipset.gold span { background: var(--sun); color: var(--ink); font-weight: 600; }
-  .fine { margin: 1rem 0 0; font-size: .78rem; color: var(--soft); line-height: 1.5; }
-  .services { margin-top: 1.2rem; padding: 1.4rem 1.6rem; border-radius: 1rem; background: #fff; }
-  .services h3 { margin: 0 0 .7rem; font: 700 1.2rem/1.1 var(--sc-font-display); }
-  .services p { margin: 0; font-size: .88rem; line-height: 1.7; color: var(--soft); }
-
-  /* ---------- Act 6 · Cool-down ---------- */
-  .cool [data-sc-stage] { display: grid; place-items: center; padding: 4.4rem var(--gutter) 6rem; }
-  .card { position: relative; width: min(50rem, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #fff; border-radius: 1.4rem; overflow: hidden; box-shadow: 0 50px 80px -50px rgba(20,34,46,.6); }
-  .card__img { position: relative; }
-  .card__img img { width: 100%; height: 100%; object-fit: cover; }
-  .card__body { padding: clamp(1.6rem, 3vw, 2.6rem); }
-  .card h2 { margin: .4rem 0 0; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1; }
-  .loop { display: block; margin: 1.2rem 0 0; height: 10px; border-radius: 999px; background: var(--mat); transform-origin: 0 50%; transform: scaleX(var(--k, 1)); }
-  .card dl { margin: 1.3rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.1rem; font-size: var(--sc-t-sm); line-height: 1.45; }
-  .card dt { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-2); font-weight: 600; padding-top: .15rem; }
-  .card dd { margin: 0; }
-  .card .actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
-  .foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; font-size: .72rem; color: var(--soft); }
-
-  @media (max-width: 900px) {
-    .band { left: .6rem; right: .6rem; translate: none; bottom: .6rem; justify-content: space-between; overflow: hidden; }
-    .band a { padding: .5rem .45rem; font-size: .62rem; }
-    .band a[aria-current="true"] { padding-inline: .7rem; }
-    .hero { min-height: 100svh; padding: 4rem 1.25rem 9.5rem; align-items: start; }
-    .hero__shade { background: linear-gradient(180deg, rgba(14,40,64,.9) 0%, rgba(14,40,64,.72) 55%, rgba(14,40,64,.3) 100%); }
-    .hero__logo img { width: 9rem; }
-    .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
-    .hero .lead { font-size: .98rem; }
-    .hero__card { left: 1.25rem; right: 1.25rem; width: auto; bottom: 4.4rem; display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: .6rem; }
-    .hero__card p { margin: 0; font-size: .76rem; }
-    .first [data-sc-stage] { padding: 3.2rem 1.1rem 4.8rem; gap: .9rem; grid-template-rows: auto auto 1fr; }
-    .first__top { grid-template-columns: 1fr auto; gap: .8rem; }
-    .first h2 { font-size: 1.55rem; }
-    .clock b { font-size: 2.8rem; }
-    .clock span { font-size: .7rem; }
-    .phases { grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .9rem; }
-    .phase { padding: .75rem .8rem .8rem; }
-    .phase h3 { font-size: 1rem; margin-top: .3rem; }
-    .phase p { font-size: .74rem; line-height: 1.4; margin-top: .3rem; }
-    .first__foot { font-size: .74rem; gap: .3rem 1rem; }
-    .team, .fees { padding: 4.6rem 1.25rem 6rem; }
-    .team__head, .fees__grid { grid-template-columns: 1fr; }
-    .physios { grid-template-columns: 1fr; }
-    .pt--lead { grid-column: auto; }
-    .room { width: 78vw; }
-    .orchard [data-sc-stage] { padding: 3.4rem 0 5rem; }
-    .orchard__head p { font-size: .86rem; }
-    .tbl th, .tbl td { padding: .6rem .6rem; }
-    .cool [data-sc-stage] { padding: 3rem 1rem 7.6rem; }
-    .card { grid-template-columns: 1fr; }
-    .card__img { height: 8rem; }
-    .card dl { grid-template-columns: 1fr; gap: .05rem; }
-    .card dd { margin-bottom: .45rem; }
-    .foot { left: 1rem; right: 1rem; bottom: 4rem; font-size: .62rem; }
-  }
-</style>
+<meta name="description" content="Concept redesign for Physiofit Leeds, physiotherapy and Pilates at The Orchard, Town Street, Horsforth, Leeds LS18 5BL.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>:root{--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--cream:#F7F7F3;--sand:#E7ECE6;--ink:#1F2A2E;--accent:#2F5D50;--on-accent:#EEF5F1;--btn:#1E3A4C;--line:rgba(31,42,46,.14)}
+.serif{font-weight:300}.logo{font-style:normal;font-weight:400}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<span data-sc-progress></span>
-
-<nav class="band" aria-label="Sections">
-  <a href="#hero">Welcome</a>
-  <a href="#first">First visit</a>
-  <a href="#team">Team</a>
-  <a href="#orchard">The Orchard</a>
-  <a href="#fees">Fees</a>
-  <a href="#cool">Book</a>
-</nav>
+<div class="bar"><span>Physiotherapy and Pilates in Horsforth since 2000 · Two visitor car parks on Town Street</span><span class="r">Registered provider for Bupa, AXA and WPA</span></div>
+<header class="hd">
+  <nav class="l" aria-label="Main"><button class="burger" data-open aria-label="Open menu"><span></span><span></span><span></span></button><span class="sep"></span><a href="#fees">Fees</a><a href="#about">About</a><a href="#team">Team</a></nav>
+  <a class="logo" href="#top">Physiofit<small>Leeds</small></a>
+  <div class="r"><a class="pill glass" href="mailto:info@physiofitleeds.co.uk">Enquire</a><a class="pill glass" href="tel:01132581020">Call 0113 258 1020</a></div>
+</header>
+<div class="drawer" role="dialog" aria-label="Menu">
+  <button class="close" aria-label="Close menu">×</button>
+  <div class="cols">
+    <div><p class="eyebrow">Physiotherapy</p><ul><li><a href="#fees">Musculoskeletal physiotherapy</a></li><li><a href="#fees">Sports physiotherapy and massage</a></li><li><a href="#fees">Dizziness and balance (vestibular)</a></li><li><a href="#fees">Neurological physiotherapy</a></li><li><a href="#fees">Specialist shoulder</a></li><li><a href="#fees">Biomechanical assessments</a></li></ul></div>
+    <div><p class="eyebrow">Specialist care</p><ul><li><a href="#fees">Women's health and New Mum MOT</a></li><li><a href="#fees">Pelvic floor and continence</a></li><li><a href="#fees">Children's physiotherapy</a></li><li><a href="#fees">Respiratory</a></li><li><a href="#fees">Acupuncture</a></li><li><a href="#fees">Home visits</a></li></ul></div>
+    <div><p class="eyebrow">Pilates</p><ul><li><a href="#orchard">Mat classes</a></li><li><a href="#orchard">Reformer classes</a></li><li><a href="#orchard">1:1 sessions</a></li></ul></div>
+    <div><p class="eyebrow">Physiofit</p><ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#first">Your first appointment</a></li><li><a href="#insurance">Health insurance</a></li><li><a href="#visit">Find us</a></li></ul></div>
+  </div>
+</div>
 
 <main id="main">
+<section class="hero" id="top" aria-label="Welcome">
+  <div class="bg" style="background-image:url(photos/hero.jpg)" role="img" aria-label="A bright physiotherapy and Pilates studio"></div>
+  <div class="in">
+    <p class="eyebrow">Chartered physiotherapy and Pilates in Horsforth, Leeds</p>
+    <h1 class="serif">Physiofit Leeds</h1>
+    <p class="sub">At The Orchard since 2000</p>
+    <p class="meta">The Orchard, Town Street, Horsforth LS18 5BL</p>
+    <div class="cta"><a class="pill accent" href="tel:01132581020">Book an appointment</a></div>
+  </div>
+</section>
 
-  <!-- 1 · Hero -->
-  <section class="hero" id="hero" data-sc-act="flow">
-    <div class="hero__bg" data-sc-parallax="-0.1"><img src="photos/exterior.jpg" width="980" height="360" alt="The Orchard in Horsforth: a stone building with large glass doors, home to Physiofit"></div>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__copy" data-sc-parallax="0.04">
-      <span class="hero__logo"><img src="photos/logo.png" width="250" height="77" alt="Physiofit Physiotherapy and Pilates"></span>
-      <h1 class="sc-display">Physiotherapy and Pilates at The Orchard, Horsforth.</h1>
-      <p class="lead">Chartered physiotherapists and Pilates instructors working side by side, with four treatment rooms, a rehab gym and three studios. Founded by Jenny Heron in 2000.</p>
-      <div class="actions">
-        <a class="btn btn--sun" href="tel:01132581020">Call 0113 258 1020</a>
-        <a class="btn btn--line" href="#first">What happens first</a>
+<section id="about">
+  <div class="wrap split">
+    <div class="ph rv"><img src="photos/studio.jpg" alt="A Pilates mat class in one of the Physiofit studios"></div>
+    <div class="rv">
+      <p class="eyebrow">Why patients choose Physiofit:</p>
+      <h2 class="serif">Physios and Pilates, under one roof</h2>
+      <div class="acc">
+        <details open><summary>Chartered and registered</summary><p>All Physiofit physiotherapists are members of the Chartered Society of Physiotherapy and registered with the Health and Care Professions Council.</p></details>
+        <details><summary>Our premises at The Orchard</summary><p>Four treatment rooms, a rehab gym, three Pilates studios and four reformers, all on the ground floor with full disabled access and two car parks for visitors on Town Street.</p></details>
+        <details><summary>Since 2000</summary><p>Jenny Heron founded Physiofit in 2000, starting in a rented room in a gym, before moving to The Orchard in Horsforth.</p></details>
       </div>
+      <div class="btns"><a class="pill accent" href="#first">Your first appointment</a></div>
     </div>
-    <figure class="hero__card" data-sc-parallax="0.16" style="margin:0">
-      <img src="photos/knee.jpg" width="980" height="360" alt="A physiotherapist's hands assessing a patient's knee">
-      <p><b>Initial appointment £70.</b> 45 minutes: talking, assessment and your first treatment.</p>
-    </figure>
-  </section>
+  </div>
+</section>
 
-  <!-- 2 · The first 45 minutes (peak) -->
-  <section class="first" id="first" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#F6F4EE">
-    <div data-sc-stage>
-      <div class="first__top">
-        <div>
-          <p class="kicker" style="margin:0">Your first appointment</p>
-          <h2 class="sc-display">What happens in the first 45 minutes.</h2>
-        </div>
-        <p class="clock" aria-live="polite"><b id="min">0</b><span>minutes in</span></p>
-      </div>
-      <div class="track">
-        <div class="stretch" id="stretch" aria-hidden="true"><i></i></div>
-        <div class="phases" id="phases">
-          <div class="phase"><em>Before you come</em><h3>Bring shorts or a vest top</h3><p>Physiotherapy involves watching posture and movement. Shorts help for back and leg problems; a vest top for shoulders and necks.</p></div>
-          <div class="phase"><em>To begin</em><h3>A discussion of the problem</h3><p>Your physiotherapist starts by listening: what's happening, and how it affects you.</p></div>
-          <div class="phase"><em>Then</em><h3>An assessment</h3><p>A hands-on assessment of how you move, to work out what's going on.</p></div>
-          <div class="phase"><em>To finish</em><h3>Initial treatment</h3><p>Your first treatment starts in the same session. Follow-ups, up to 30 minutes, aim to treat the problem and give you a rehab programme and advice on prevention.</p></div>
-        </div>
-      </div>
-      <div class="first__foot"><span><b>£70</b> initial MSK appointment, 45 min</span><span><b>£48</b> follow-up, up to 30 min</span><span>Cash, cheque or debit card</span></div>
-    </div>
-  </section>
+<section class="wrap collage" aria-label="Treatment and rehab">
+  <figure class="f1 rv"><img src="photos/room.jpg" alt="A treatment room at Physiofit"></figure>
+  <figure class="f2 rv"><img src="photos/exterior2.jpg" alt="The Orchard building on Town Street"></figure>
+  <figure class="f3 rv"><img src="photos/reformer.jpg" alt="The reformer studio" style="object-position:30% center"></figure>
+  <figure class="f4 rv"><img src="photos/knee.jpg" alt="A physiotherapist assessing a knee" style="object-position:30% center"></figure>
+  <div class="c rv">
+    <div class="star">✦</div>
+    <h2 class="serif">Move with confidence</h2>
+    <p>From a sore back or a sports injury to dizziness, pelvic health or rehab after a neurological condition, Physiofit's physiotherapists each bring a speciality, with Pilates classes running alongside.</p>
+    <div class="btns" style="margin-top:24px"><a class="pill accent" href="#fees">What we treat</a></div>
+  </div>
+</section>
 
-  <!-- 3 · Who you'll see -->
-  <section class="team" id="team" data-sc-act="flow">
-    <div class="team__head" data-sc-in>
-      <div><p class="kicker" style="margin:0">Who you'll see</p><h2 class="sc-display">Chartered physios, each with a speciality.</h2></div>
-      <p>All Physiofit physiotherapists are members of the Chartered Society of Physiotherapy and registered with the Health and Care Professions Council. Alongside them, seventeen Pilates instructors run the class timetable.</p>
-    </div>
-    <div class="physios" data-sc-in data-sc-stagger="45">
-      <div class="pt pt--lead"><img src="photos/p-jennyh.jpg" width="150" height="113" alt="Jenny Heron"><div><b>Jenny Heron</b><span>Director, senior physiotherapist and Pilates instructor. BSc (Hons) MCSP PGCert PGCE</span></div></div>
-      <div class="pt pt--lead"><img src="photos/p-suziec.jpg" width="150" height="113" alt="Suzie Kirkpatrick"><div><b>Suzie Kirkpatrick</b><span>Senior physiotherapist, specialist in vestibular rehabilitation (dizziness and balance)</span></div></div>
-      <div class="pt"><img src="photos/p-ghazalehv.jpg" width="150" height="113" alt="Dr Ghazaleh Vahedi" loading="lazy"><div><b>Dr Ghazaleh Vahedi</b><span>Senior MSK physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-stellas.jpg" width="150" height="113" alt="Stella Wagner" loading="lazy"><div><b>Stella Wagner</b><span>Physio and Pilates instructor</span></div></div>
-      <div class="pt"><img src="photos/p-caitlina.jpg" width="150" height="113" alt="Caitlin Acton-Lutkevitch" loading="lazy"><div><b>Caitlin Acton-Lutkevitch</b><span>Physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-jessh.jpg" width="150" height="113" alt="Jess Holdsworth" loading="lazy"><div><b>Jess Holdsworth</b><span>Physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-louises.jpg" width="150" height="113" alt="Louise Samuels" loading="lazy"><div><b>Louise Samuels</b><span>Physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-danw.jpg" width="150" height="113" alt="Dan Whyatt" loading="lazy"><div><b>Dan Whyatt</b><span>Physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-fleurr.jpg" width="150" height="113" alt="Fleur Robinson" loading="lazy"><div><b>Fleur Robinson</b><span>Physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-jacquim.jpg" width="150" height="113" alt="Jacqui Millington" loading="lazy"><div><b>Jacqui Millington</b><span>Pelvic floor and continence specialist</span></div></div>
-      <div class="pt"><img src="photos/p-hannahm.jpg" width="150" height="113" alt="Hannah Michael" loading="lazy"><div><b>Hannah Michael</b><span>Children's physiotherapist</span></div></div>
-      <div class="pt"><img src="photos/p-jessn.jpg" width="150" height="113" alt="Jess Noble" loading="lazy"><div><b>Jess Noble</b><span>Neurological physiotherapist</span></div></div>
-    </div>
-    <div class="creds" data-sc-in><span>CSP members</span><span>HCPC registered</span><span>Shoulder and elbow: Yorkshire Shoulder Physiotherapy</span><span>Disabled access throughout</span></div>
-  </section>
+<div class="wrap welcome rv" id="first">
+  <p class="eyebrow">Your first appointment</p>
+  <p>Your first appointment lasts 45 minutes: a discussion of the problem, a hands-on assessment and your first treatment. Follow-ups, up to 30 minutes, aim to treat the problem and give you a rehab programme and advice on prevention. Please bring shorts or a vest top.</p>
+</div>
 
-  <!-- 4 · The Orchard -->
-  <section class="orchard" id="orchard" data-sc-act="pan" data-sc-span="2.2" data-sc-drift="#14222E">
-    <div data-sc-stage>
-      <div class="orchard__head">
-        <div><p class="kicker" style="margin:0;color:var(--sun)">Inside The Orchard</p><h2 class="sc-display">Everything on the ground floor.</h2></div>
-        <p>Full ground-level disabled access throughout, with two car parks for visitors on Town Street.</p>
+<section id="team">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Our team</p>
+      <h3 class="serif">Chartered physios, each with a speciality</h3>
+      <p>Led by founder and director Jenny Heron, alongside seventeen Pilates instructors who run the class timetable.</p>
+      <div class="faces">
+        <figure><img src="photos/p-jennyh.jpg" alt=""><figcaption>Jenny Heron<br>Director</figcaption></figure>
+        <figure><img src="photos/p-suziec.jpg" alt=""><figcaption>Suzie Kirkpatrick<br>Vestibular</figcaption></figure>
+        <figure><img src="photos/p-ghazalehv.jpg" alt=""><figcaption>Dr Ghazaleh Vahedi<br>Senior MSK</figcaption></figure>
+        <figure><img src="photos/p-stellas.jpg" alt=""><figcaption>Stella Wagner<br>Physio and Pilates</figcaption></figure>
+        <figure><img src="photos/p-jacquim.jpg" alt=""><figcaption>Jacqui Millington<br>Pelvic floor</figcaption></figure>
+        <figure><img src="photos/p-hannahm.jpg" alt=""><figcaption>Hannah Michael<br>Children's physio</figcaption></figure>
+        <figure><img src="photos/p-jessn.jpg" alt=""><figcaption>Jess Noble<br>Neurological</figcaption></figure>
+        <figure><img src="photos/p-louises.jpg" alt=""><figcaption>Louise Samuels<br>Physiotherapist</figcaption></figure>
       </div>
-      <div class="rail" data-sc-pan="0">
-        <figure class="room"><img src="photos/waiting.jpg" width="1000" height="318" alt="The physiotherapy waiting area with chairs and a reception counter" loading="lazy"><figcaption><b>Physio reception</b><span>Where you check in for your appointment.</span></figcaption></figure>
-        <figure class="room"><img src="photos/room.jpg" width="500" height="172" alt="A treatment room with a couch and desk" loading="lazy"><figcaption><b>Four treatment rooms</b><span>All on the ground floor.</span></figcaption></figure>
-        <figure class="room"><img src="photos/reformer.jpg" width="980" height="360" alt="A row of Pilates reformers in a bright studio" loading="lazy"><figcaption><b>The reformer studio</b><span>Small group reformer classes of up to four.</span></figcaption></figure>
-        <figure class="room"><img src="photos/studio.jpg" width="500" height="375" alt="A large Pilates studio with blue mats on a wooden floor" loading="lazy"><figcaption><b>Three Pilates studios</b><span>Mat classes from small groups of six to larger classes of twelve.</span></figcaption></figure>
-        <figure class="room"><img src="photos/orchard.jpg" width="1000" height="340" alt="The Pilates waiting area with The Orchard sign" loading="lazy"><figcaption><b>The Orchard</b><span>Town Street, Horsforth LS18 5BL.</span></figcaption></figure>
-      </div>
+      <p style="font-size:14px;margin-top:14px">Also: Caitlin Acton-Lutkevitch, Jess Holdsworth, Dan Whyatt and Fleur Robinson, physiotherapists.</p>
     </div>
-  </section>
+    <div class="ph rv"><img src="photos/waiting.jpg" alt="Physio reception at The Orchard" style="object-position:20% center"></div>
+  </div>
+</section>
 
-  <!-- 5 · Fees -->
-  <section class="fees" id="fees" data-sc-act="flow">
-    <div class="fees__grid">
-      <div>
-        <p class="kicker" style="margin:0" data-sc-in>Fees</p>
-        <h2 class="sc-display" data-sc-in>Clear prices, before you book.</h2>
-        <p class="sub" data-sc-in>Appointments with less than 24 hours' notice of cancellation may be charged.</p>
-        <table class="tbl" data-sc-in>
-          <thead><tr><th>Appointment</th><th>Initial</th><th>Follow-up</th></tr></thead>
-          <tbody>
-            <tr><td>Musculoskeletal physiotherapy<small>45 min, then up to 30 min</small></td><td>£70</td><td>£48</td></tr>
-            <tr><td>New Mum MOT, pelvic girdle pain, diastasis recti, pain management<small>45 min, then up to 30 min</small></td><td>£85</td><td>£58</td></tr>
-            <tr><td>New Mum MOT with internal, pelvic floor<small>45 min</small></td><td>£90</td><td></td></tr>
-            <tr><td>Vestibular rehabilitation<small>45 min, then up to 30 min</small></td><td>£95</td><td>£60</td></tr>
-            <tr><td>Neurological physiotherapy<small>1 hour, then up to 45 or 30 min</small></td><td>£90</td><td>£72 / £53</td></tr>
-            <tr><td>Sports massage<small>45 min with assessment, then 30 min</small></td><td>£70</td><td>£48</td></tr>
-            <tr><td>Biomechanical assessment<small>80 to 90 min</small></td><td>£180</td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div data-sc-in data-sc-stagger="100">
-        <div class="ins">
-          <h3>Paying with health insurance</h3>
-          <p>Physiofit is registered as a provider for:</p>
-          <div class="chipset gold"><span>Bupa</span><span>AXA</span><span>WPA</span></div>
-          <p>It's also registered with these insurers and schemes, which reimburse some of the cost: you pay at each session and send them the receipt.</p>
-          <div class="chipset"><span>Aviva</span><span>Cigna</span><span>Vitality</span><span>Simply Health</span><span>Westfield Health</span></div>
-          <p style="margin:0">Contact your insurer before your first appointment to make a claim.</p>
-        </div>
-        <div class="services">
-          <h3>Also at Physiofit</h3>
-          <p>Sports physiotherapy · dizziness and balance clinic · respiratory · women's health · pelvic floor · acupuncture · neurological · children's physiotherapy · specialist shoulder · home visits · biomechanical assessments · Pilates classes and 1:1 sessions</p>
-        </div>
-      </div>
+<section id="fees" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="ph rv"><img src="photos/hero.jpg" alt="A physiotherapy studio" style="object-position:70% center"></div>
+    <div class="rv">
+      <p class="eyebrow">Fees</p>
+      <h3 class="serif">Clear prices, before you book</h3>
+      <table class="fees">
+        <thead><tr><th>Appointment</th><th>Initial</th><th>Follow-up</th></tr></thead>
+        <tbody>
+          <tr><td>Musculoskeletal physiotherapy<small>45 min, then up to 30 min</small></td><td>£70</td><td>£48</td></tr>
+          <tr><td>New Mum MOT, pelvic girdle pain, diastasis recti, pain management<small>45 min, then up to 30 min</small></td><td>£85</td><td>£58</td></tr>
+          <tr><td>New Mum MOT with internal, pelvic floor<small>45 min</small></td><td>£90</td><td></td></tr>
+          <tr><td>Vestibular rehabilitation<small>45 min, then up to 30 min</small></td><td>£95</td><td>£60</td></tr>
+          <tr><td>Neurological physiotherapy<small>1 hour, then up to 45 or 30 min</small></td><td>£90</td><td>£72 / £53</td></tr>
+          <tr><td>Sports massage<small>45 min with assessment, then 30 min</small></td><td>£70</td><td>£48</td></tr>
+          <tr><td>Biomechanical assessment<small>80 to 90 min</small></td><td>£180</td><td></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:14px;margin-top:14px">Pay by cash, cheque or debit card. Appointments cancelled with less than 24 hours' notice may be charged.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 6 · Cool-down -->
-  <section class="cool" id="cool" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#E6EEF4">
-    <div data-sc-stage>
-      <div class="card">
-        <div class="card__img"><img src="photos/exterior2.jpg" width="500" height="375" alt="The Orchard building from the car park" loading="lazy"></div>
-        <div class="card__body">
-          <p class="kicker" style="margin:0">Book an appointment</p>
-          <h2 class="sc-display">Call, email or drop in at reception.</h2>
-          <span class="loop" id="loop" aria-hidden="true"></span>
-          <dl>
-            <dt>Where</dt><dd>The Orchard, Town Street, Horsforth, Leeds LS18 5BL</dd>
-            <dt>Reception</dt><dd>Mon and Tue 8:30am to 8:30pm, Wed and Thu 9am to 8:30pm, Fri 8:30am to 2:30pm, Sat 8:45am to 12:45pm</dd>
-            <dt>Email</dt><dd><a href="mailto:info@physiofitleeds.co.uk">info@physiofitleeds.co.uk</a></dd>
-          </dl>
-          <div class="actions">
-            <a class="btn btn--sun" href="tel:01132581020">Call 0113 258 1020</a>
-            <a class="btn btn--line" href="mailto:info@physiofitleeds.co.uk">Email us</a>
-          </div>
-        </div>
-      </div>
-      <footer class="foot">
-        <span>© Physiofit Leeds Ltd</span>
-        <span>Concept redesign, not the practice's official website. Details taken from physiofitleeds.co.uk.</span>
-      </footer>
+<section id="insurance" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Health insurance</p>
+      <h3 class="serif">Peace of mind if you're insured</h3>
+      <p>Physiofit is registered as a provider for Bupa, AXA and WPA. It's also registered with Aviva, Cigna, Vitality, Simply Health and Westfield Health, which reimburse some of the cost: you pay at each session and send them the receipt.</p>
+      <p>Contact your insurer before your first appointment to make a claim.</p>
+      <div class="btns"><a class="pill accent" href="tel:01132581020">Call to book</a></div>
     </div>
-  </section>
+    <div class="ph rv"><img src="photos/exterior.jpg" alt="The Orchard, home of Physiofit, on Town Street" style="object-position:35% center"></div>
+  </div>
+</section>
 
+<section class="wrap cards" id="orchard" aria-label="More from Physiofit">
+  <a class="card rv" href="#about"><img src="photos/orchard.jpg" alt="" style="object-position:20% center"><p class="eyebrow">The Orchard</p><h3 class="serif">Everything on the ground floor</h3><p>Four rooms, a rehab gym, three studios</p><span class="pill glass">Our clinic</span></a>
+  <a class="card rv" href="#team"><img src="photos/reformer.jpg" alt="" style="object-position:40% center"><p class="eyebrow">Pilates</p><h3 class="serif">Mat and reformer classes</h3><p>Reformer groups of up to four</p><span class="pill glass">Classes</span></a>
+  <a class="card rv" href="tel:01132581020"><img src="photos/hero.jpg" alt="" style="object-position:40% center"><p class="eyebrow">Book an appointment</p><h3 class="serif">Ready to get moving?</h3><p>Call, email or drop in at reception</p><span class="pill glass">Get in touch</span></a>
+</section>
 </main>
 
-<script src="scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
-<script>
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-
-  var links = [].slice.call(document.querySelectorAll('.band a'));
-  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var cur = -1;
-  function mark() {
-    var mid = innerHeight * 0.5, c = 0;
-    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) c = i; });
-    if (c === cur) return; cur = c;
-    links.forEach(function (a, i) { a.setAttribute('aria-current', i === c ? 'true' : 'false'); });
-  }
-
-  /* signature: the first 45 minutes, stretched out */
-  var first = document.getElementById('first'), stretch = document.getElementById('stretch'), minEl = document.getElementById('min');
-  var phases = [].slice.call(document.querySelectorAll('.phase')), shown = -1;
-  var AT = [0, 0.04, 0.38, 0.7];
-  function firstFrame(p) {
-    var g = reduce ? 1 : clamp((p - 0.06) / 0.8);
-    stretch.style.setProperty('--g', g.toFixed(3));
-    var m = Math.round(g * 45);
-    if (m !== shown) { shown = m; minEl.textContent = m; }
-    phases.forEach(function (el, i) { el.classList.toggle('on', reduce || (i === 0 ? p > 0.02 : g >= AT[i])); });
-  }
-
-  /* close: the band relaxes */
-  var cool = document.getElementById('cool'), loop = document.getElementById('loop');
-  function coolFrame(p) { loop.style.setProperty('--k', reduce ? 0.18 : (1 - 0.82 * clamp((p + 0.05) / 0.5)).toFixed(3)); }
-
-  function frame() { mark(); firstFrame(P(first)); coolFrame(P(cool)); requestAnimationFrame(frame); }
-  requestAnimationFrame(frame);
-})();
-</script>
+<div id="visit">
+<iframe class="map" title="Map showing The Orchard, Town Street, Horsforth LS18 5BL" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20Orchard%2C%20Town%20Street%2C%20Horsforth%2C%20LS18%205BL&z=15&output=embed"></iframe>
+<footer>
+  <div class="wrap cols">
+    <div><a class="logo" href="#top" style="color:var(--ink)">Physiofit<small style="text-align:left">Leeds</small></a><p style="margin-top:18px;font-size:13.5px">Reception: Mon and Tue 8:30am to 8:30pm · Wed and Thu 9am to 8:30pm · Fri 8:30am to 2:30pm · Sat 8:45am to 12:45pm</p></div>
+    <ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#first">First appointment</a></li><li><a href="#fees">Fees</a></li><li><a href="#insurance">Insurance</a></li><li><a href="#orchard">Pilates</a></li></ul>
+    <div>T: <a href="tel:01132581020">0113 258 1020</a><br>E: <a href="mailto:info@physiofitleeds.co.uk">info@physiofitleeds.co.uk</a><br>The Orchard, Town Street, Horsforth, Leeds LS18 5BL</div>
+  </div>
+  <div class="wrap"><p class="legal">Physiotherapists are CSP members and HCPC registered. © Physiofit Leeds Ltd.<br>Concept redesign, not the practice's official website. Details taken from physiofitleeds.co.uk. Hero studio image is illustrative.</p></div>
+</footer>
+</div>
+<script src="site.js"></script>
 </body>
 </html>

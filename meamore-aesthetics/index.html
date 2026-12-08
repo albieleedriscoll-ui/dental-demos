@@ -1,380 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Meamore Aesthetics · Nurse-led aesthetics clinic, Leeds</title>
-<meta name="description" content="Meamore Aesthetics, a nurse-led aesthetics clinic at Alex House, South Parade, Leeds LS27 8AJ. Consultation-led treatments for adults over 18.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23F3EDE7'/><text x='16' y='21' font-size='13' text-anchor='middle' font-family='serif' fill='%237D5B55'>MA</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="scrollcraft.css">
-<style>
-  :root {
-    --sc-canvas: #F3EDE7; --sc-surface: #FBF8F5;
-    --sc-ink: #2B2422; --sc-ink-soft: #6A5E59;
-    --sc-accent: #7D5B55; --sc-accent-ink: #FBF8F5;
-    --sc-font-display: "Bodoni Moda", Georgia, serif;
-    --sc-font-text: "Jost", system-ui, sans-serif;
-    --plaster: #F3EDE7; --plaster-2: #E9DFD6; --paper: #FBF8F5; --ink: #2B2422; --soft: #6A5E59;
-    --rose: #7D5B55; --rose-2: #B68F86; --blush: #EAD7D0; --taupe: #A89A90;
-    --rule: color-mix(in oklab, var(--ink) 12%, transparent);
-    --gutter: clamp(1.25rem, 6vw, 6.5rem);
-  }
-  html, body { background: var(--plaster); color: var(--ink); }
-  body { overflow-x: clip; font-family: var(--sc-font-text); font-weight: 400; }
-  a { color: inherit; }
-  img { max-width: 100%; height: auto; }
-  .skip { position: absolute; left: -9999px; }
-  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; }
-  a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 3px; }
-  .sc-display { font-weight: 400; letter-spacing: -0.01em; }
-  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 1.5rem; border-radius: 999px; background: var(--rose); color: var(--paper); text-decoration: none; font: 500 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: .02em; transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
-  .btn:hover { background: #654742; }
-  .btn:active { transform: translateY(1px) scale(.98); }
-  .btn--line { background: transparent; color: var(--rose); box-shadow: inset 0 0 0 1px var(--rose); }
-  .btn--line:hover { background: var(--paper); }
-  .small { font: 500 .7rem/1.3 var(--sc-font-text); letter-spacing: .2em; text-transform: uppercase; color: var(--rose); }
-
-  /* ---------- Nav: a hairline with one bead ---------- */
-  .bead { position: fixed; left: clamp(.9rem, 2vw, 1.6rem); top: 50%; translate: 0 -50%; z-index: 50; height: 15rem; width: 1px; background: color-mix(in oklab, var(--ink) 20%, transparent); }
-  .bead ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-  .bead li { position: absolute; left: 0; top: calc(var(--i) * 25%); translate: -50% -50%; }
-  .bead a { display: block; width: 1.6rem; height: 1.6rem; position: relative; }
-  .bead a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; translate: -50% -50%; border-radius: 50%; background: var(--taupe); transition: width 240ms var(--sc-ease-out), height 240ms var(--sc-ease-out), background-color 240ms; }
-  .bead a[aria-current="true"]::before { width: 11px; height: 11px; background: var(--rose); }
-  .bead a span { position: absolute; left: 1.9rem; top: 50%; translate: 0 -50%; white-space: nowrap; font: 500 .62rem/1 var(--sc-font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--rose); opacity: 0; transition: opacity 200ms; }
-  .bead a[aria-current="true"] span, .bead a:hover span, .bead a:focus-visible span { opacity: 1; }
-
-  /* ---------- Act 1 · Hero ---------- */
-  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(4.5rem, 11vh, 7rem) var(--gutter) clamp(3.5rem, 8vh, 5rem) calc(var(--gutter) + 1.5rem); }
-  .hero__mono { position: absolute; z-index: 0; right: -4vw; top: -6vh; font: 400 clamp(20rem, 46vw, 44rem)/.8 var(--sc-font-display); color: var(--plaster-2); letter-spacing: -.06em; pointer-events: none; user-select: none; }
-  .hero__copy { position: relative; z-index: 3; }
-  .hero__logo { display: block; width: 7.5rem; height: auto; margin: -1rem 0 1.4rem -1rem; mix-blend-mode: multiply; }
-  .hero h1 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: 1.02; text-wrap: balance; }
-  .hero h1 i { color: var(--rose); }
-  .hero .lead { margin: 1.4rem 0 0; font-size: 1.08rem; font-weight: 300; line-height: 1.7; color: var(--soft); max-width: 42ch; }
-  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
-  .hero .adult { margin: 1.6rem 0 0; font-size: .82rem; color: var(--soft); }
-  .arch { position: relative; z-index: 2; justify-self: center; width: min(100%, 31rem); aspect-ratio: 4 / 5; border-radius: 999px 999px 6px 6px; overflow: hidden; box-shadow: 0 50px 80px -50px rgba(43,36,34,.6); }
-  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.12); }
-  .hero__veil { position: absolute; z-index: 1; right: calc(var(--gutter) - 1rem); bottom: 8%; width: 16rem; height: 16rem; border-radius: 50%; background: radial-gradient(circle, var(--blush), transparent 70%); pointer-events: none; }
-  .hero__tag { position: absolute; z-index: 4; right: calc(var(--gutter) + 1rem); bottom: 10%; padding: .9rem 1.1rem; background: var(--paper); box-shadow: 0 18px 30px -20px rgba(43,36,34,.5); font-size: .8rem; line-height: 1.4; }
-  .hero__tag b { display: block; font: 400 1.25rem/1.1 var(--sc-font-display); color: var(--rose); }
-
-  /* ---------- Act 2 · The people ---------- */
-  .people { padding: clamp(7rem, 16vh, 10rem) var(--gutter) clamp(5rem, 12vh, 8rem) calc(var(--gutter) + 1.5rem); }
-  .people__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 7vw, 7rem); }
-  .people h2 { margin: .6rem 0 0; font-size: var(--sc-t-3xl); line-height: 1.04; max-width: 13ch; }
-  .people .intro { margin: 1.4rem 0 0; font-weight: 300; line-height: 1.75; color: var(--soft); max-width: 44ch; }
-  .names { margin: 0; padding: 0; list-style: none; }
-  .names li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  .names b { font: 400 1.45rem/1.1 var(--sc-font-display); }
-  .names span { font-size: .82rem; color: var(--rose); letter-spacing: .04em; }
-  .names small { grid-column: 1 / -1; font-size: .86rem; font-weight: 300; color: var(--soft); line-height: 1.55; }
-  .faces { margin-top: 3.4rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
-  .faces img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 4px 4px; }
-  .faces img:nth-child(even) { margin-top: 2rem; }
-
-  /* ---------- Act 3 · The consultation note (peak) ---------- */
-  .consult [data-sc-stage] { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4.5rem, 10vh, 6rem) var(--gutter) clamp(2rem, 5vh, 3rem) calc(var(--gutter) + 1.5rem); }
-  .consult h2 { margin: .6rem 0 0; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.04; max-width: 15ch; }
-  .consult .intro { margin: 1rem 0 1.4rem; font-weight: 300; line-height: 1.7; color: var(--soft); max-width: 42ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0; }
-  .chips legend { position: absolute; left: -9999px; }
-  .chips label { position: relative; cursor: pointer; }
-  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chips span { display: inline-block; padding: .62rem 1rem; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); font-size: .86rem; transition: background-color 180ms, color 180ms, box-shadow 180ms; }
-  .chips input:checked + span { background: var(--rose); color: var(--paper); box-shadow: none; }
-  .note { position: relative; background: var(--paper); padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.5rem, 3vw, 2.6rem) clamp(1.8rem, 3vw, 2.6rem); box-shadow: 0 50px 80px -56px rgba(43,36,34,.6); background-image: repeating-linear-gradient(0deg, transparent 0 2.05rem, var(--rule) 2.05rem calc(2.05rem + 1px)); background-position: 0 4.4rem; }
-  .note__top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--rose-2); }
-  .note__top b { font: 400 1.35rem/1 var(--sc-font-display); color: var(--rose); }
-  .note__top span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
-  .note ol { list-style: none; margin: 1rem 0 0; padding: 0; }
-  .note ol > li { padding: .35rem 0 .55rem; opacity: 0; transform: translateY(8px); transition: opacity 260ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
-  .note ol > li.on { opacity: 1; transform: none; }
-  .note li h3 { margin: 0; font: 500 .68rem/1.4 var(--sc-font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--rose); }
-  .note li p { margin: .25rem 0 0; font-size: .95rem; line-height: 1.6; }
-  .note li ul { margin: .25rem 0 0; padding: 0 0 0 1rem; font-size: .92rem; line-height: 1.6; }
-  .note__fine { margin: .9rem 0 0; font-size: .74rem; color: var(--soft); }
-
-  /* ---------- Act 4 · Treatments ---------- */
-  .menu { padding: clamp(6rem, 14vh, 9rem) var(--gutter) clamp(5rem, 12vh, 8rem) calc(var(--gutter) + 1.5rem); background: var(--paper); }
-  .menu h2 { margin: 0 0 .8rem; font-size: var(--sc-t-3xl); line-height: 1.02; }
-  .menu .intro { margin: 0 0 3rem; font-weight: 300; line-height: 1.7; color: var(--soft); max-width: 56ch; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.6rem, 4vw, 4rem); }
-  .cols h3 { margin: 0 0 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--rose-2); font: 400 1.6rem/1 var(--sc-font-display); }
-  .cols dl { margin: 0; }
-  .cols dt { margin-top: 1rem; font-weight: 500; }
-  .cols dd { margin: .25rem 0 0; font-size: .9rem; font-weight: 300; line-height: 1.6; color: var(--soft); }
-
-  /* ---------- Act 5 · The sealed card ---------- */
-  .seal [data-sc-stage] { display: grid; place-items: center; padding: 4.4rem var(--gutter) 3.4rem calc(var(--gutter) + 1.5rem); }
-  .env { position: relative; width: min(42rem, 100%); background: var(--blush); padding: clamp(2.2rem, 4vw, 3.4rem) clamp(1.6rem, 4vw, 3.4rem) clamp(1.8rem, 3vw, 2.6rem); box-shadow: 0 50px 80px -50px rgba(43,36,34,.6); }
-  .env__flap { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: #E2C9C1; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transform: rotateX(var(--flap, 0deg)); pointer-events: none; z-index: 2; }
-  .env__wax { position: absolute; z-index: 3; left: 50%; top: 46%; width: 3.2rem; height: 3.2rem; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9A7068, var(--rose) 70%); color: var(--paper); display: grid; place-items: center; font: 400 .95rem/1 var(--sc-font-display); box-shadow: 0 6px 10px -4px rgba(0,0,0,.35); opacity: var(--wax, 1); }
-  .env__body { position: relative; z-index: 1; padding-top: clamp(4.4rem, 12vh, 6.4rem); }
-  .env h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.04; }
-  .env dl { margin: 1.4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; font-size: var(--sc-t-sm); line-height: 1.5; }
-  .env dt { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); padding-top: .2rem; }
-  .env dd { margin: 0; }
-  .env .actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
-  .env .adult { margin: 1.2rem 0 0; font-size: .78rem; color: var(--soft); }
-  .foot { position: absolute; left: calc(var(--gutter) + 1.5rem); right: var(--gutter); bottom: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; font-size: .72rem; color: var(--soft); }
-
-  @media (max-width: 900px) {
-    .bead { left: auto; right: 0; top: 0; translate: none; width: 100%; height: 3px; background: transparent; }
-    .bead ol { display: none; }
-    .bead::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: calc(var(--navp, 0) * 100%); background: var(--rose); }
-    .hero { grid-template-columns: 1fr; min-height: 0; padding: 2.6rem 1.25rem 4rem; gap: 2rem; }
-    .hero__logo { width: 6rem; margin: -.6rem 0 .8rem -.8rem; }
-    .hero h1 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
-    .hero .lead { font-size: 1rem; }
-    .arch { width: 86%; }
-    .hero__tag { right: 1.25rem; bottom: 1.5rem; }
-    .people, .menu { padding: 4.6rem 1.25rem; }
-    .people__grid, .cols { grid-template-columns: 1fr; }
-    .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-    .faces img:nth-child(even) { margin-top: 0; }
-    .faces img:nth-child(n+4) { display: none; }
-    .consult [data-sc-stage] { grid-template-columns: 1fr; padding: 2.6rem 1.1rem 1.6rem; gap: 1rem; align-content: start; }
-    .consult h2 { font-size: 1.6rem; }
-    .consult .intro { display: none; }
-    .chips { gap: .35rem; margin-top: .8rem; }
-    .chips span { padding: .48rem .75rem; font-size: .76rem; }
-    .note { padding: 1.1rem 1.1rem 1.2rem; background-position: 0 3.2rem; }
-    .note__top b { font-size: 1.1rem; }
-    .note ol > li { padding: .2rem 0 .35rem; }
-    .note li p, .note li ul { font-size: .8rem; line-height: 1.45; }
-    .note__fine { font-size: .66rem; }
-    .seal [data-sc-stage] { padding: 2.6rem 1rem 3.6rem; }
-    .env dl { grid-template-columns: 1fr; gap: .05rem; }
-    .env dd { margin-bottom: .45rem; }
-    .foot { left: 1rem; right: 1rem; bottom: .5rem; font-size: .62rem; }
-  }
-</style>
+<title>Meamore Aesthetics · Nurse-led aesthetics clinic, Morley, Leeds</title>
+<meta name="description" content="Concept redesign for Meamore Aesthetics, a nurse-led aesthetics clinic at Alex House, South Parade, Leeds LS27 8AJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>:root{--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--cream:#FBF7F3;--sand:#F1E8E2;--ink:#2E2226;--accent:#7A4352;--on-accent:#FBF1EE;--btn:#3A2430;--line:rgba(46,34,38,.14)}
+.serif{font-weight:500}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<span data-sc-progress></span>
-
-<nav class="bead" aria-label="Sections" id="bead">
-  <ol>
-    <li style="--i:0"><a href="#hero"><span>Welcome</span></a></li>
-    <li style="--i:1"><a href="#people"><span>Who you'll see</span></a></li>
-    <li style="--i:2"><a href="#consult"><span>Your consultation</span></a></li>
-    <li style="--i:3"><a href="#menu"><span>Treatments</span></a></li>
-    <li style="--i:4"><a href="#seal"><span>Book</span></a></li>
-  </ol>
-</nav>
+<div class="bar"><span>Nurse-led aesthetics in Morley, Leeds · Established 2017 · Adults 18 and over</span><a class="r" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book a consultation online →</a></div>
+<header class="hd">
+  <nav class="l" aria-label="Main"><button class="burger" data-open aria-label="Open menu"><span></span><span></span><span></span></button><span class="sep"></span><a href="#treatments">Treatments</a><a href="#about">About</a><a href="#team">Team</a></nav>
+  <a class="logo" href="#top">Meamore<small>Aesthetics</small></a>
+  <div class="r"><a class="pill glass" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book</a><a class="pill glass" href="tel:01138562622">Call 0113 856 2622</a></div>
+</header>
+<div class="drawer" role="dialog" aria-label="Menu">
+  <button class="close" aria-label="Close menu">×</button>
+  <div class="cols">
+    <div><p class="eyebrow">Face</p><ul><li><a href="#treatments">Lines and wrinkles (prescription, after consultation)</a></li><li><a href="#treatments">Lip filler</a></li><li><a href="#treatments">Under-eye filler</a></li><li><a href="#treatments">Cheek, chin and jaw filler</a></li><li><a href="#treatments">Smile lines</a></li><li><a href="#treatments">Non-surgical nose filler</a></li></ul></div>
+    <div><p class="eyebrow">Skin</p><ul><li><a href="#treatments">Hydrofacial</a></li><li><a href="#treatments">Dermaplaning</a></li><li><a href="#treatments">Microneedling</a></li><li><a href="#treatments">Radiofrequency</a></li><li><a href="#treatments">ZO Skin Health</a></li></ul></div>
+    <div><p class="eyebrow">Body and medical</p><ul><li><a href="#treatments">Laser hair removal</a></li><li><a href="#treatments">CryoPen</a></li><li><a href="#treatments">Map My Mole</a></li></ul></div>
+    <div><p class="eyebrow">Clinic</p><ul><li><a href="#about">About Meamore</a></li><li><a href="#team">The team</a></li><li><a href="#consultation">Your consultation</a></li><li><a href="#visit">Find us</a></li><li><a href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book online</a></li></ul></div>
+  </div>
+</div>
 
 <main id="main">
+<section class="hero" id="top" aria-label="Welcome">
+  <div class="bg" style="background-image:url(photos/hero.jpg)" role="img" aria-label="A calm treatment room in soft evening light"></div>
+  <div class="in">
+    <p class="eyebrow">Nurse-led aesthetics clinic in Morley, Leeds</p>
+    <h1 class="serif">Meamore Aesthetics</h1>
+    <p class="sub">A consultation first, always</p>
+    <p class="meta">Alex House, South Parade, LS27 8AJ · Est. 2017</p>
+    <div class="cta"><a class="pill accent" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book a consultation</a></div>
+  </div>
+</section>
 
-  <!-- 1 · Hero -->
-  <section class="hero" id="hero" data-sc-act="flow">
-    <div class="hero__mono" aria-hidden="true" data-sc-parallax="-0.08">MA</div>
-    <div class="hero__copy" data-sc-parallax="0.03">
-      <img class="hero__logo" src="photos/logo.png" width="500" height="500" alt="Meamore Aesthetics, established 2017">
-      <h1 class="sc-display">Nurse-led aesthetics in Leeds. <i>A consultation first, always.</i></h1>
-      <p class="lead">Meamore was founded in 2017 by Sophie Fox, a nurse who saw the need for fully qualified nurses in aesthetics. Every treatment plan starts with a one-to-one consultation with a qualified member of the medical team.</p>
-      <div class="actions">
-        <a class="btn" href="https://meamore-aesthetics.book.app/">Book a consultation</a>
-        <a class="btn btn--line" href="tel:01138562622">Call 0113 856 2622</a>
+<section id="about">
+  <div class="wrap split">
+    <div class="ph rv"><img src="photos/team.jpg" alt="The Meamore Aesthetics team in the clinic" style="object-position:40% center"></div>
+    <div class="rv">
+      <p class="eyebrow">Why clients choose Meamore:</p>
+      <h2 class="serif">Qualified nurses, from the very first conversation</h2>
+      <div class="acc">
+        <details open><summary>Founded by a nurse in 2017</summary><p>Sophie Fox began her career as an NHS nurse. She founded Meamore in 2017 after seeing the need for fully qualified nurses in aesthetics, and still leads the clinic as owner and head nurse.</p></details>
+        <details><summary>A consultation before any treatment</summary><p>Every treatment plan starts with a one-to-one consultation with a qualified member of the medical team. Prescription treatments are only considered after a face-to-face consultation with a prescriber.</p></details>
+        <details><summary>A team that also trains others</summary><p>Alongside the clinic, the Meamore team trains medical professionals who are new to aesthetics.</p></details>
       </div>
-      <p class="adult">Treatments are for adults aged 18 and over.</p>
+      <div class="btns"><a class="pill accent" href="#consultation">How a consultation works</a></div>
     </div>
-    <div class="hero__veil" aria-hidden="true" data-sc-parallax="0.2"></div>
-    <figure class="arch" data-sc-parallax="0.1" style="margin:0">
-      <img src="photos/team.jpg" width="1600" height="854" alt="Five members of the Meamore team in grey uniforms, standing together in the clinic">
-    </figure>
-    <div class="hero__tag" aria-hidden="true" data-sc-parallax="0.18"><b>Alex House</b>South Parade, LS27 8AJ</div>
-  </section>
+  </div>
+</section>
 
-  <!-- 2 · The people -->
-  <section class="people" id="people" data-sc-act="flow">
-    <div class="people__grid">
-      <div data-sc-in>
-        <p class="small" style="margin:0">Who you'll see</p>
-        <h2 class="sc-display">Nurses and specialists you'll get to know.</h2>
-        <p class="intro">Sophie started her career in the NHS, and built Meamore around qualified nurses and prescribers. The team works from one clinic in Leeds and also trains medical professionals who are new to aesthetics.</p>
-      </div>
-      <ul class="names" data-sc-in data-sc-stagger="80">
-        <li><b>Sophie Fox</b><span>Owner and head nurse</span><small>Founded Meamore in 2017.</small></li>
-        <li><b>Charlotte Gillian</b><span>Head prescriber</span><small>A registered nurse and trainer, making sure of safe practice for every client.</small></li>
-        <li><b>Vicky Grady</b><span>Nurse injector and prescriber</span><small>Advanced skin care and rejuvenation, with bespoke treatment plans.</small></li>
-        <li><b>Danielle Sellars</b><span>Skin specialist</span><small>In-depth skin consultations, using medical-grade skincare.</small></li>
-        <li><b>Mia Trueman</b><span>Laser hair removal</span></li>
-        <li><b>Kirsty Benson</b><span>Admin</span><small>The friendly face who welcomes everyone.</small></li>
+<section class="wrap collage" aria-label="Natural-looking results">
+  <figure class="f1 rv"><img src="photos/p2.jpg" alt="A Meamore practitioner"></figure>
+  <figure class="f2 rv"><img src="photos/p4.jpg" alt="A Meamore practitioner"></figure>
+  <figure class="f3 rv"><img src="photos/p1.jpg" alt="A Meamore practitioner"></figure>
+  <figure class="f4 rv"><img src="photos/p5.jpg" alt="A Meamore practitioner"></figure>
+  <div class="c rv">
+    <div class="star">✦</div>
+    <h2 class="serif">Natural-looking, never overdone</h2>
+    <p>Meamore is a nurse-led clinic in Morley, Leeds, offering face, skin and body treatments. Natural-looking results are the aim, and your practitioner will always talk you through what suits you before anything is booked.</p>
+    <div class="btns" style="margin-top:24px"><a class="pill accent" href="#treatments">See treatments</a></div>
+  </div>
+</section>
+
+<div class="wrap welcome rv">
+  <p class="eyebrow">Welcome to Meamore Aesthetics</p>
+  <p>Every visit starts with listening: what you'd like to change, what you'd rather keep, and any questions you have. Then your practitioner explains the options, what each involves and whether it's right for you. Treatments are for adults aged 18 and over.</p>
+</div>
+
+<section id="team">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Our team</p>
+      <h3 class="serif">The nurses and specialists you'll see</h3>
+      <ul class="mini" style="columns:1">
+        <li><b>Sophie Fox</b>, owner and head nurse</li>
+        <li><b>Charlotte Gillian</b>, registered nurse and head prescriber</li>
+        <li><b>Vicky Grady</b>, nurse injector and prescriber</li>
+        <li><b>Danielle Sellars</b>, skin specialist</li>
+        <li><b>Mia Trueman</b>, laser hair removal</li>
+        <li><b>Kirsty Benson</b>, admin and the friendly face at reception</li>
+      </ul>
+      <div class="btns"><a class="pill accent" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book with the team</a></div>
+    </div>
+    <div class="ph rv"><img src="photos/p3.jpg" alt="A Meamore practitioner"></div>
+  </div>
+</section>
+
+<section id="treatments" style="padding-top:0">
+  <div class="wrap split flip">
+    <div class="ph rv"><img src="photos/hero.jpg" alt="A Meamore treatment room" style="object-position:30% center"></div>
+    <div class="rv">
+      <p class="eyebrow">Treatments</p>
+      <h3 class="serif">Face, skin and body, in one clinic</h3>
+      <p>Each treatment below begins with a consultation. Prices are confirmed at your consultation, once you and your practitioner have agreed a plan.</p>
+      <ul class="mini">
+        <li><b>Lines and wrinkles</b>, prescription treatment after consultation</li>
+        <li><b>Lip filler</b></li>
+        <li><b>Under-eye filler</b></li>
+        <li><b>Cheek, chin and jaw filler</b></li>
+        <li><b>Smile lines</b></li>
+        <li><b>Non-surgical nose filler</b></li>
+        <li><b>Hydrofacial</b></li>
+        <li><b>Dermaplaning</b></li>
+        <li><b>Microneedling</b></li>
+        <li><b>Radiofrequency</b></li>
+        <li><b>ZO Skin Health</b> skincare</li>
+        <li><b>Laser hair removal</b>, usually 6 to 12 sessions</li>
+        <li><b>CryoPen</b> for skin tags and pigmentation</li>
+        <li><b>Map My Mole</b> screening partner</li>
       </ul>
     </div>
-    <div class="faces" data-sc-in data-sc-stagger="70">
-      <img src="photos/p1.jpg" width="600" height="750" alt="" loading="lazy"><img src="photos/p2.jpg" width="600" height="750" alt="" loading="lazy"><img src="photos/p3.jpg" width="600" height="750" alt="" loading="lazy"><img src="photos/p4.jpg" width="600" height="750" alt="" loading="lazy"><img src="photos/p5.jpg" width="600" height="750" alt="" loading="lazy">
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 3 · The consultation note (peak) -->
-  <section class="consult" id="consult" data-sc-act="pin" data-sc-span="3" data-sc-drift="#EFE5DE">
-    <div data-sc-stage>
-      <div>
-        <p class="small" style="margin:0">Your consultation</p>
-        <h2 class="sc-display">Tell us what's on your mind. We'll write it down properly.</h2>
-        <p class="intro">Pick anything that applies. As you scroll, the note fills in the way your consultation would: your concerns, the options Meamore offers for them, and a plan made for you.</p>
-        <fieldset class="chips" id="chips">
-          <legend>What would you like to talk about?</legend>
-          <label><input type="checkbox" value="lines" checked><span>Lines and wrinkles</span></label>
-          <label><input type="checkbox" value="lips"><span>Lips</span></label>
-          <label><input type="checkbox" value="eyes"><span>Tired under-eyes</span></label>
-          <label><input type="checkbox" value="contour"><span>Jaw, chin or cheeks</span></label>
-          <label><input type="checkbox" value="skin" checked><span>Dull or uneven skin</span></label>
-          <label><input type="checkbox" value="hair"><span>Unwanted hair</span></label>
-          <label><input type="checkbox" value="lesion"><span>Skin tags or moles</span></label>
-        </fieldset>
-      </div>
-      <div class="note" aria-live="polite">
-        <div class="note__top"><b>Consultation note</b><span id="ndate">Today</span></div>
-        <ol id="lines"></ol>
-        <p class="note__fine">An illustration of how a consultation is structured, not advice. Suitability is always decided face to face. Adults 18 and over.</p>
-      </div>
+<section id="consultation" style="padding-top:0">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Consultation first</p>
+      <h3 class="serif">Peace of mind before you decide</h3>
+      <p>Your consultation is with a qualified member of the medical team. They'll ask about your health and what you'd like to talk about, explain the options Meamore offers, and write a plan made for you. There's no pressure to go ahead, and suitability is always decided face to face.</p>
+      <div class="btns"><a class="pill accent" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Request a consultation</a></div>
     </div>
-  </section>
+    <div class="ph rv"><img src="photos/p4.jpg" alt="A Meamore practitioner"></div>
+  </div>
+</section>
 
-  <!-- 4 · Treatments -->
-  <section class="menu" id="menu" data-sc-act="flow">
-    <h2 class="sc-display" data-sc-in>What the clinic offers.</h2>
-    <p class="intro" data-sc-in>Natural-looking results are the aim. Every treatment below starts with a consultation, and your practitioner will talk you through what suits you.</p>
-    <div class="cols" data-sc-in data-sc-stagger="120">
-      <div>
-        <h3>Face</h3>
-        <dl>
-          <dt>Lines and wrinkles</dt><dd>Prescription treatment for lines and wrinkles, only after a face-to-face consultation with a prescriber.</dd>
-          <dt>Lip filler</dt><dd>Defines, plumps and enhances the lips, aiming for a natural look.</dd>
-          <dt>Under-eye filler</dt><dd>Restores volume beneath the eye to soften a hollow appearance.</dd>
-          <dt>Cheek, chin and jaw filler</dt><dd>Adds definition and balance to the lower face and cheekbones.</dd>
-          <dt>Smile lines</dt><dd>Softens nasolabial folds and marionette lines.</dd>
-          <dt>Non-surgical nose filler</dt><dd>Smooths bumps and contours the profile.</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>Skin</h3>
-        <dl>
-          <dt>Hydrofacial</dt><dd>Cleansing, exfoliation, extraction and hydration in one treatment.</dd>
-          <dt>Dermaplaning</dt><dd>Removes dead skin and fine hair for a smoother surface.</dd>
-          <dt>Microneedling</dt><dd>Fine needles prompt the skin's own repair.</dd>
-          <dt>Radiofrequency</dt><dd>Gentle heat in the deeper layers of the skin to support collagen.</dd>
-          <dt>ZO Skin Health</dt><dd>Medical-grade skincare, recommended after a skin consultation.</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>Body and medical</h3>
-        <dl>
-          <dt>Laser hair removal</dt><dd>Usually a course of 6 to 12 sessions, 4 to 6 weeks apart.</dd>
-          <dt>CryoPen</dt><dd>Removes skin lesions such as warts, skin tags and pigmentation.</dd>
-          <dt>Map My Mole</dt><dd>Meamore partners with Map My Mole for mole screening and dermatology.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · Sealed -->
-  <section class="seal" id="seal" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#F3EDE7">
-    <div data-sc-stage>
-      <div class="env" id="env">
-        <div class="env__flap" aria-hidden="true"></div>
-        <div class="env__wax" aria-hidden="true">MA</div>
-        <div class="env__body">
-          <p class="small" style="margin:0 0 .6rem">Book your consultation</p>
-          <h2 class="sc-display">We'll take it from here.</h2>
-          <dl>
-            <dt>Clinic</dt><dd>Meamore Aesthetics, Alex House, South Parade, Leeds LS27 8AJ</dd>
-            <dt>Hours</dt><dd>Monday to Friday 9am to 6:30pm (Tuesday 9am to 4pm), Saturday 9am to 5pm</dd>
-            <dt>Phone</dt><dd><a href="tel:01138562622">0113 856 2622</a> or <a href="tel:07807942595">07807 942595</a></dd>
-            <dt>Email</dt><dd><a href="mailto:meamoreaesthetics@outlook.com">meamoreaesthetics@outlook.com</a></dd>
-          </dl>
-          <div class="actions">
-            <a class="btn" href="https://meamore-aesthetics.book.app/">Book online</a>
-            <a class="btn btn--line" href="tel:01138562622">Call the clinic</a>
-          </div>
-          <p class="adult">All treatments are for adults aged 18 and over and begin with a consultation.</p>
-        </div>
-      </div>
-      <footer class="foot">
-        <span>© Meamore Aesthetics</span>
-        <span>Concept redesign, not the clinic's official website. Details taken from meamoreaesthetics.co.uk.</span>
-      </footer>
-    </div>
-  </section>
-
+<section class="wrap cards" aria-label="More from Meamore">
+  <a class="card rv" href="#team"><img src="photos/team.jpg" alt="" style="object-position:35% center"><p class="eyebrow">Nurse-led since 2017</p><h3 class="serif">Meet the team</h3><p>Six people, one clinic</p><span class="pill glass">Our team</span></a>
+  <a class="card rv" href="#treatments"><img src="photos/hero.jpg" alt="" style="object-position:62% center"><p class="eyebrow">Face · skin · body</p><h3 class="serif">Treatments</h3><p>All begin with a consultation</p><span class="pill glass">View treatments</span></a>
+  <a class="card rv" href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener"><img src="photos/p1.jpg" alt=""><p class="eyebrow">Book a consultation</p><h3 class="serif">Curious about your options?</h3><p>Book online or call the clinic</p><span class="pill glass">Book today</span></a>
+</section>
 </main>
 
-<script src="scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
-<script>
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-
-  var bead = document.getElementById('bead');
-  var links = [].slice.call(document.querySelectorAll('.bead a'));
-  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var cur = -1;
-  function mark() {
-    var mid = innerHeight * 0.5, c = 0;
-    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) c = i; });
-    var max = document.documentElement.scrollHeight - innerHeight;
-    bead.style.setProperty('--navp', max > 0 ? (scrollY / max).toFixed(3) : 0);
-    if (c === cur) return; cur = c;
-    links.forEach(function (a, i) { a.setAttribute('aria-current', i === c ? 'true' : 'false'); });
-  }
-
-  /* signature: the consultation note */
-  var OPT = {
-    lines: { c: 'lines and wrinkles', o: 'Prescription treatment for lines and wrinkles, if suitable, prescribed in person by a nurse prescriber' },
-    lips: { c: 'lips', o: 'Lip filler, planned for a natural look' },
-    eyes: { c: 'tired-looking under-eyes', o: 'Under-eye filler to restore volume' },
-    contour: { c: 'definition at the jaw, chin or cheeks', o: 'Jaw, chin or cheek filler' },
-    skin: { c: 'dull or uneven skin', o: 'Hydrofacial, dermaplaning, microneedling or radiofrequency, with ZO Skin Health for home' },
-    hair: { c: 'unwanted hair', o: 'Laser hair removal, usually 6 to 12 sessions' },
-    lesion: { c: 'skin tags or moles', o: 'CryoPen for skin tags and lesions; mole screening through Map My Mole' }
-  };
-  var linesEl = document.getElementById('lines');
-  document.getElementById('ndate').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  function chosen() { return [].slice.call(document.querySelectorAll('#chips input:checked')).map(function (i) { return OPT[i.value]; }); }
-  function build() {
-    var ch = chosen();
-    var concerns = ch.length ? ch.map(function (o) { return o.c; }).join(', ') : 'nothing chosen yet: just a conversation';
-    var opts = ch.length ? '<ul>' + ch.map(function (o) { return '<li>' + o.o + '</li>'; }).join('') + '</ul>' : '<p>We talk through what you\'d like and what\'s realistic.</p>';
-    linesEl.innerHTML =
-      '<li><h3>With</h3><p>A qualified member of the Meamore medical team, one to one.</p></li>' +
-      '<li><h3>You\'d like to talk about</h3><p>' + concerns.charAt(0).toUpperCase() + concerns.slice(1) + '.</p></li>' +
-      '<li><h3>We\'ll check</h3><p>Your medical history and your skin, before anything is suggested.</p></li>' +
-      '<li><h3>Options Meamore offers</h3>' + opts + '</li>' +
-      '<li><h3>Then</h3><p>A personalised treatment plan, made around your needs.</p></li>';
-    lastOn = -1;
-  }
-  document.getElementById('chips').addEventListener('change', build);
-  var consult = document.getElementById('consult'), lastOn = -1;
-  build();
-  function noteFrame(p) {
-    var items = linesEl.children, n = items.length;
-    var on = reduce ? n : Math.min(n, Math.floor(clamp((p - 0.04) / 0.72) * n) + 1);
-    if (on === lastOn) return; lastOn = on;
-    for (var i = 0; i < n; i++) items[i].classList.toggle('on', i < on);
-  }
-
-  /* close: the envelope seals */
-  var seal = document.getElementById('seal'), env = document.getElementById('env');
-  function sealFrame(p) {
-    var k = reduce ? 0 : clamp((p + 0.1) / 0.5);
-    env.style.setProperty('--flap', (-178 * k).toFixed(1) + 'deg');
-    env.style.setProperty('--wax', (1 - k).toFixed(2));
-  }
-
-  function frame() { mark(); noteFrame(P(consult)); sealFrame(P(seal)); requestAnimationFrame(frame); }
-  requestAnimationFrame(frame);
-})();
-</script>
+<div id="visit">
+<iframe class="map" title="Map showing Alex House, South Parade, Morley LS27 8AJ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Alex%20House%2C%20South%20Parade%2C%20LS27%208AJ&z=15&output=embed"></iframe>
+<footer>
+  <div class="wrap cols">
+    <div><a class="logo" href="#top" style="color:var(--ink)">Meamore<small style="text-align:left">Aesthetics</small></a><p style="margin-top:18px">Monday to Friday 9am to 6:30pm (Tuesday 9am to 4pm)<br>Saturday 9am to 5pm</p></div>
+    <ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#treatments">Treatments</a></li><li><a href="#consultation">Consultations</a></li><li><a href="https://meamore-aesthetics.book.app" target="_blank" rel="noopener">Book online</a></li></ul>
+    <div>T: <a href="tel:01138562622">0113 856 2622</a> or <a href="tel:07807942595">07807 942595</a><br>E: <a href="mailto:meamoreaesthetics@outlook.com">meamoreaesthetics@outlook.com</a><br>Alex House, South Parade, Leeds LS27 8AJ</div>
+  </div>
+  <div class="wrap"><p class="legal">All treatments are for adults aged 18 and over and begin with a consultation. © Meamore Aesthetics.<br>Concept redesign, not the clinic's official website. Details taken from meamoreaesthetics.co.uk. Hero room image is illustrative.</p></div>
+</footer>
+</div>
+<script src="site.js"></script>
 </body>
 </html>
