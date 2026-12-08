@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A&amp;S Dental Surgeons · 65 Duckworth Lane, Bradford</title>
+<meta name="description" content="A&amp;S Dental Surgeons, 65 Duckworth Lane, Bradford BD9 5EU. A dental practice at the same address since the 1880s. NHS and private dentistry.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231B1A17'/><rect x='7' y='10' width='18' height='12' rx='1.5' fill='%23B8975A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas: #EFEBE3; --sc-surface: #FAF8F3;
+    --sc-ink: #1B1A17; --sc-ink-soft: #57524A;
+    --sc-accent: #1B1A17; --sc-accent-ink: #FAF8F3;
+    --sc-font-display: "Cormorant Garamond", Georgia, serif;
+    --sc-font-text: "IBM Plex Sans", system-ui, sans-serif;
+    --paper: #FAF8F3; --stone: #EFEBE3; --stone-2: #E2DCD0; --ink: #1B1A17; --soft: #57524A;
+    --brass: #B8975A; --brass-hi: #E3CB93; --brass-lo: #7A5F2E; --brass-ink: #5E4920;
+    --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  }
+  html, body { background: var(--stone); color: var(--ink); }
+  body { overflow-x: clip; font-family: var(--sc-font-text); }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .5rem .75rem; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brass-lo); outline-offset: 3px; }
+  .sc-display { font-weight: 500; letter-spacing: -0.01em; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.35rem; background: var(--ink); color: var(--paper); text-decoration: none; font: 500 var(--sc-t-sm)/1 var(--sc-font-text); border-radius: 2px; box-shadow: 0 14px 24px -16px rgba(27,26,23,.9); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: #34312b; }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn--line:hover { background: var(--paper); }
+  .mono { font: 500 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink); }
+  .brass { background: linear-gradient(160deg, #EBD7A6 0%, #CFB077 40%, #BE9C5E 62%, #E6D09C 100%); }
+
+  /* ---------- Nav: the year rail ---------- */
+  .years { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 50; padding: .7rem .55rem .7rem .7rem; background: color-mix(in oklab, var(--paper) 90%, transparent); backdrop-filter: blur(8px); border-radius: 0 6px 6px 0; box-shadow: 0 16px 30px -20px rgba(27,26,23,.55); }
+  .years ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+  .years a { display: flex; align-items: center; gap: .55rem; padding: .35rem .3rem; text-decoration: none; font: 500 .7rem/1 var(--mono); letter-spacing: .05em; color: var(--soft); }
+  .years a i { width: .75rem; height: .3rem; background: var(--stone-2); border-radius: 1px; transition: width 220ms var(--sc-ease-out), background-color 220ms; }
+  .years a[aria-current="true"] { color: var(--ink); }
+  .years a[aria-current="true"] i { width: 1.4rem; background: var(--brass); }
+
+  /* ---------- Act 1 · Hero ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(4.5rem, 11vh, 7rem) var(--gutter) clamp(3rem, 8vh, 5rem) calc(var(--gutter) + 3.5rem); }
+  .hero__num { position: absolute; z-index: 0; right: -2vw; bottom: -12vh; font: 600 clamp(18rem, 42vw, 40rem)/.8 var(--sc-font-display); color: var(--stone-2); letter-spacing: -.04em; pointer-events: none; user-select: none; }
+  .hero__copy { position: relative; z-index: 3; }
+  .logo { display: block; width: 5.4rem; height: auto; margin-bottom: 2rem; mix-blend-mode: multiply; }
+  .hero h1 { margin: 0; font-size: clamp(2.8rem, 5.6vw, 5.4rem); line-height: .98; max-width: 14ch; text-wrap: balance; }
+  .hero h1 em { font-style: italic; color: var(--brass-lo); }
+  .hero .lead { margin: 1.4rem 0 0; font-size: 1.06rem; line-height: 1.6; color: var(--soft); max-width: 44ch; }
+  .hero .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
+  .hero__meta { margin: 2rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-size: var(--sc-t-xs); color: var(--soft); }
+  .hero__faces { position: relative; z-index: 2; height: min(70vh, 36rem); }
+  .hero__faces figure { position: absolute; margin: 0; padding: .55rem .55rem 2rem; background: var(--paper); box-shadow: 0 34px 50px -30px rgba(27,26,23,.6); }
+  .hero__faces img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .hero__faces figcaption { position: absolute; left: .7rem; bottom: .6rem; font: 500 .64rem/1 var(--mono); letter-spacing: .06em; color: var(--soft); text-transform: uppercase; }
+  .hf1 { width: 46%; left: 4%; top: 6%; transform: rotate(-3deg); }
+  .hf2 { width: 46%; right: 2%; top: 0; transform: rotate(2.5deg); }
+  .hf3 { width: 50%; left: 26%; bottom: 0; transform: rotate(-.5deg); z-index: 2; }
+  .hero__plate { position: absolute; z-index: 4; right: 6%; bottom: 7%; padding: .9rem 1.2rem; border-radius: 3px; color: var(--brass-ink); box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 18px 26px -14px rgba(27,26,23,.6); font: 600 1.05rem/1.15 var(--sc-font-display); letter-spacing: .04em; text-transform: uppercase; }
+  .hero__plate small { display: block; font: 500 .6rem/1 var(--mono); letter-spacing: .12em; margin-top: .35rem; }
+
+  /* ---------- Act 2 · The plate on the door (peak) ---------- */
+  .door [data-sc-stage] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4.5rem, 10vh, 6rem) var(--gutter) clamp(2rem, 6vh, 3rem) calc(var(--gutter) + 3.5rem); background: #26231F; color: var(--paper); }
+  .door h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.02; max-width: 15ch; }
+  .door__intro { margin: 1rem 0 0; color: #C9C1B3; line-height: 1.6; max-width: 42ch; font-size: var(--sc-t-sm); }
+  .entry { margin-top: 2.2rem; min-height: 12rem; position: relative; }
+  .entry article { position: absolute; inset: 0 auto auto 0; max-width: 46ch; opacity: 0; transform: translateY(14px); transition: opacity 260ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
+  .entry article.on { opacity: 1; transform: none; }
+  .entry .yr { font: 600 clamp(3rem, 6vw, 5rem)/.9 var(--sc-font-display); color: var(--brass-hi); font-variant-numeric: lining-nums; }
+  .entry p { margin: .8rem 0 0; line-height: 1.6; color: #E4DED2; }
+  .wall { position: relative; justify-self: center; width: min(100%, 30rem); aspect-ratio: 4 / 5; border-radius: 4px; background: linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px) 0 0 / 46px 100%, linear-gradient(0deg, rgba(0,0,0,.07) 0 2px, transparent 2px) 0 0 / 100% 23px, #8E8577; box-shadow: inset 0 0 80px rgba(0,0,0,.35); display: grid; place-items: center; }
+  .plate { position: relative; width: 78%; aspect-ratio: 1.55; border-radius: 5px; padding: 8% 7%; color: #2E220B; box-shadow: 0 3px 0 #5E4920, 0 30px 40px -18px rgba(0,0,0,.6); display: grid; align-content: center; text-align: center; overflow: hidden; }
+  .plate::before, .plate::after { content: ""; position: absolute; top: 9%; width: .7rem; height: .7rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass-lo)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+  .plate::before { left: 6%; } .plate::after { right: 6%; }
+  .plate__sheen { position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); transform: translateX(var(--sheen, -60%)); pointer-events: none; }
+  .plate__name { font: 600 clamp(1.3rem, 2.4vw, 2rem)/1.1 var(--sc-font-display); letter-spacing: .03em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,.55); transition: opacity 200ms, filter 200ms; }
+  .plate__role { margin-top: .6rem; font: 600 clamp(.6rem, .9vw, .72rem)/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .plate.swap .plate__name, .plate.swap .plate__role { opacity: 0; filter: blur(3px); }
+  .plate__num { position: absolute; left: 50%; top: 9%; translate: -50% 0; font: 500 clamp(1rem, 1.6vw, 1.3rem)/1 var(--sc-font-display); color: #F5EFE3; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .door__note { grid-column: 1 / -1; align-self: end; margin: 0; font-size: .72rem; color: #A89F90; }
+
+  /* ---------- Act 3 · The team today ---------- */
+  .team { padding: clamp(6rem, 14vh, 9rem) var(--gutter) clamp(5rem, 12vh, 8rem) calc(var(--gutter) + 3.5rem); }
+  .team__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: 2.6rem; }
+  .team h2 { margin: 0; font-size: var(--sc-t-3xl); line-height: 1; max-width: 12ch; }
+  .team__head p { margin: 0; color: var(--soft); line-height: 1.6; max-width: 46ch; }
+  .faces { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .5rem; }
+  .faces img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; filter: saturate(.92); }
+  .faces img:nth-child(odd) { transform: translateY(.9rem); }
+  .roll { margin-top: 3.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4rem; }
+  .roll section { border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .roll h3 { margin: 0 0 .9rem; }
+  .roll ul { list-style: none; margin: 0; padding: 0; }
+  .roll li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-size: var(--sc-t-sm); }
+  .roll li b { font-weight: 500; }
+  .roll li span { font: 400 .72rem/1.5 var(--mono); color: var(--soft); text-align: right; }
+  .roll li small { grid-column: 1 / -1; color: var(--soft); font-size: .78rem; }
+
+  /* ---------- Act 4 · Fees ---------- */
+  .fees { padding: clamp(6rem, 14vh, 9rem) var(--gutter) clamp(5rem, 12vh, 8rem) calc(var(--gutter) + 3.5rem); background: var(--paper); }
+  .fees__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); }
+  .fees h2 { margin: 0 0 .8rem; font-size: var(--sc-t-3xl); line-height: 1; }
+  .fees .sub { margin: 0 0 2rem; color: var(--soft); line-height: 1.6; max-width: 52ch; }
+  .ledger { columns: 2; column-gap: 2.6rem; }
+  .ledger h3 { break-after: avoid; margin: 1.4rem 0 .4rem; font: 500 .7rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink); }
+  .ledger h3:first-child { margin-top: 0; }
+  .ledger p { break-inside: avoid; margin: 0; display: flex; align-items: baseline; gap: .5rem; padding: .32rem 0; font-size: var(--sc-t-sm); }
+  .ledger p::after { content: ""; order: 2; flex: 1; border-bottom: 1px dotted color-mix(in oklab, var(--ink) 35%, transparent); translate: 0 -.25rem; }
+  .ledger p span { order: 3; font: 400 .8rem/1 var(--mono); white-space: nowrap; }
+  .side { display: grid; gap: 1rem; align-content: start; }
+  .box { padding: 1.4rem 1.5rem; border: 1px solid var(--ink); }
+  .box h3 { margin: 0 0 .8rem; font-size: 1.6rem; line-height: 1.05; }
+  .box dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: .45rem 1rem; font-size: var(--sc-t-sm); }
+  .box dd { margin: 0; font: 400 .82rem/1.5 var(--mono); text-align: right; }
+  .box p { margin: .9rem 0 0; font-size: .78rem; line-height: 1.55; color: var(--soft); }
+  .box--dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .box--dark p { color: #C9C1B3; }
+
+  /* ---------- Act 5 · Today's entry ---------- */
+  .today [data-sc-stage] { display: grid; place-items: center; padding: 4.6rem var(--gutter) 3.4rem calc(var(--gutter) + 3.5rem); }
+  .book { position: relative; width: min(52rem, 100%); background: var(--paper); box-shadow: 0 50px 80px -50px rgba(27,26,23,.7); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .book__left { padding: clamp(1.6rem, 3vw, 2.6rem); border-right: 1px solid var(--rule); }
+  .book__left ol { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .book__left li { display: grid; grid-template-columns: 3.6rem 1fr; gap: .8rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); font-size: .8rem; color: var(--soft); }
+  .book__left li b { font: 600 1.05rem/1 var(--sc-font-display); color: var(--ink); }
+  .book__right { padding: clamp(1.6rem, 3vw, 2.6rem); }
+  .book__right h2 { margin: .3rem 0 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; }
+  .newline { margin: 1.3rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1rem; align-items: baseline; }
+  .newline b { font: 600 1.3rem/1 var(--sc-font-display); }
+  .newline span { border-bottom: 1.5px solid var(--ink); height: 1.3rem; transform-origin: 0 50%; transform: scaleX(var(--ink-k, 1)); }
+  .book dl { margin: 1.4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.1rem; font-size: var(--sc-t-sm); line-height: 1.45; }
+  .book dt { font: 500 .68rem/1.7 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--brass-ink); }
+  .book dd { margin: 0; }
+  .book .actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .7rem 1rem; }
+  .foot { position: absolute; left: calc(var(--gutter) + 3.5rem); right: var(--gutter); bottom: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; font-size: .72rem; color: var(--soft); }
+
+  @media (max-width: 900px) {
+    .years { top: auto; bottom: 0; left: 0; right: 0; transform: none; border-radius: 0; padding: .35rem .6rem calc(.35rem + env(safe-area-inset-bottom)); }
+    .years ol { grid-auto-flow: column; justify-content: space-between; }
+    .years a { flex-direction: column; gap: .3rem; padding: .3rem .2rem; font-size: .6rem; }
+    .years a i { width: 1.1rem; height: .25rem; }
+    .years a[aria-current="true"] i { width: 1.8rem; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding: 3.2rem 1.25rem 4rem; gap: 2rem; }
+    .hero__num { font-size: 62vw; bottom: auto; top: 40%; }
+    .logo { width: 4.2rem; margin-bottom: 1.4rem; }
+    .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+    .hero .lead { font-size: .98rem; }
+    .hero__faces { height: 24rem; }
+    .hero__plate { right: 0; bottom: -1rem; font-size: .9rem; }
+    .door [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; gap: 1rem; padding: 3.4rem 1.25rem 4rem; align-content: start; }
+    .door h2 { font-size: 1.75rem; }
+    .door__intro { display: none; }
+    .entry { margin-top: .2rem; min-height: 9.5rem; order: 3; }
+    .entry .yr { font-size: 2.6rem; }
+    .entry p { font-size: .9rem; margin-top: .5rem; }
+    .wall { width: 100%; aspect-ratio: 16 / 10; order: 2; }
+    .plate { width: 74%; }
+    .door__note { order: 4; font-size: .64rem; }
+    .team, .fees { padding: 4.6rem 1.25rem; }
+    .team__head, .fees__grid { grid-template-columns: 1fr; }
+    .faces { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+    .roll { grid-template-columns: 1fr; gap: 1.6rem; }
+    .ledger { columns: 1; }
+    .today [data-sc-stage] { padding: 3rem 1rem 5.6rem; }
+    .book { grid-template-columns: 1fr; }
+    .book__left { display: none; }
+    .book dl { grid-template-columns: 1fr; gap: .05rem; }
+    .book dd { margin-bottom: .45rem; }
+    .foot { left: 1rem; right: 1rem; bottom: 3.6rem; font-size: .62rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span data-sc-progress></span>
+
+<nav class="years" aria-label="Sections">
+  <ol>
+    <li><a href="#hero" data-name="Welcome"><i></i>65</a></li>
+    <li><a href="#door" data-name="Since the 1880s"><i></i>1880s</a></li>
+    <li><a href="#team" data-name="The team"><i></i>Team</a></li>
+    <li><a href="#fees" data-name="Fees"><i></i>Fees</a></li>
+    <li><a href="#today" data-name="Today"><i></i>Today</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-sc-act="flow">
+    <div class="hero__num" aria-hidden="true" data-sc-parallax="-0.12">65</div>
+    <div class="hero__copy" data-sc-parallax="0.04">
+      <img class="logo" src="photos/logo.png" width="158" height="165" alt="A&amp;S Dental Surgeons">
+      <h1 class="sc-display">One address in Bradford, <em>a dentist since the 1880s.</em></h1>
+      <p class="lead">A&amp;S Dental Surgeons, 65 Duckworth Lane. NHS and private dentistry for families in Bradford, from the practice Ali Azfar and Nick Shore have owned since 1991.</p>
+      <div class="actions">
+        <a class="btn" href="tel:01274541643">Call 01274 541643</a>
+        <a class="btn btn--line" href="mailto:admin@aandsdental.co.uk">Email the practice</a>
+      </div>
+      <p class="hero__meta"><span>Mon to Thu 8:30am to 5:30pm</span><span>Fri 8:30am to 1:30pm</span><span>BD9 5EU</span></p>
+    </div>
+    <div class="hero__faces" aria-label="Some of the A&amp;S team" data-sc-parallax="0.12">
+      <figure class="hf1"><img src="photos/t01.jpg" width="420" height="560" alt="A dentist at A&amp;S in purple scrubs, smiling"><figcaption>The team</figcaption></figure>
+      <figure class="hf2"><img src="photos/t02.jpg" width="420" height="560" alt="A dentist at A&amp;S in blue scrubs, smiling"><figcaption>Duckworth Lane</figcaption></figure>
+      <figure class="hf3"><img src="photos/t11.jpg" width="420" height="560" alt="A dentist at A&amp;S in navy scrubs"><figcaption>Today</figcaption></figure>
+    </div>
+    <div class="hero__plate brass" aria-hidden="true" data-sc-parallax="0.22">A&amp;S Dental Surgeons<small>No. 65 · since 1991</small></div>
+  </section>
+
+  <!-- 2 · The plate on the door (peak) -->
+  <section class="door" id="door" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#26231F">
+    <div data-sc-stage>
+      <div>
+        <h2 class="sc-display">The name on the door has changed five times. The door hasn't.</h2>
+        <p class="door__intro">The practice's own records go back more than a hundred years. Scroll, and the plate at number 65 shows who was in charge.</p>
+        <div class="entry" id="entry" aria-live="polite"></div>
+      </div>
+      <div class="wall" aria-hidden="true">
+        <div class="plate brass" id="plate">
+          <span class="plate__sheen" id="sheen"></span>
+          <span class="plate__num">65</span>
+          <div class="plate__name" id="pname">Dental Surgery</div>
+          <div class="plate__role" id="prole">Duckworth Lane · 1880s</div>
+        </div>
+      </div>
+      <p class="door__note">History as told on aandsdental.co.uk.</p>
+    </div>
+  </section>
+
+  <!-- 3 · The team today -->
+  <section class="team" id="team" data-sc-act="flow">
+    <div class="team__head" data-sc-in>
+      <h2 class="sc-display">Who's behind the door now.</h2>
+      <p>Two directors who qualified at Leeds, seven more dentists, a hygiene therapist and a team of nurses and receptionists, all photographed against the same wall at the practice.</p>
+    </div>
+    <div class="faces" data-sc-in data-sc-stagger="35">
+      <img src="photos/t01.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t02.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t03.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t04.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t05.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t06.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t07.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t08.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t09.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t10.jpg" width="420" height="560" alt="" loading="lazy">
+      <img src="photos/t11.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t12.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t13.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t14.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t15.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t16.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t17.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t18.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t19.jpg" width="420" height="560" alt="" loading="lazy"><img src="photos/t20.jpg" width="420" height="560" alt="" loading="lazy">
+    </div>
+    <div class="roll" data-sc-in data-sc-stagger="90">
+      <section>
+        <h3 class="mono">Directors</h3>
+        <ul>
+          <li><b>Dr Ali Azfar</b><span>GDC 65495</span><small>B.Ch.D. Leeds, qualified 1990. Clinical Dental Adviser for NHS Bradford and Airedale, 2005 to 2013.</small></li>
+          <li><b>Dr Nick Shore</b><span>GDC 64807</span><small>B.Ch.D, Dip.Rest.Dent RCS (Eng), M.Sc. Special interest in periodontics.</small></li>
+          <li><b>Meg Daniels</b><span>Non-exec</span><small>Over 45 years in dentistry, all at Duckworth Lane.</small></li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="mono">Dentists</h3>
+        <ul>
+          <li><b>Dr Arash Hozhabrafkan</b><span>since 2006</span></li>
+          <li><b>Dr Tom Owen</b><span>MFDS RCS(Ed)</span></li>
+          <li><b>Dr Nafesa Zenhab Ahmed</b><span>BDS 2009</span></li>
+          <li><b>Dr Francesca Totten</b><span>Cert. Endo</span></li>
+          <li><b>Dr Laura-Jayne Schofield</b><span>BDS 2014</span></li>
+          <li><b>Dr Sumia Hussain</b><span>BDS 2020</span></li>
+          <li><b>Dr George Wales</b><span>2023</span></li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="mono">Running the practice</h3>
+        <ul>
+          <li><b>Sarah Berry</b><span>Practice manager</span><small>A qualified dental nurse, at A&amp;S for 20 years.</small></li>
+          <li><b>Estelle Fallon</b><span>Clinical manager</span><small>Joined A&amp;S in 2004.</small></li>
+          <li><b>Chantelle Vickers</b><span>Hygiene therapist</span></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- 4 · Fees -->
+  <section class="fees" id="fees" data-sc-act="flow">
+    <div class="fees__grid">
+      <div>
+        <h2 class="sc-display" data-sc-in>What it costs.</h2>
+        <p class="sub" data-sc-in>Private fees under ValuePlus, the practice's pay-as-you-treat scheme: you only pay for what you have done. These are starting prices; your dentist confirms yours in a treatment plan.</p>
+        <div class="ledger" data-sc-in>
+          <h3>Check-ups and cleaning</h3>
+          <p>New patient check-up <span>from £80</span></p>
+          <p>Existing patient check-up <span>from £60</span></p>
+          <p>Scale and polish <span>from £75</span></p>
+          <p>Airflow® stain removal <span>from £85</span></p>
+          <h3>Fillings</h3>
+          <p>GIC filling <span>from £35</span></p>
+          <p>Amalgam filling <span>from £100</span></p>
+          <p>Composite filling <span>from £115</span></p>
+          <p>Composite bonding <span>from £300</span></p>
+          <h3>Extractions and root canals</h3>
+          <p>Extraction <span>from £110</span></p>
+          <p>Root canal treatment <span>from £350</span></p>
+          <h3>Crowns, bridges, veneers</h3>
+          <p>Porcelain bonded crown <span>from £600</span></p>
+          <p>Zirconia ceramic crown <span>from £650</span></p>
+          <p>Maryland bridge <span>from £550</span></p>
+          <p>Veneer <span>from £550</span></p>
+          <h3>Dentures</h3>
+          <p>Acrylic denture <span>from £600</span></p>
+          <p>Chrome denture <span>from £1,200</span></p>
+          <h3>Whitening</h3>
+          <p>BlancOne® whitening <span>from £189</span></p>
+          <p>Boutique whitening <span>from £345</span></p>
+        </div>
+      </div>
+      <div class="side" data-sc-in data-sc-stagger="100">
+        <div class="box">
+          <h3 class="sc-display">Practice Plan</h3>
+          <dl>
+            <dt>Membership, a check-up every 6 months</dt><dd>£16.98 pcm</dd>
+            <dt>Hygiene: 2 check-ups and 2 hygiene visits</dt><dd>£19.50 pcm</dd>
+            <dt>Annual, one check-up a year</dt><dd>£13.76 pcm</dd>
+            <dt>Denture, yearly check and 20% off new dentures</dt><dd>£8.97 pcm</dd>
+          </dl>
+        </div>
+        <div class="box box--dark">
+          <h3 class="sc-display">NHS treatment</h3>
+          <dl>
+            <dt>Band 1, examination</dt><dd>£27.90</dd>
+            <dt>Band 2, fillings and extractions</dt><dd>£76.60</dd>
+            <dt>Band 3, crowns and dentures</dt><dd>£332.10</dd>
+          </dl>
+          <p>For existing NHS patients. The practice isn't able to take new NHS patients at present.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Today's entry -->
+  <section class="today" id="today" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#E2DCD0">
+    <div data-sc-stage>
+      <div class="book">
+        <div class="book__left" aria-hidden="true">
+          <p class="mono" style="margin:0">The book so far</p>
+          <ol>
+            <li><b>1911</b>Mr W.E. Baxter</li>
+            <li><b>1948</b>Mr Leslie Jackman, NHS</li>
+            <li><b>1982</b>Mr Martin Durgan</li>
+            <li><b>1991</b>A&amp;S Dental Surgeons</li>
+          </ol>
+        </div>
+        <div class="book__right">
+          <p class="mono" style="margin:0" id="todayDate">Today</p>
+          <h2 class="sc-display">The next line is yours.</h2>
+          <div class="newline" aria-hidden="true"><b>Name</b><span id="newline"></span></div>
+          <dl>
+            <dt>Where</dt><dd>65 Duckworth Lane, Bradford BD9 5EU</dd>
+            <dt>Hours</dt><dd>Mon to Thu 8:30am to 5:30pm, Fri 8:30am to 1:30pm</dd>
+            <dt>Email</dt><dd><a href="mailto:admin@aandsdental.co.uk">admin@aandsdental.co.uk</a></dd>
+            <dt>Out of hours</dt><dd>Call NHS 111</dd>
+          </dl>
+          <div class="actions"><a class="btn" href="tel:01274541643">Call 01274 541643</a></div>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© A&amp;S Dental Surgeons Ltd</span>
+        <span>Concept redesign, not the practice's official website. Details taken from aandsdental.co.uk.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function P(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--sc-p')) || 0; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  /* nav */
+  var links = [].slice.call(document.querySelectorAll('.years a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var cur = -1;
+  function mark() {
+    var mid = innerHeight * 0.5, c = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) c = i; });
+    if (c === cur) return; cur = c;
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+  }
+
+  /* signature: the plate re-engraves */
+  var ERAS = [
+    { y: '1880s', n: 'Dental Surgery', r: 'Duckworth Lane', t: 'There has been a dental practice at 65 Duckworth Lane since the 1880s. The practice\'s own records go back over a hundred years.' },
+    { y: '1911', n: 'Mr W.E. Baxter', r: 'Dentist', t: 'In January 1911 Mr W.E. Baxter practised here. An extraction cost sixpence and a filling was 2s 6d. Dentists weren\'t registered yet: the Dentists Act became law in 1921.' },
+    { y: '1948', n: 'Mr Leslie Jackman', r: 'NHS Dentist', t: 'Mr Jackman became the first NHS dentist to practise here, in the new National Health Service. His surgery was downstairs in the front room, and long-standing patients still remember him.' },
+    { y: '1982', n: 'Mr Martin Durgan', r: 'Dental Surgeon', t: 'Mr Durgan bought the practice, refurbished the building and brought in modern dentistry such as crowns and bridges. He took on Ali Azfar, straight from dental school.' },
+    { y: '1991', n: 'A&amp;S Dental Surgeons', r: 'Ali Azfar · Nick Shore', t: 'Friends since Leeds Dental School in 1985, Ali Azfar and Nick Shore bought the whole practice. A&amp;S was born, with the aim of high quality care for the long term.' }
+  ];
+  var entry = document.getElementById('entry');
+  ERAS.forEach(function (e) {
+    var a = document.createElement('article');
+    a.innerHTML = '<div class="yr">' + e.y + '</div><p>' + e.t + '</p>';
+    entry.appendChild(a); e.el = a;
+  });
+  var plate = document.getElementById('plate'), pname = document.getElementById('pname'), prole = document.getElementById('prole'), sheen = document.getElementById('sheen');
+  var door = document.getElementById('door'), era = -1, swapT;
+  function doorFrame(p) {
+    var i = reduce ? ERAS.length - 1 : Math.min(ERAS.length - 1, Math.floor(clamp((p - 0.04) / 0.86) * ERAS.length));
+    sheen.style.setProperty('--sheen', (-60 + clamp(p) * 120).toFixed(1) + '%');
+    if (i === era) return;
+    era = i;
+    ERAS.forEach(function (e, k) { e.el.classList.toggle('on', k === i); });
+    var e = ERAS[i];
+    if (reduce) { pname.innerHTML = e.n; prole.innerHTML = e.r + ' · ' + e.y; return; }
+    plate.classList.add('swap');
+    clearTimeout(swapT);
+    swapT = setTimeout(function () { pname.innerHTML = e.n; prole.innerHTML = e.r + ' · ' + e.y; plate.classList.remove('swap'); }, 180);
+  }
+
+  /* close: today's line */
+  var d = new Date();
+  document.getElementById('todayDate').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  var today = document.getElementById('today'), line = document.getElementById('newline');
+  function todayFrame(p) { line.style.setProperty('--ink-k', reduce ? 1 : clamp((p - 0.05) / 0.5).toFixed(3)); }
+
+  function frame() { mark(); doorFrame(P(door)); todayFrame(P(today)); requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
