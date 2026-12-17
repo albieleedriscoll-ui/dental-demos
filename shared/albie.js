@@ -7,8 +7,8 @@
 (function () {
   var SETTINGS = {
     name: 'Albie Driscoll',
-    email: '',            // e.g. 'hello@albiedriscoll.co.uk'  (empty = button hidden)
-    phone: '',            // e.g. '07700 900123'               (empty = button hidden)
+    email: 'albieleedriscoll@gmail.com', // empty = button hidden
+    phone: '07553 756303',              // empty = button hidden
     price: 'from £500',
     portfolio: '../',     // link on the name: the portfolio page
     goatcounter: ''       // GoatCounter site code, e.g. 'albiedemos' (empty = no tracking)
