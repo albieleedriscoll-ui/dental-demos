@@ -11,7 +11,7 @@
     phone: '07553 756303',              // empty = button hidden
     price: 'from £500',
     portfolio: '../',     // link on the name: the portfolio page
-    goatcounter: ''       // GoatCounter site code, e.g. 'albiedemos' (empty = no tracking)
+    goatcounter: 'albiedriscoll' // GoatCounter site code (empty = no tracking)
   };
 
   // Folder name of this demo, the same on github.io and on the custom domain.
